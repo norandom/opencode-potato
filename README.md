@@ -14,6 +14,21 @@ Restart OpenCode. You should see `potato-review` and `potato-iac-hardening` conn
 
 [Windows and manual setup](docs/install.md#choose-a-download) · [Pin a version or roll back](docs/install.md#choose-a-version) · [Verify the installation](docs/install.md#check-the-installation)
 
+## Supported languages and infrastructure
+
+| Input | What Potato supports |
+| --- | --- |
+| JavaScript and TypeScript | Agent review with dedicated Express and Next.js guidance. |
+| Python | Agent review with dedicated Django and FastAPI guidance, plus Flask route examples. |
+| SQL and Supabase | Review guidance for database access, functions and row-level security policies. |
+| Other source languages | The agent can review readable source in languages such as Java, Go, Rust, C# or Ruby. Coverage depends on the model and repository. Potato has no fixed per-language rule count. |
+| Terraform HCL | Native checks for AWS, GCP and supported Kubernetes provider resources in `.tf` files, with local `.tfvars` inputs. |
+| Kubernetes | Native checks for plain `.yaml` and `.yml` manifests. Supply rendered YAML for Helm or Kustomize. |
+
+The IaC scanner skips Terraform JSON and has no dedicated Ansible, CloudFormation, Azure or Pulumi checks. It does not query live cloud accounts. [See the coverage limits](docs/README.md#infrastructure-coverage).
+
+[Which CWEs and OWASP risks does Potato cover?](docs/standards.md) · [Framework-specific guidance](opencode-plugin/assets/knowledge/review-method/stacks/)
+
 ## Pick a review
 
 In the OpenCode terminal, type `@potato-` and select a suggestion marked `skill`. You can also open `/skills` and search by name. OpenCode inserts the mention into your prompt. Add the scope before pressing Enter.
@@ -26,6 +41,6 @@ In the OpenCode terminal, type `@potato-` and select a suggestion marked `skill`
 - `@potato-iac-vulnerability-scanning` [Check Terraform or Kubernetes settings](docs/iac-vulnerability-scanning.md)
 - `@potato-iac-surface-map` [Map infrastructure access](docs/iac-surface-map.md)
 
-See the [AI SDLC guide index](docs/README.md) for review ownership and follow-up. The agent interprets code and records evidence through `potato-review`. The `potato-iac-hardening` server runs 74 deterministic checks on AWS and GCP Terraform and plain Kubernetes YAML. See [infrastructure coverage](docs/README.md#infrastructure-coverage) for the limits on Ansible and live AWS accounts.
+See the [AI SDLC guide index](docs/README.md) for review ownership and follow-up. The agent interprets code and records evidence through `potato-review`. The `potato-iac-hardening` server runs 74 deterministic checks on AWS and GCP Terraform and plain Kubernetes YAML.
 
 [Plugin options](opencode-plugin/README.md) · [Build and test](docs/development.md) · [Apache 2.0 license](LICENSE)

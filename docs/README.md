@@ -1,6 +1,6 @@
 # Security review in the AI SDLC
 
-[Install or update](../README.md#install-in-opencode-v2) · [Install from source](install.md#build-from-source) · [Build and test](development.md)
+[Install or update](../README.md#install-in-opencode-v2) · [Install from source](install.md#build-from-source) · [Build and test](development.md) · [CWE, OWASP and all 74 IaC checks](standards.md)
 
 For a first review, pick one change whose intended behavior you know. Give the agent that expectation and the files it may read. Ask the person responsible for the feature to check one result against the source before the team decides how to use it.
 
