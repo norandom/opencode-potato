@@ -1,6 +1,10 @@
+![A potato underground declares itself secure. An ostrich labeled "hacker" digs down to bite it. Above more grinning potatoes, a speaker says, "Security is a priority."](docs/assets/potato-security.png)
+
 # Potato for OpenCode
 
 Bring security review into your AI software development lifecycle (AI SDLC). In OpenCode, you can review an agent's changes before merging, check infrastructure before deployment, or map what a service is supposed to expose.
+
+**Why Potato?** Because potato security is risky. Even a well-buried potato is still on the menu. And what better name for a German security tool? :)
 
 ## Install in OpenCode V2
 
