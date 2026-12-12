@@ -80,7 +80,8 @@ install_potato() {
     done
     mkdir "$work/plugin" "$work/servers"
     tar -xzf "$work/opencode-potato.tar.gz" -C "$work/plugin"
-    tar -xzf "$work/$archive" -C "$work/servers" potato-review iac-hardening
+    # Stage with the matching plugin so pinned older releases use their own binary names.
+    tar -xzf "$work/$archive" -C "$work/servers"
     (
       cd "$work/plugin"
       npm ci --omit=dev --ignore-scripts --no-audit --no-fund

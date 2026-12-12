@@ -4,15 +4,28 @@
 
 For a first review, pick one change whose intended behavior you know. Give the agent that expectation and the files it may read. Ask the person responsible for the feature to check one result against the source before the team decides how to use it.
 
+Type `@potato-` in OpenCode and select a skill, or open `/skills` to search. Each guide includes a prompt you can adapt.
+
 | AI SDLC stage | Question | OpenCode skill and guide | What to bring to review |
 | --- | --- | --- | --- |
-| Design | Which roles should be able to use this feature? | [code-surface-map](code-surface-map.md) | Access map and unanswered policy questions |
-| Implementation | Did the patch preserve an existing guarantee? | [code-review-changes](code-review-changes.md) | Diff, evidence and regression test |
-| Verification | How much of this service did we actually review? | [code-vulnerability-scanning](code-vulnerability-scanning.md) | Report and coverage gaps |
-| Deployment planning | Does the environment match the approved design? | [iac-surface-map](iac-surface-map.md) | Resource relationships and owner decisions |
-| Before deployment | Do these manifests meet our baseline? | [iac-vulnerability-scanning](iac-vulnerability-scanning.md) | Check IDs, exceptions and rerun results |
+| Design | Which roles should be able to use this feature? | [`@potato-code-surface-map`](code-surface-map.md) | Access map and unanswered policy questions |
+| Implementation | Did the patch preserve an existing guarantee? | [`@potato-code-review-changes`](code-review-changes.md) | Diff, evidence and regression test |
+| Verification | How much of this service did we actually review? | [`@potato-code-vulnerability-scanning`](code-vulnerability-scanning.md) | Report and coverage gaps |
+| Deployment planning | Does the environment match the approved design? | [`@potato-iac-surface-map`](iac-surface-map.md) | Resource relationships and owner decisions |
+| Before deployment | Do these manifests meet our baseline? | [`@potato-iac-vulnerability-scanning`](iac-vulnerability-scanning.md) | Check IDs, exceptions and rerun results |
 
-The plugin also registers two helpers, `discover-entry-points` and `review-file`. The review skills call them as needed. Start with one of the five guides above.
+The plugin also registers two helpers, `potato-discover-entry-points` and `potato-review-file`. The review skills call them as needed. Start with one of the five guides above.
+
+## Infrastructure coverage
+
+| Input | What Potato can review |
+| --- | --- |
+| AWS and GCP Terraform | Local declarations, including supported AWS IAM policies and role settings. Missing inputs can leave questions unresolved. |
+| Plain Kubernetes manifests | Recognized Kubernetes objects in YAML. Check the object count against the intended workload. |
+| Ansible playbooks and roles | The agent can read text changes. The IaC server has no Ansible task, variable precedence or execution model. A YAML file count alone does not establish coverage. |
+| AWS account or standalone IAM export | No live collector, AWS CLI integration or dedicated export parser. The Terraform review cannot confirm deployed state, drift or effective permissions. |
+
+For a mixed repository, record unsupported inputs separately from reviewed resources. An empty inventory means nothing was evaluated for that scope.
 
 ## From a trial to a team practice
 

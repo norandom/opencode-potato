@@ -2,7 +2,7 @@
 resolver = "3"
 members = [
     "crates/mcp-core",
-    "crates/iac-hardening",
+    "crates/potato-iac-hardening",
     "crates/potato-review",
     "tests/parity",
 ]

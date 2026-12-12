@@ -1,6 +1,6 @@
 # Records
 
-One document holds the whole result. The Sunfire Review server assembles it (`map_report`): the inventory and the rows come from `map_entrypoints_add` and `map_submit`, the rest from you; the interactive map renders it and `security-map.json` keeps it. YAML and JSON carry the same fields. Field names are stable: evaluation tooling reads them. The example below shows the whole document; you write only the parts `report.md` lists.
+One document holds the whole result. The Potato Review server assembles it (`map_report`): the inventory and the rows come from `map_entrypoints_add` and `map_submit`, the rest from you; the interactive map renders it and `security-map.json` keeps it. YAML and JSON carry the same fields. Field names are stable: evaluation tooling reads them. The example below shows the whole document; you write only the parts `report.md` lists.
 
 ## Example
 

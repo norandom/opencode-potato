@@ -1,4 +1,4 @@
-//! End-to-end stdio smoke and parity tests against the compiled `iac-hardening` binary.
+//! End-to-end stdio smoke and parity tests against the compiled `potato-iac-hardening` binary.
 
 use std::fs;
 use std::io::Write;
@@ -70,13 +70,13 @@ fn standalone_binary_runs_without_wasm_or_node_and_matches_golden_frames() {
         payload.push('\n');
     }
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_iac-hardening"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_potato-iac-hardening"))
         .current_dir(std::env::temp_dir())
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .expect("spawn iac-hardening binary");
+        .expect("spawn potato-iac-hardening binary");
 
     child
         .stdin
@@ -101,7 +101,10 @@ fn standalone_binary_runs_without_wasm_or_node_and_matches_golden_frames() {
     assert_eq!(frames.len(), 5, "expected 5 JSON-RPC responses");
 
     // 1. Initialize identity
-    assert_eq!(frames[0]["result"]["serverInfo"]["name"], "iac-hardening");
+    assert_eq!(
+        frames[0]["result"]["serverInfo"]["name"],
+        "potato-iac-hardening"
+    );
     assert_eq!(frames[0]["result"]["serverInfo"]["version"], "0.2.0");
 
     // 2. tools/list has both tools with exact schemas

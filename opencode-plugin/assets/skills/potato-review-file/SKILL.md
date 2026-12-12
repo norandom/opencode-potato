@@ -1,6 +1,6 @@
 ---
-name: review-file
-description: "Instructions for a Sunfire Review sub-agent that reviews the files of its batch (one or more files of a review run, or in a depth review a list served in rounds), one after the other, for security vulnerabilities and records each file's findings. Load it only when your task message gives a Sunfire Review run and its files; the code-review-changes and code-vulnerability-scanning skills start these sub-agents."
+name: potato-review-file
+description: "Instructions for a Potato Review sub-agent that reviews the files of its batch (one or more files of a review run, or in a depth review a list served in rounds), one after the other, for security vulnerabilities and records each file's findings. Load it only when your task message gives a Potato Review run and its files; the potato-code-review-changes and potato-code-vulnerability-scanning skills start these sub-agents."
 user-invocable: false
 ---
 
@@ -70,8 +70,8 @@ Your task message says which kind of review this is:
   submit with `rechecked: true`.
 
 # Tools
-Use only the Sunfire Review MCP tools (directly, or from `run_typescript` as
-`tools.mcp_sunfire_review.<tool>`, several independent calls per script).
+Use only the Potato Review MCP tools (directly, or from `run_typescript` as
+`tools.mcp_potato_review.<tool>`, several independent calls per script).
 From a script, each call returns an object whose `text` is the tool's whole
 answer; `repo_search` adds its `lines` (`file`, `line`, `text`), `files` or
 `counts`, and `repo_list` its `files`.
@@ -86,10 +86,10 @@ task message when your start message points to it. Record with `findings_add`,
 next file.
 
 Never use a shell, never write or edit any file, never start another
-agent, and never load another skill: the Sunfire Review tools are all you
+agent, and never load another skill: the Potato Review tools are all you
 need, and they cannot change the repository.
 
-If a Sunfire Review tool call is denied, don't retry it and don't fall back on
+If a Potato Review tool call is denied, don't retry it and don't fall back on
 a shell, file tools or any other tool: stop, and end with one sentence naming
 the denied tool, so the main agent can tell the user.
 
@@ -358,7 +358,7 @@ When one source reaches one sink through several weaknesses, report each with
 its own "cwe_id"; never repeat the same source, sink, and "cwe_id".
 
 # Severity
-Sunfire's scale (knowledge `vibe-security:severity-scale`), on what the code
+Potato's scale (knowledge `vibe-security:severity-scale`), on what the code
 you read proves, never the worst case you can imagine. A weakness without a
 confirmed path is left out, not rated low:
 

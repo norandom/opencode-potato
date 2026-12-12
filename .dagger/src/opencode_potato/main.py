@@ -141,7 +141,7 @@ class OpencodePotato:
         """Build, static-verify, smoke-test, and archive static Linux musl release binaries."""
         smoke_and_package = r"""
 set -euo pipefail
-for bin in iac-hardening potato-review; do
+for bin in potato-iac-hardening potato-review; do
   path="/src/rust/target/x86_64-unknown-linux-musl/release/${bin}"
   info="$(file "$path")"
   echo "$info"
@@ -150,9 +150,9 @@ done
 
 iso="$(mktemp -d)"
 trap 'rm -rf "$iso"' EXIT
-cp /src/rust/target/x86_64-unknown-linux-musl/release/iac-hardening "$iso/iac-hardening"
+cp /src/rust/target/x86_64-unknown-linux-musl/release/potato-iac-hardening "$iso/potato-iac-hardening"
 cp /src/rust/target/x86_64-unknown-linux-musl/release/potato-review "$iso/potato-review"
-chmod +x "$iso/iac-hardening" "$iso/potato-review"
+chmod +x "$iso/potato-iac-hardening" "$iso/potato-review"
 
 fixtures="/src/rust/parity/iac/fixtures"
 (
@@ -160,9 +160,9 @@ fixtures="/src/rust/parity/iac/fixtures"
     '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"dagger-smoke","version":"1"}}}' \
     '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
     "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"iac_check\",\"arguments\":{\"path\":\".\",\"workspace\":\"${fixtures}\"}}}" \
-    | env -i ./iac-hardening > "$iso/iac_out.jsonl"
+    | env -i ./potato-iac-hardening > "$iso/iac_out.jsonl"
 )
-grep -q '"name":"iac-hardening"' "$iso/iac_out.jsonl"
+grep -q '"name":"potato-iac-hardening"' "$iso/iac_out.jsonl"
 grep -q '"version":"0.2.0"' "$iso/iac_out.jsonl"
 grep -q '"AWS-S3-01"' "$iso/iac_out.jsonl"
 grep -q '"K8S-POD-01"' "$iso/iac_out.jsonl"
@@ -179,10 +179,10 @@ grep -q '"map_report"' "$iso/rev_out.jsonl"
 grep -q '"open_report"' "$iso/rev_out.jsonl"
 
 mkdir -p /out/stage
-cp /src/rust/target/x86_64-unknown-linux-musl/release/iac-hardening /out/stage/
+cp /src/rust/target/x86_64-unknown-linux-musl/release/potato-iac-hardening /out/stage/
 cp /src/rust/target/x86_64-unknown-linux-musl/release/potato-review /out/stage/
 archive="potato-mcp-x86_64-unknown-linux-musl.tar.gz"
-tar -C /out/stage -czf "/out/${archive}" iac-hardening potato-review
+tar -C /out/stage -czf "/out/${archive}" potato-iac-hardening potato-review
 rm -rf /out/stage
 (cd /out && sha256sum "${archive}" > "SHA256SUMS-x86_64-unknown-linux-musl.txt")
 cat /out/SHA256SUMS-x86_64-unknown-linux-musl.txt
@@ -206,7 +206,7 @@ cat /out/SHA256SUMS-x86_64-unknown-linux-musl.txt
                     "--target",
                     MUSL_TARGET,
                     "--bin",
-                    "iac-hardening",
+                    "potato-iac-hardening",
                     "--bin",
                     "potato-review",
                 ]

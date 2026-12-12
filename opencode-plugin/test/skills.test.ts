@@ -15,7 +15,7 @@ describe("parseSkillMarkdown (Req 7.3)", () => {
   it("parses double-quoted frontmatter and strips it from Markdown body", () => {
     const raw = [
       "---",
-      "name: code-review-changes",
+      "name: potato-code-review-changes",
       'description: "Review \\"diff\\" changes safely."',
       "---",
       "",
@@ -24,7 +24,7 @@ describe("parseSkillMarkdown (Req 7.3)", () => {
     ].join("\n");
 
     const parsed = parseSkillMarkdown(raw, "fallback-id");
-    assert.equal(parsed.name, "code-review-changes");
+    assert.equal(parsed.name, "potato-code-review-changes");
     assert.equal(parsed.description, 'Review "diff" changes safely.');
     assert.equal(parsed.autoinvoke, undefined);
     assert.equal(parsed.content, "# Heading\nBody text.");
@@ -87,7 +87,8 @@ describe("loadBundledSkills (Req 7.3)", () => {
     );
 
     for (const skill of skills) {
-      assert.ok(String(skill.name).length > 0, `missing name for ${String(skill.id)}`);
+      assert.match(String(skill.id), /^potato-/);
+      assert.equal(String(skill.name), String(skill.id));
       assert.ok(
         typeof skill.description === "string" && skill.description.length > 20,
         `missing description for ${String(skill.id)}`,
@@ -98,7 +99,7 @@ describe("loadBundledSkills (Req 7.3)", () => {
       assert.equal(skill.content.startsWith("---"), false, `frontmatter should be stripped for ${String(skill.id)}`);
     }
 
-    const iacRefsDir = path.join(BUNDLED_SKILLS_DIR, "iac-vulnerability-scanning", "references");
+    const iacRefsDir = path.join(BUNDLED_SKILLS_DIR, "potato-iac-vulnerability-scanning", "references");
     for (const refFile of [
       "checks-aws.md",
       "checks-gcp.md",
@@ -114,17 +115,17 @@ describe("loadBundledSkills (Req 7.3)", () => {
   it("records errors for missing skill files without aborting other skills", () => {
     const tempRoot = mkdtempSync(path.join(tmpdir(), "potato-skills-test-"));
     try {
-      const onlyDir = path.join(tempRoot, "review-file");
+      const onlyDir = path.join(tempRoot, "potato-review-file");
       mkdirSync(onlyDir, { recursive: true });
       writeFileSync(
         path.join(onlyDir, "SKILL.md"),
-        "---\nname: review-file\ndescription: Single skill\n---\n# Review file\n",
+        "---\nname: potato-review-file\ndescription: Single skill\n---\n# Review file\n",
         "utf8",
       );
 
       const { skills, errors } = loadBundledSkills(tempRoot);
       assert.equal(skills.length, 1);
-      assert.equal(String(skills[0]?.id), "review-file");
+      assert.equal(String(skills[0]?.id), "potato-review-file");
       assert.equal(errors.length, 6);
     } finally {
       rmSync(tempRoot, { recursive: true, force: true });

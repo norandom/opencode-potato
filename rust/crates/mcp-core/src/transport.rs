@@ -264,10 +264,10 @@ mod tests {
         );
     }
 
-    /// Verbatim frame from the reference `iac-hardening` server.
+    /// Verbatim frame from the reference IaC server.
     const REFERENCE_PARTIAL_INITIALIZE: &str = r#"{"jsonrpc":"2.0","id":8,"error":{"code":-32603,"message":"[\n  {\n    \"expected\": \"object\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"params\",\n      \"capabilities\"\n    ],\n    \"message\": \"Invalid input: expected object, received undefined\"\n  },\n  {\n    \"expected\": \"object\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"params\",\n      \"clientInfo\"\n    ],\n    \"message\": \"Invalid input: expected object, received undefined\"\n  }\n]"}}"#;
 
-    /// Verbatim frame from the reference `iac-hardening` server.
+    /// Verbatim frame from the reference IaC server.
     const REFERENCE_CALL_WITHOUT_NAME: &str = r#"{"jsonrpc":"2.0","id":10,"error":{"code":-32603,"message":"[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"params\",\n      \"name\"\n    ],\n    \"message\": \"Invalid input: expected string, received number\"\n  }\n]"}}"#;
 
     #[tokio::test]

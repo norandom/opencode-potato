@@ -1,5 +1,5 @@
 //! Differential parity tests comparing live `node server/iac/index.mjs` against
-//! the compiled `iac-hardening` Rust binary over stdio, plus standalone
+//! the compiled `potato-iac-hardening` Rust binary over stdio, plus standalone
 //! zero-dependency execution verification.
 
 use std::collections::BTreeSet;
@@ -100,8 +100,47 @@ fn assert_iac_error_parity(node: &mut McpClient, rust: &mut McpClient, ws_str: &
     }
 }
 
+fn assert_server_contract(node: &mut McpClient, rust: &mut McpClient) {
+    // 1. Handshake parity
+    let mut node_init = node.initialize();
+    assert_eq!(node_init["result"]["serverInfo"]["name"], "iac-hardening");
+    node_init["result"]["serverInfo"]["name"] = json!("potato-iac-hardening");
+    let rust_init = rust.initialize();
+    assert_eq!(
+        rust_init["result"], node_init["result"],
+        "initialize result parity"
+    );
+    assert_eq!(
+        rust_init["result"]["serverInfo"]["name"],
+        "potato-iac-hardening"
+    );
+    assert_eq!(rust_init["result"]["serverInfo"]["version"], "0.2.0");
+
+    // 2. tools/list exact schema parity (order-independent)
+    let mut node_tools = index_tools_list(&node.tools_list());
+    let description = &mut node_tools.get_mut("iac_check").expect("reference check")["description"];
+    *description = json!(
+        description
+            .as_str()
+            .expect("reference check description")
+            .replace("iac-hardening", "potato-iac-hardening")
+    );
+    let rust_tools = index_tools_list(&rust.tools_list());
+    assert_eq!(
+        rust_tools.keys().collect::<Vec<_>>(),
+        node_tools.keys().collect::<Vec<_>>(),
+        "iac tool names must match reference"
+    );
+    for (name, node_def) in &node_tools {
+        assert_eq!(
+            &rust_tools[name], node_def,
+            "tool schema mismatch for {name}"
+        );
+    }
+}
+
 #[test]
-fn iac_hardening_differential_parity_against_node_reference() {
+fn potato_iac_hardening_differential_parity_against_node_reference() {
     if skip_node_differential() {
         return;
     }
@@ -121,30 +160,7 @@ fn iac_hardening_differential_parity_against_node_reference() {
         tmp.path(),
     );
 
-    // 1. Handshake parity
-    let node_init = node.initialize();
-    let rust_init = rust.initialize();
-    assert_eq!(
-        rust_init["result"], node_init["result"],
-        "initialize result parity"
-    );
-    assert_eq!(rust_init["result"]["serverInfo"]["name"], "iac-hardening");
-    assert_eq!(rust_init["result"]["serverInfo"]["version"], "0.2.0");
-
-    // 2. tools/list exact schema parity (order-independent)
-    let node_tools = index_tools_list(&node.tools_list());
-    let rust_tools = index_tools_list(&rust.tools_list());
-    assert_eq!(
-        rust_tools.keys().collect::<Vec<_>>(),
-        node_tools.keys().collect::<Vec<_>>(),
-        "iac tool names must match reference"
-    );
-    for (name, node_def) in &node_tools {
-        assert_eq!(
-            &rust_tools[name], node_def,
-            "tool schema mismatch for {name}"
-        );
-    }
+    assert_server_contract(&mut node, &mut rust);
 
     // 3. iac_inventory on aws/ subfolder (byte-identical)
     let inv_aws_args = json!({ "path": "aws", "workspace": ws_str });
@@ -218,7 +234,7 @@ fn iac_hardening_differential_parity_against_node_reference() {
 }
 
 #[test]
-fn iac_hardening_runs_standalone_without_node_or_wasm() {
+fn potato_iac_hardening_runs_standalone_without_node_or_wasm() {
     let ws_str = iac_fixtures_path_string();
     let isolated_dir = tempfile::tempdir().expect("isolated temp cwd");
     let bin = find_rust_binary(ServerKind::IacHardening);
@@ -236,7 +252,7 @@ fn iac_hardening_runs_standalone_without_node_or_wasm() {
 
     let mut client = McpClient::spawn_command(&mut cmd);
     let init = client.initialize();
-    assert_eq!(init["result"]["serverInfo"]["name"], "iac-hardening");
+    assert_eq!(init["result"]["serverInfo"]["name"], "potato-iac-hardening");
 
     let chk = client.call_tool("iac_check", &json!({ "path": ".", "workspace": ws_str }));
     assert!(chk["result"]["isError"].is_null());
@@ -245,7 +261,7 @@ fn iac_hardening_runs_standalone_without_node_or_wasm() {
         .expect("findings array");
     assert!(
         findings.len() >= 74,
-        "standalone iac-hardening must detect findings without node or wasm"
+        "standalone potato-iac-hardening must detect findings without node or wasm"
     );
     let _ = client.close();
 }

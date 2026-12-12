@@ -1,11 +1,11 @@
 ---
-name: code-review-changes
-description: "Security review of the code changes in the current git repository (uncommitted work, the branch, the last commit, or since a given base): new Sunfire sub-agents review the changed files in batches, looking for vulnerabilities, then a Markdown and SARIF report is written. Use when the user asks for a security review, a secure code review, a vulnerability check or a SAST pass of their changes, diff, branch, PR or commit."
+name: potato-code-review-changes
+description: "Security review of the code changes in the current git repository (uncommitted work, the branch, the last commit, or since a given base): new Potato sub-agents review the changed files in batches, looking for vulnerabilities, then a Markdown and SARIF report is written. Use when the user asks for a security review, a secure code review, a vulnerability check or a SAST pass of their changes, diff, branch, PR or commit."
 ---
 
 # Review changes for security
 
-Sunfire Review reads the changed files of a repository on the user's machine,
+Potato Review reads the changed files of a repository on the user's machine,
 with new sub-agents that each review a batch of related files, and reports source-to-sink vulnerabilities with CWE,
 severity and line. It needs the repository on disk: it works in Vibe CLI and
 Vibe Desktop's Code mode, not in a Vibe Work conversation (there, in Work, a
@@ -13,26 +13,26 @@ tool called before `upgrade_execution_environment` answers that the execution
 environment is not running, and the repository isn't there anyway: tell the
 user to run it from Vibe Desktop's Code mode or Vibe CLI).
 
-The tools are the Sunfire Review MCP tools (`start_review`, `review_status`,
+The tools are the Potato Review MCP tools (`start_review`, `review_status`,
 `reset_file`, `review_report`, `open_report`, and the ones the sub-agents
 use). Call them
 directly when you have them as tools; otherwise call them from
-`run_typescript` (find them once with `search_tool_functions` for "sunfire";
-in Vibe CLI and Desktop they are `tools.mcp_sunfire_review.<tool>`).
+`run_typescript` (find them once with `search_tool_functions` for "potato";
+in Vibe CLI and Desktop they are `tools.mcp_potato_review.<tool>`).
 
 They change no code: they write only their own run files under
-`<repo>/.sunfire/`, which git ignores. If a Sunfire Review tool or a
+`<repo>/.potato-review/`, which git ignores. If a Potato Review tool or a
 sub-agent start is denied, don't retry it and don't work around it with other
-tools. Tell the user what was denied and how to allow the Sunfire Review
+tools. Tell the user what was denied and how to allow the Potato Review
 tools, then stop:
 
 - in Vibe Desktop's Code mode, pick **Auto Approve** in the mode picker left
   of the composer (hidden when the organization turns it off);
 - or, in Vibe CLI and Desktop alike, add the plugin's 32
-  `[tools."sunfire-review_<tool>"]` entries with `permission = "always"` to
+  `[tools."potato-review_<tool>"]` entries with `permission = "always"` to
   `~/.vibe/config.toml` (the block is in the plugin's README, "Install
   locally"), then start the review again in a new session;
-- or answer "Always allow" each time Vibe asks about a Sunfire Review tool.
+- or answer "Always allow" each time Vibe asks about a Potato Review tool.
 
 ## 1. Start the run
 
@@ -54,15 +54,15 @@ stop.
 
 Tell the user in one line what you are reviewing: the scope and the number of
 files. With more than 15 files, say it will take a while. To scan the whole
-repository rather than changes, use the `code-vulnerability-scanning` skill.
+repository rather than changes, use the `potato-code-vulnerability-scanning` skill.
 
 ## 2. Review the files: one new sub-agent per batch, at most 8 at a time
 
 `start_review` ends with the review plan: the files split into batches
 (related files together, at most 24 batches), each with its sub-agent's name
-(`sunfire-1`, `sunfire-2`…) and its exact message. Start one new generic
+(`potato-1`, `potato-2`…) and its exact message. Start one new generic
 sub-agent per batch (with `instructions`, not `config_name`: the generic
-sub-agent keeps the Sunfire Review tools, which configured sub-agents don't
+sub-agent keeps the Potato Review tools, which configured sub-agents don't
 get), under that name, with exactly that message, all of its lines, and
 nothing else. Each one reviews its batch's files one after the other, then
 stops.
@@ -103,8 +103,8 @@ A step 3 script looks like this (fill in `queue` with the batches not started
 yet, in the plan's order, and `mine` with the names you started):
 
 ```ts
-const queue = [{ name: "sunfire-9", message: "…the batch's message, exactly…" } /* … */];
-const mine = ["sunfire-1", "sunfire-2" /* … */];
+const queue = [{ name: "potato-9", message: "…the batch's message, exactly…" } /* … */];
+const mine = ["potato-1", "potato-2" /* … */];
 const { agents } = await tools.agents.list({});
 let running = agents.filter((a) => mine.includes(a.name) && a.status === "running").length;
 const started: string[] = [];
@@ -122,7 +122,7 @@ return { statuses: agents.filter((a) => mine.includes(a.name)).map((a) => `${a.n
 When none of your sub-agents is running any more, call `review_status`. If
 files are not done, call `reset_file` with `unfinished: true`, once: it puts
 every file not done back to pending and returns the retry plan (at most 4
-new sub-agents, `sunfire-retry-1`…, each with its batch and exact message).
+new sub-agents, `potato-retry-1`…, each with its batch and exact message).
 Start them as in step 2, at most 8 at a time, and wait for them. Do this
 once: a file that is not done after the retry stays unreviewed, and the
 report says so (failed, timeout or skipped). Never reset files while one of
@@ -155,6 +155,6 @@ depth or to fix it.
 
 ## Severity
 
-The sub-agents rate findings with Sunfire's scale: see the knowledge
+The sub-agents rate findings with Potato's scale: see the knowledge
 `vibe-security:severity-scale` (in the Plugin, at
 `ai.mistral.vibe/knowledge/severity-scale/KNOWLEDGE.md`).

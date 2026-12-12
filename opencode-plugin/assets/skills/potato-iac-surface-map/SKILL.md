@@ -1,11 +1,11 @@
 ---
-name: iac-surface-map
-description: "Read-only map of the attack surface that the user's own Terraform (AWS, GCP) and Kubernetes manifests describe: what is reachable from the internet (load balancers, API gateways, public IPs, ingress, LoadBalancer and NodePort Services, public buckets, function URLs, open security groups and firewall rules) and the compute behind it, which identities (IAM roles, service accounts, workload identity) can reach what, including cross-account and external trust, and who or what can reach each data store. Use when the user asks to map their cloud or cluster exposure, the attack surface of their infrastructure, Terraform or Kubernetes, what their infrastructure exposes to the internet, or who can reach which resources. No hardening findings or patches: for a review, audit or hardening of the IaC, use iac-vulnerability-scanning; for application code (routes, endpoints), use code-surface-map."
+name: potato-iac-surface-map
+description: "Read-only map of the attack surface that the user's own Terraform (AWS, GCP) and Kubernetes manifests describe: what is reachable from the internet (load balancers, API gateways, public IPs, ingress, LoadBalancer and NodePort Services, public buckets, function URLs, open security groups and firewall rules) and the compute behind it, which identities (IAM roles, service accounts, workload identity) can reach what, including cross-account and external trust, and who or what can reach each data store. Use when the user asks to map their cloud or cluster exposure, the attack surface of their infrastructure, Terraform or Kubernetes, what their infrastructure exposes to the internet, or who can reach which resources. No hardening findings or patches: for a review, audit or hardening of the IaC, use potato-iac-vulnerability-scanning; for application code (routes, endpoints), use potato-code-surface-map."
 ---
 
 # IaC attack surface map
 
-You map what the user's infrastructure-as-code exposes and who can reach what, as a short Markdown answer. You only read files. You don't rate, list hardening issues or patch: that is the `iac-vulnerability-scanning` skill's job.
+You map what the user's infrastructure-as-code exposes and who can reach what, as a short Markdown answer. You only read files. You don't rate, list hardening issues or patch: that is the `potato-iac-vulnerability-scanning` skill's job.
 
 ## Scope and rules
 
@@ -18,20 +18,20 @@ You map what the user's infrastructure-as-code exposes and who can reach what, a
 
 ## Reference files
 
-This skill reuses `iac-vulnerability-scanning`'s references, in its sibling folder `references/`:
-- Vibe Work: `/home/user/plugins/vibe-security/skills/iac-vulnerability-scanning/references/`
-- Vibe CLI, Vibe Desktop and other harnesses: `../iac-vulnerability-scanning/references/` from this skill's base directory (in the plugin's folder, `skills/iac-vulnerability-scanning/references/`, for example `~/.vibe/plugins/vibe-security/skills/iac-vulnerability-scanning/references/`).
+This skill reuses `potato-iac-vulnerability-scanning`'s references, in its sibling folder `references/`:
+- Vibe Work: `/home/user/plugins/vibe-security/skills/potato-iac-vulnerability-scanning/references/`
+- Vibe CLI, Vibe Desktop and other harnesses: `../potato-iac-vulnerability-scanning/references/` from this skill's base directory (in the plugin's folder, `skills/potato-iac-vulnerability-scanning/references/`, for example `~/.vibe/plugins/vibe-security/skills/potato-iac-vulnerability-scanning/references/`).
 - Open each file with `read_file` at that folder plus its name; don't list the folder.
 
 Read `exposure-paths.md` before step 3 (the method and the one-line path format). Read `inventory.md` only when the tools are unavailable (its sections 2 to 5 give the ripgrep recipes and fast signals).
 
 ## Tools
 
-The plugin's read-only server `iac-hardening` parses the files itself; it never runs Terraform or touches a network.
+The plugin's read-only server `potato-iac-hardening` parses the files itself; it never runs Terraform or touches a network.
 - `iac_inventory({ path, workspace? })`: files, providers, every resource with address, file and line, module calls (local or remote), `count`/`for_each`/`dynamic`, Kubernetes objects, parse errors, out-of-scope items.
 - `iac_check({ path, workspace?, checks })`: used here only for exposure facts. Pass `checks: ["AWS-NET-01", "AWS-NET-02", "AWS-NET-04", "AWS-S3-01", "AWS-DB-01", "AWS-RES-01", "AWS-IAM-05", "AWS-EKS-01", "AWS-LAMBDA-01", "GCP-NET-01", "GCP-NET-02", "GCP-PUB", "GCP-SQL-01", "GCP-GCE-02", "GCP-GKE-01", "GCP-GKE-03", "GCP-IAM-04", "K8S-NET-01", "K8S-RBAC-02"]`. Each result says where something is open (resource, file, line, quoted evidence): a starting point to trace, not a finding to report.
 - `path` is relative to the workspace (`.` for all of it). Outside Vibe Work, always pass `workspace`: the absolute path of your working directory.
-- Vibe Work: call `upgrade_execution_environment` first, then in `run_typescript` `tools.iac_hardening.iac_inventory({ path })`. Vibe CLI and Desktop: in `run_typescript`, `tools.mcp_iac_hardening.iac_inventory({ path, workspace })` (`search_tool_functions` finds them); a large result is saved to a file: read it with `jq`. Other harnesses: the MCP tools `iac_inventory` and `iac_check`, with `workspace`.
+- Vibe Work: call `upgrade_execution_environment` first, then in `run_typescript` `tools.potato_iac_hardening.iac_inventory({ path })`. Vibe CLI and Desktop: in `run_typescript`, `tools.mcp_potato_iac_hardening.iac_inventory({ path, workspace })` (`search_tool_functions` finds them); a large result is saved to a file: read it with `jq`. Other harnesses: the MCP tools `iac_inventory` and `iac_check`, with `workspace`.
 - No tool listed, or a call fails: use `inventory.md`'s recipes and say so in (d).
 
 ## Steps
@@ -64,7 +64,7 @@ Keep it short: tables over prose, no restatement of the files, no Mermaid, no se
 - module.vpc (remote, not resolved): ...
 ### (e) Questions for you
 1. ... (only what the files can't answer: intended public entries, which tfvars or overlay is deployed, external accounts trusted)
-For hardening findings and fixes, run /vibe-security:iac-vulnerability-scanning.
+For hardening findings and fixes, run @potato-iac-vulnerability-scanning.
 ```
 
 Mark external or cross-account trust in (b) as "(external)". An empty section reads "None found in <scope>", with what you searched. Answer in the user's language.

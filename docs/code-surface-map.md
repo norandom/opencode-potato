@@ -13,7 +13,9 @@ Use a local application or feature folder you own. The map describes access cont
 1. Write the intended permissions in plain language. Ask the feature owner to confirm them before comparing them with the implementation.
 2. In OpenCode, substitute the feature's actual directory.
 
-   > Use code-surface-map for the invoice feature in apps/billing. Compare the map with our policy that support may view invoices and billing admins may edit them. Keep unknowns visible and leave the source unchanged.
+   ```text
+   @potato-code-surface-map Map the invoice feature in apps/billing. Compare the map with our policy that support may view invoices and billing admins may edit them. Keep unknowns visible and leave the source unchanged.
+   ```
 
 3. Open the saved `index.html`. Compare the relevant rows with the agreed roles. Ask the identity team about any decision made outside the repository. Treat an unknown as an open question.
 4. Keep `index.html`, `security-map-data.js` and `security-map.json` together. Record who confirmed the policy and add the agreed permissions to the feature's acceptance tests.

@@ -149,7 +149,7 @@ function makeFakePluginRoot(opts: {
     chmodSync(p, (opts.executable ?? true) ? 0o755 : 0o644);
   }
   if (opts.createIac ?? true) {
-    const p = path.join(targetDir, `iac-hardening${ext}`);
+    const p = path.join(targetDir, `potato-iac-hardening${ext}`);
     writeFileSync(p, "#!/bin/sh\nexit 0\n", "utf8");
     chmodSync(p, (opts.executable ?? true) ? 0o755 : 0o644);
   }
@@ -214,13 +214,13 @@ describe("opencode-potato setup(ctx) registration (Req 7.2, 7.3, 7.4, 7.5, 7.6)"
       assert.deepEqual(harness.logs.warnings, []);
 
       // MCP servers
-      assert.deepEqual([...harness.mcpServers.keys()].sort(), ["iac-hardening", "potato-review"]);
+      assert.deepEqual([...harness.mcpServers.keys()].sort(), ["potato-iac-hardening", "potato-review"]);
       const potatoCfg = harness.mcpServers.get("potato-review");
-      const iacCfg = harness.mcpServers.get("iac-hardening");
+      const iacCfg = harness.mcpServers.get("potato-iac-hardening");
       assert.ok(potatoCfg && potatoCfg.type === "local");
       assert.ok(iacCfg && iacCfg.type === "local");
       assert.deepEqual(potatoCfg.command, [path.join(root, "bin", "linux-x64", "potato-review")]);
-      assert.deepEqual(iacCfg.command, [path.join(root, "bin", "linux-x64", "iac-hardening")]);
+      assert.deepEqual(iacCfg.command, [path.join(root, "bin", "linux-x64", "potato-iac-hardening")]);
       assert.equal(potatoCfg.protocol, "legacy");
       assert.equal(iacCfg.protocol, "legacy");
       assert.equal(potatoCfg.environment, undefined);
@@ -257,7 +257,7 @@ describe("opencode-potato setup(ctx) registration (Req 7.2, 7.3, 7.4, 7.5, 7.6)"
       await plugin.setup(harness.ctx);
 
       assert.equal(harness.mcpServers.has("potato-review"), false);
-      assert.equal(harness.mcpServers.has("iac-hardening"), true);
+      assert.equal(harness.mcpServers.has("potato-iac-hardening"), true);
       assert.equal(harness.logs.errors.length, 1);
       assert.match(harness.logs.errors[0] ?? "", /potato-review/);
       assert.equal(harness.skills.size, 7);
@@ -319,7 +319,7 @@ describe("opencode-potato setup(ctx) registration (Req 7.2, 7.3, 7.4, 7.5, 7.6)"
 
       const harness = createMockHarness(
         {
-          disabledServers: ["iac-hardening"],
+          disabledServers: ["potato-iac-hardening"],
           binaries: { "potato-review": "./custom/potato-bin" },
           potatoRg: "/usr/bin/rg",
         },
@@ -337,7 +337,7 @@ describe("opencode-potato setup(ctx) registration (Req 7.2, 7.3, 7.4, 7.5, 7.6)"
 
       assert.deepEqual(harness.logs.errors, []);
       assert.deepEqual(harness.logs.warnings, []);
-      assert.equal(harness.mcpServers.has("iac-hardening"), false);
+      assert.equal(harness.mcpServers.has("potato-iac-hardening"), false);
 
       const potatoCfg = harness.mcpServers.get("potato-review");
       assert.ok(potatoCfg && potatoCfg.type === "local");

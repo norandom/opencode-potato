@@ -1,6 +1,6 @@
 //! Differential parity test harness comparing the reference Node.js MCP
 //! servers (`server/iac/index.mjs`, `server/generated/index.mjs`) against the
-//! compiled Rust single binaries (`iac-hardening`, `potato-review`) over stdio.
+//! compiled Rust single binaries (`potato-iac-hardening`, `potato-review`) over stdio.
 
 use std::collections::BTreeMap;
 use std::env;
@@ -15,7 +15,7 @@ use tempfile::TempDir;
 /// Which MCP server pair is under test.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ServerKind {
-    /// `iac-hardening` vs `server/iac/index.mjs`.
+    /// `potato-iac-hardening` vs `server/iac/index.mjs`.
     IacHardening,
     /// `potato-review` vs `server/generated/index.mjs`.
     PotatoReview,
@@ -26,7 +26,7 @@ impl ServerKind {
     #[must_use]
     pub const fn rust_binary_name(self) -> &'static str {
         match self {
-            Self::IacHardening => "iac-hardening",
+            Self::IacHardening => "potato-iac-hardening",
             Self::PotatoReview => "potato-review",
         }
     }
@@ -35,7 +35,7 @@ impl ServerKind {
     #[must_use]
     pub const fn bin_env_var(self) -> &'static str {
         match self {
-            Self::IacHardening => "IAC_HARDENING_BIN",
+            Self::IacHardening => "POTATO_IAC_HARDENING_BIN",
             Self::PotatoReview => "POTATO_REVIEW_BIN",
         }
     }
@@ -147,7 +147,7 @@ pub fn skip_node_differential() -> bool {
 /// Locates the compiled Rust binary for `kind`.
 ///
 /// Resolution order:
-/// 1. Explicit env override (`IAC_HARDENING_BIN` / `POTATO_REVIEW_BIN`).
+/// 1. Explicit env override (`POTATO_IAC_HARDENING_BIN` / `POTATO_REVIEW_BIN`).
 /// 2. Ancestor directories of `std::env::current_exe()` (handles both Cargo
 ///    `target/<profile>/deps` and Cargo `target/<profile>/build/<pkg>/<hash>/out`
 ///    as well as `--target <triple>` layouts).

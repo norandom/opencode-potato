@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -25,8 +25,30 @@ rmSync(skillsDst, { recursive: true, force: true });
 rmSync(knowledgeDst, { recursive: true, force: true });
 mkdirSync(assetsRoot, { recursive: true });
 
-cpSync(skillsSrc, skillsDst, { recursive: true });
+// Translate upstream identifiers once at import time, including cross-skill links.
+const skills = readdirSync(skillsSrc, { withFileTypes: true })
+  .filter(entry => entry.isDirectory())
+  .map(entry => entry.name);
+for (const skill of skills) {
+  cpSync(path.join(skillsSrc, skill), path.join(skillsDst, "potato-" + skill), { recursive: true });
+}
 cpSync(knowledgeSrc, knowledgeDst, { recursive: true });
+
+for (const file of readdirSync(assetsRoot, { recursive: true })) {
+  if (!file.endsWith(".md")) continue;
+  const target = path.join(assetsRoot, file);
+  let text = readFileSync(target, "utf8")
+    .replaceAll(".sunfire/maps/", ".potato-map/")
+    .replaceAll(".sunfire/runs/", ".potato-review/")
+    .replaceAll(".sunfire/", file.endsWith("report.md") ? ".potato-map/" : ".potato-review/")
+    .replaceAll("Sunfire", "Potato")
+    .replaceAll("sunfire", "potato")
+    .replaceAll("iac-hardening", "potato-iac-hardening")
+    .replaceAll("iac_hardening.", "potato_iac_hardening.")
+    .replaceAll("/vibe-security:", "@");
+  for (const skill of skills) text = text.replaceAll(skill, "potato-" + skill);
+  writeFileSync(target, text);
+}
 
 console.log(`Synced skills -> ${skillsDst}`);
 console.log(`Synced knowledge -> ${knowledgeDst}`);

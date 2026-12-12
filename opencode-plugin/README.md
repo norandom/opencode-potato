@@ -1,6 +1,6 @@
 # `opencode-potato`
 
-OpenCode V2 plugin packaging the native Rust **`potato-review`** (32 code-review & attack-surface tools) and **`iac-hardening`** (74 AWS/GCP/Kubernetes IaC checks) MCP servers, all 7 security skills, and the bundled `review-method` and `severity-scale` knowledge base.
+OpenCode V2 plugin packaging the native Rust **`potato-review`** (32 code-review & attack-surface tools) and **`potato-iac-hardening`** (74 AWS/GCP/Kubernetes IaC checks) MCP servers, all 7 security skills, and the bundled `review-method` and `severity-scale` knowledge base.
 
 ## Installation
 
@@ -16,11 +16,11 @@ Add the plugin directory (or published package name) to `plugins` in `opencode.j
       "package": "./opencode-plugin",
       "options": {
         // Optional: disable one or both MCP servers
-        // "disabledServers": ["iac-hardening"],
+        // "disabledServers": ["potato-iac-hardening"],
         // Optional: override individual binary paths
         // "binaries": {
         //   "potato-review": "/custom/path/to/potato-review",
-        //   "iac-hardening": "/custom/path/to/iac-hardening"
+        //   "potato-iac-hardening": "/custom/path/to/potato-iac-hardening"
         // },
         // Optional: point to a directory containing both binaries
         // "binaryDir": "../rust/target/release",
@@ -46,11 +46,11 @@ cd ../opencode-plugin && npm install && npm run stage-binaries
 ```
 
 Supported bundled binary directories under `bin/`:
-- `bin/linux-x64/{potato-review,iac-hardening}`
-- `bin/linux-arm64/{potato-review,iac-hardening}`
-- `bin/darwin-arm64/{potato-review,iac-hardening}`
-- `bin/darwin-x64/{potato-review,iac-hardening}`
-- `bin/win32-x64/{potato-review.exe,iac-hardening.exe}`
+- `bin/linux-x64/{potato-review,potato-iac-hardening}`
+- `bin/linux-arm64/{potato-review,potato-iac-hardening}`
+- `bin/darwin-arm64/{potato-review,potato-iac-hardening}`
+- `bin/darwin-x64/{potato-review,potato-iac-hardening}`
+- `bin/win32-x64/{potato-review.exe,potato-iac-hardening.exe}`
 
 ## Verification
 

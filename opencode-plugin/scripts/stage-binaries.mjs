@@ -29,7 +29,7 @@ const ext = process.platform === "win32" ? ".exe" : "";
 const destDir = path.join(pluginRoot, "bin", target);
 mkdirSync(destDir, { recursive: true });
 
-for (const name of ["potato-review", "iac-hardening"]) {
+for (const name of ["potato-review", "potato-iac-hardening"]) {
   const src = path.join(releaseDir, `${name}${ext}`);
   const dst = path.join(destDir, `${name}${ext}`);
   if (!existsSync(src)) {

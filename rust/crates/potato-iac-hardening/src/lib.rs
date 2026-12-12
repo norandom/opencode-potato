@@ -1,4 +1,4 @@
-//! Native Rust `iac-hardening` library for Terraform/HCL and Kubernetes infrastructure checks.
+//! Native Rust `potato-iac-hardening` library for Terraform/HCL and Kubernetes infrastructure checks.
 
 pub mod engine;
 pub mod eval;

@@ -96,18 +96,18 @@ tools, the port has none until group 2), sort, and diff:
 ```sh
 node vibe-security/vibe-security/server/iac/index.mjs < rust/parity/protocol-probes.jsonl \
   | grep -v '"tools":\[' | sort > /tmp/reference.txt
-rust/target/release/iac-hardening < rust/parity/protocol-probes.jsonl \
+rust/target/release/potato-iac-hardening < rust/parity/protocol-probes.jsonl \
   | grep -v '"tools":\[' | sort > /tmp/port.txt
 diff /tmp/reference.txt /tmp/port.txt
 ```
 
 The output is sorted because of the response-order difference above.
 
-## 2. `iac-hardening` MCP server (group 2)
+## 2. `potato-iac-hardening` MCP server (group 2)
 
 ### API mapping
 
-| Reference (`server/iac/index.mjs`) | Rust (`crates/iac-hardening/src/`) |
+| Reference (`server/iac/index.mjs`) | Rust (`crates/potato-iac-hardening/src/`) |
 |---|---|
 | `web-tree-sitter` + `tree-sitter-hcl.wasm` | `hcl_parser.rs` (statically linked `tree-sitter` + `tree-sitter-hcl`, plus `parse_tf_json`) |
 | `yaml` (`parseAllDocuments` + `LineCounter` + `WeakMap`) | `k8s_parser.rs` (`saphyr` + `saphyr-parser`, `MarkedYaml`, merge key `<<`, `List` unwrapping, per-doc recovery) |
@@ -134,7 +134,7 @@ The output is sorted because of the response-order difference above.
 
 - **`tools/list` array order**: `mcp-core::ToolRegistry` emits tools sorted by name (`iac_check`, `iac_inventory`) rather than registration order (`iac_inventory`, `iac_check`). Each individual tool definition (`name`, `title`, `description`, `inputSchema`, `annotations`, `execution`, `outputSchema`) is byte-identical to the reference.
 - **YAML syntax error wording**: malformed YAML documents record the same 1-based line numbers and preserve valid sibling documents in multi-document files, while error message text comes from `saphyr` rather than the JS `yaml` library.
-- **Linux static target**: Linux release builds will target **musl** (`x86_64-unknown-linux-musl` / `aarch64-unknown-linux-musl`, configured in task `4.2`). `iac-hardening` depends only on pure Rust crates plus pure-C `tree-sitter`/`tree-sitter-hcl` (no C++, no dynamic C libraries).
+- **Linux static target**: Linux release builds will target **musl** (`x86_64-unknown-linux-musl` / `aarch64-unknown-linux-musl`, configured in task `4.2`). `potato-iac-hardening` depends only on pure Rust crates plus pure-C `tree-sitter`/`tree-sitter-hcl` (no C++, no dynamic C libraries).
 
 ### Test mapping & verification
 
@@ -147,8 +147,8 @@ Run from `rust/`:
 | `cargo fmt --all --check` | clean |
 | `cargo clippy --workspace --all-targets --all-features -- -D warnings` | clean (zero `unsafe`, zero `unwrap()` in `src/`) |
 | `cargo doc --workspace --no-deps --quiet` | clean |
-| `cargo test --workspace` | 58 passed (29 `mcp-core`, 28 `iac-hardening` unit, 1 `stdio_binary` integration) |
-| `cargo build --release --workspace` | `iac-hardening` 4.0 MB, `potato-review` 1.8 MB |
+| `cargo test --workspace` | 58 passed (29 `mcp-core`, 28 `potato-iac-hardening` unit, 1 `stdio_binary` integration) |
+| `cargo build --release --workspace` | `potato-iac-hardening` 4.0 MB, `potato-review` 1.8 MB |
 | Protocol differential (`rust/parity/protocol-probes.jsonl`) | 21/21 frames byte-identical to reference |
 | Live IaC differential (10 `iac_inventory`/`iac_check`/error calls) | 10/10 frames byte-identical to reference |
 
@@ -232,8 +232,8 @@ All 32 tool `inputSchema`, `annotations`, `execution`, and `outputSchema` defini
 | Coverage area | Reference / corpus | Rust test(s) |
 |---|---|---|
 | Stdio framing, admission, protocol errors, `initialize`, `ping`, unknown methods | `rust/parity/protocol-probes.jsonl` (38 probes, 21 responses) | `crates/mcp-core` (29 unit tests) + `tests/parity/tests/protocol_parity.rs` (2 live Node vs Rust tests for both servers) |
-| HCL parsing, `.tf.json`, YAML multi-doc & error recovery, directory confinement | `rust/parity/iac/fixtures/` (`aws/`, `gcp/`, `k8s/`, `edge_cases/`) | `crates/iac-hardening` (`hcl_parser`, `k8s_parser`, `eval`, `scanner`, `inventory`, `tools` unit tests) |
-| All 74 IaC rules (28 AWS, 26 GCP, 20 K8S), filters, side tables, error handling | Live `node server/iac/index.mjs` + `rust/parity/iac/golden/*.json` | `crates/iac-hardening` (`rules::{aws_iam,gcp,k8s}`, `engine`, `tests/stdio_binary.rs`) + `tests/parity/tests/iac_parity.rs` (2 tests: live differential + zero-env standalone) |
+| HCL parsing, `.tf.json`, YAML multi-doc & error recovery, directory confinement | `rust/parity/iac/fixtures/` (`aws/`, `gcp/`, `k8s/`, `edge_cases/`) | `crates/potato-iac-hardening` (`hcl_parser`, `k8s_parser`, `eval`, `scanner`, `inventory`, `tools` unit tests) |
+| All 74 IaC rules (28 AWS, 26 GCP, 20 K8S), filters, side tables, error handling | Live `node server/iac/index.mjs` + `rust/parity/iac/golden/*.json` | `crates/potato-iac-hardening` (`rules::{aws_iam,gcp,k8s}`, `engine`, `tests/stdio_binary.rs`) + `tests/parity/tests/iac_parity.rs` (2 tests: live differential + zero-env standalone) |
 | All 32 `potato-review` schemas, review/scan/entrypoints/findings/surface-map workflows, Markdown/SARIF/HTML reports, `open_report` loopback HTTP | Live `node server/generated/index.mjs` + `rust/parity/review/golden/*.json` | `crates/potato-review` (`state`, `git`, `http_server`, `tests/stdio_binary.rs`) + `tests/parity/tests/review_parity.rs` (3 tests: 32-tool schema parity, full live differential workflows, standalone `POTATO_RG=none` + loopback HTTP) |
 
 ### Parity issues caught and fixed by `rust/tests/parity`
@@ -254,8 +254,8 @@ Run from `rust/`:
 | `cargo fmt --all --check` | clean |
 | `cargo clippy --workspace --all-targets --all-features -- -D warnings` | clean (zero `unsafe`, zero warnings) |
 | `cargo doc --workspace --no-deps --quiet` | clean |
-| `cargo test --workspace` | 69 passed, 0 failed (29 `mcp-core`, 28 `iac-hardening` unit + 1 `stdio_binary`, 3 `potato-review` unit + 1 `stdio_binary`, 7 `parity` differential & standalone) |
-| `cargo build --release --workspace` | `iac-hardening` 4.0 MB, `potato-review` 3.7 MB (verified via `IAC_HARDENING_BIN` / `POTATO_REVIEW_BIN` parity run) |
+| `cargo test --workspace` | 69 passed, 0 failed (29 `mcp-core`, 28 `potato-iac-hardening` unit + 1 `stdio_binary`, 3 `potato-review` unit + 1 `stdio_binary`, 7 `parity` differential & standalone) |
+| `cargo build --release --workspace` | `potato-iac-hardening` 4.0 MB, `potato-review` 3.7 MB (verified via `POTATO_IAC_HARDENING_BIN` / `POTATO_REVIEW_BIN` parity run) |
 | Standalone zero-dep smoke (`env -i`, empty dir, no Node/`.wasm`/`index.html`) | passed for both release binaries; `ldd` confirms only standard libc/libm/libgcc_s (no external dynamic C/C++ libs) |
 | Cross-platform CI & release workflow (`.github/workflows/rust-release.yml`) | YAML validated; covers `lint`, `test` (Linux/macOS/Windows), and 7 release targets (`x86_64`/`aarch64` Linux `musl` & `gnu`, `x86_64`/`aarch64` macOS, `x86_64` Windows MSVC) with static musl checks, standalone smoke tests, archives, and `SHA256SUMS.txt` |
 
@@ -301,7 +301,7 @@ Run from `rust/`:
 
 ## 6. Feature-level validation remediation & final verification (`/kiro-validate-impl`)
 
-Integration validation surfaced 7 local defects across `potato-review`, `iac-hardening` Windows path handling, differential test coverage, and CI; all were fixed and re-verified:
+Integration validation surfaced 7 local defects across `potato-review`, `potato-iac-hardening` Windows path handling, differential test coverage, and CI; all were fixed and re-verified:
 
 1. **Loopback HTTP path confinement (`potato-review/src/http_server.rs`)**: Rejects extra leading slashes (`GET /<slug>//etc/passwd`), backslashes, NUL bytes, malformed/traversal percent-escapes (`%2e%2e`, `%2f`), non-`GET`/`HEAD` methods (`405`), and symlinks; delegates file resolution to `state::confine_path` with canonical `base_dir` verification (`403 Forbidden`).
 2. **Schema-conforming integer record IDs (`potato-review/src/{state,records}.rs`)**: `FindingId(u64)` and `EntrypointId(u64)` serialize as 1-based positive integers matching `tools_list.json`, while `MapEntrypointId(String)` retains `EP-<n>` string IDs for attack-surface maps. `entrypoints_{replace,delete}` and `findings_{replace,delete}` require positive integers (`>= 1`); `entrypoints_list` honors optional `file` filtering; `findings_list` makes `file` optional; `findings_delete` records dropped reasons.
@@ -312,7 +312,7 @@ Integration validation surfaced 7 local defects across `potato-review`, `iac-har
    - All blocking `potato-review` workflow handlers execute on `tokio::task::spawn_blocking` so subprocesses (`git`, `rg`) never block `ReportServer`.
    - `RunId::generate` adds an atomic sequence suffix to prevent same-millisecond collisions.
 5. **Exact tool names in `McpError::invalid_arguments`**: Replaced module strings (`"repo"`, `"review"`, `"records"`, `"map"`, `"report"`) with the exact MCP tool name in every `potato-review` handler.
-6. **Windows `\\?\` verbatim path normalization (`iac-hardening/src/scanner.rs`, `potato-review/src/{state,git}.rs`)**: Strips `\\?\` and `\\?\UNC\` verbatim prefixes after `fs::canonicalize` so absolute in-workspace paths and parity error messages work cleanly on Windows.
+6. **Windows `\\?\` verbatim path normalization (`potato-iac-hardening/src/scanner.rs`, `potato-review/src/{state,git}.rs`)**: Strips `\\?\` and `\\?\UNC\` verbatim prefixes after `fs::canonicalize` so absolute in-workspace paths and parity error messages work cleanly on Windows.
 7. **Expanded differential parity & plugin CI (`rust/tests/parity/tests/review_parity.rs`, `.github/workflows/rust-release.yml`)**: Added live Node-vs-Rust differential assertions for `findings_{replace,delete}`, `entrypoints_{list(file),replace,delete}`, `reset_file(unfinished: true)`, `scan_record`, `select_files(flagged/allow_fallback)`, `repo_list(glob)`, `repo_read(compact)`, `repo_search` (`-secret` fixed, `ignore_case`+`glob`, `output=files/count`), `map_dispatch`, `map_submit`, exact tool-name errors, and loopback HTTP `403` traversal rejection; added cross-platform `plugin-test` job (`ubuntu-latest`, `macos-latest`, `windows-latest`) in `.github/workflows/rust-release.yml`.
 
 

@@ -7,16 +7,18 @@ use parity::{
     Implementation, ServerKind, pipe_raw_lines, protocol_probes_path, skip_node_differential,
 };
 
-fn filter_and_sort_frames(lines: Vec<String>, normalize_review_name: bool) -> Vec<String> {
+fn filter_and_sort_frames(lines: Vec<String>, reference: Option<ServerKind>) -> Vec<String> {
     let mut frames: Vec<String> = lines
         .into_iter()
         .filter(|line| !line.contains("\"tools\":["))
-        .map(|line| {
-            if normalize_review_name {
+        .map(|line| match reference {
+            Some(ServerKind::PotatoReview) => {
                 line.replace("\"sunfire-review\"", "\"potato-review\"")
-            } else {
-                line
             }
+            Some(ServerKind::IacHardening) => {
+                line.replace("\"iac-hardening\"", "\"potato-iac-hardening\"")
+            }
+            None => line,
         })
         .collect();
     frames.sort();
@@ -24,7 +26,7 @@ fn filter_and_sort_frames(lines: Vec<String>, normalize_review_name: bool) -> Ve
 }
 
 #[test]
-fn iac_protocol_probes_match_reference_byte_for_byte() {
+fn iac_protocol_probes_match_reference_with_intentional_rename() {
     if skip_node_differential() {
         return;
     }
@@ -44,11 +46,11 @@ fn iac_protocol_probes_match_reference_byte_for_byte() {
     assert_eq!(
         rust_lines.len(),
         node_lines.len(),
-        "iac-hardening response frame count must match reference"
+        "potato-iac-hardening response frame count must match reference"
     );
 
-    let node_sorted = filter_and_sort_frames(node_lines, false);
-    let rust_sorted = filter_and_sort_frames(rust_lines, false);
+    let node_sorted = filter_and_sort_frames(node_lines, Some(ServerKind::IacHardening));
+    let rust_sorted = filter_and_sort_frames(rust_lines, None);
     assert_eq!(
         rust_sorted.len(),
         21,
@@ -56,7 +58,7 @@ fn iac_protocol_probes_match_reference_byte_for_byte() {
     );
     assert_eq!(
         rust_sorted, node_sorted,
-        "iac-hardening protocol frames diverged from Node.js reference"
+        "potato-iac-hardening protocol frames diverged from Node.js reference"
     );
 }
 
@@ -83,8 +85,8 @@ fn review_protocol_probes_match_reference_with_intentional_rename() {
         "potato-review response frame count must match reference"
     );
 
-    let node_sorted = filter_and_sort_frames(node_lines, true);
-    let rust_sorted = filter_and_sort_frames(rust_lines, false);
+    let node_sorted = filter_and_sort_frames(node_lines, Some(ServerKind::PotatoReview));
+    let rust_sorted = filter_and_sort_frames(rust_lines, None);
     assert_eq!(
         rust_sorted.len(),
         21,

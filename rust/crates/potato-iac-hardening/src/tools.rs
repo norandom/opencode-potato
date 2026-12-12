@@ -23,7 +23,7 @@ impl Workflow for IacWorkflow {
     }
 }
 
-/// Builds the complete [`ToolRegistry`] for the `iac-hardening` MCP server.
+/// Builds the complete [`ToolRegistry`] for the `potato-iac-hardening` MCP server.
 #[must_use]
 pub fn build_registry() -> ToolRegistry {
     ToolRegistry::new().with_workflow(IacWorkflow)
@@ -206,7 +206,7 @@ fn check_tool_def() -> Tool {
     Tool::new(
         "iac_check",
         format!(
-            "Runs the iac-hardening checks deterministically over a folder's Terraform (AWS, GCP, kubernetes_*) and plain Kubernetes YAML, and returns candidate findings for the model to verify. It resolves literals, variable defaults and tfvars, locals, string templates, jsonencode/heredoc/file() JSON, aws_iam_policy_document and google_iam_policy data sources, count/for_each over known collections, dynamic blocks and local module calls; values it cannot resolve give status \"unresolved\" with what would settle it. Each finding: check, severity, title, file, line, resource (the resource that holds the attribute; Terraform address or Kind/namespace/name), status (confirmed or unresolved), evidence (the quoted attribute), and when relevant verify (a judgement left to the model: a \"Not a finding when\" rule), unresolved, module (the module call chain), instances. Also returns counts, coverage (every checked resource type or kind: resources, instances checked, check IDs, findings: use it as the report's coverage table), implemented_checks, not_implemented, set_aside (statements dropped by a mechanical rule such as a narrowing IAM condition or a disabled firewall rule), unread_policies (policies to open by hand) and notes. Under 100,000 characters: lower-severity findings beyond the cap are counted in omitted_findings. Read-only; runs nothing, no network. {check_count} of the reference files' check IDs are implemented (listed in implemented_checks)."
+            "Runs the potato-iac-hardening checks deterministically over a folder's Terraform (AWS, GCP, kubernetes_*) and plain Kubernetes YAML, and returns candidate findings for the model to verify. It resolves literals, variable defaults and tfvars, locals, string templates, jsonencode/heredoc/file() JSON, aws_iam_policy_document and google_iam_policy data sources, count/for_each over known collections, dynamic blocks and local module calls; values it cannot resolve give status \"unresolved\" with what would settle it. Each finding: check, severity, title, file, line, resource (the resource that holds the attribute; Terraform address or Kind/namespace/name), status (confirmed or unresolved), evidence (the quoted attribute), and when relevant verify (a judgement left to the model: a \"Not a finding when\" rule), unresolved, module (the module call chain), instances. Also returns counts, coverage (every checked resource type or kind: resources, instances checked, check IDs, findings: use it as the report's coverage table), implemented_checks, not_implemented, set_aside (statements dropped by a mechanical rule such as a narrowing IAM condition or a disabled firewall rule), unread_policies (policies to open by hand) and notes. Under 100,000 characters: lower-severity findings beyond the cap are counted in omitted_findings. Read-only; runs nothing, no network. {check_count} of the reference files' check IDs are implemented (listed in implemented_checks)."
         ),
         json!({
             "$schema": "http://json-schema.org/draft-07/schema#",
@@ -500,7 +500,7 @@ mod tests {
 
     #[tokio::test]
     async fn tools_list_definitions_match_reference_schemas() {
-        let info = ServerInfo::new("iac-hardening", env!("CARGO_PKG_VERSION"));
+        let info = ServerInfo::new("potato-iac-hardening", env!("CARGO_PKG_VERSION"));
         let registry = build_registry();
         let req = b"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}\n";
         let mut out = Vec::new();
@@ -512,7 +512,11 @@ mod tests {
 
         let golden_raw =
             fs::read_to_string(golden_dir().join("tools_list.json")).expect("read golden");
-        let golden: Value = serde_json::from_str(&golden_raw).expect("parse golden");
+        let golden: Value = serde_json::from_str(&golden_raw.replace(
+            "Runs the iac-hardening checks",
+            "Runs the potato-iac-hardening checks",
+        ))
+        .expect("parse golden");
         let want_tools = golden["tools"].as_array().expect("want tools");
 
         assert_eq!(got_tools.len(), want_tools.len());
@@ -533,7 +537,7 @@ mod tests {
 
     #[tokio::test]
     async fn validates_invalid_arguments_in_reference_wording() {
-        let info = ServerInfo::new("iac-hardening", env!("CARGO_PKG_VERSION"));
+        let info = ServerInfo::new("potato-iac-hardening", env!("CARGO_PKG_VERSION"));
         let registry = build_registry();
         let reqs = concat!(
             r#"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"iac_inventory","arguments":{"path":123}}}"#,

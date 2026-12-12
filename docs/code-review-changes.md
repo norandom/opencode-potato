@@ -13,7 +13,9 @@ Choose one Git comparison, such as uncommitted changes, the last commit or a bra
 1. Write down who should be able to export and which existing test describes that behavior.
 2. Open the repository in OpenCode. For a committed patch, ask the agent to use the following scope.
 
-   > Use code-review-changes for the last commit. Check the billing export change against our admin-only rule. Show the comparison and files reviewed. Leave the source unchanged.
+   ```text
+   @potato-code-review-changes Review the last commit. Check the billing export change against our admin-only rule. Show the comparison and files reviewed. Leave the source unchanged.
+   ```
 
 3. Compare the reported scope with the PR. If the branch spans several commits, repeat with the PR's actual base. Read the cited lines alongside the test before accepting a conclusion.
 4. Ask the author to add any missing regression case. Run the relevant tests and review the revised diff. Record the commit and test result in the PR.

@@ -5,7 +5,7 @@ description: Security Map's shared review method, record schema, checklists (aut
 
 # Security Map review method
 
-The `code-surface-map` Skill of this Plugin uses these files (the D steps, for a change review, are not used: this Plugin reviews changes with `code-review-changes`). Read only what the current step needs.
+The `potato-code-surface-map` Skill of this Plugin uses these files (the D steps, for a change review, are not used: this Plugin reviews changes with `potato-code-review-changes`). Read only what the current step needs.
 
 ## Where the files are
 
@@ -24,7 +24,7 @@ The `code-surface-map` Skill of this Plugin uses these files (the D steps, for a
 | `ai-boundaries.md` | Step S6, when the code calls a language model or runs an agent. |
 | `vibe-failure-modes.md` | Step S7 and D4: the checklist of common failures in AI-built apps. |
 | `verification.md` | Step S8 and D5: how to try to disprove each candidate. |
-| `report.md` | Step S9 and D6: `map_report` (the interactive HTML map under `.sunfire/maps/`) and the short answer. |
+| `report.md` | Step S9 and D6: `map_report` (the interactive HTML map under `.potato-map/`) and the short answer. |
 | `stacks/<stack>.md` | Step S1 loads the recipe of each detected stack: `nextjs`, `supabase`, `express`, `fastapi`, `django`. `python-routes.md` holds an optional route lister for FastAPI and Django. |
 | `sources.md` | When the user asks where the method comes from. |
 

@@ -33,7 +33,7 @@ cat install.sh | bash
 old=$(readlink "$link")
 [[ $old == */v1.0.0-alpha.1-* ]]
 platform=$(node -p 'process.platform + "-" + process.arch')
-for server in potato-review iac-hardening; do
+for server in potato-review potato-iac-hardening; do
   [[ -x $link/bin/$platform/$server ]]
 done
 mv "$fixture/SHA256SUMS.txt" "$fixture/checksums"

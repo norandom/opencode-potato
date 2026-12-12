@@ -12,12 +12,16 @@ The installer selects a static Linux or native macOS build for the architecture 
 
 By default the link is `~/.config/opencode/plugins/opencode-potato` and versions live under `~/.local/share/opencode-potato`. The installer respects `XDG_CONFIG_HOME` and `XDG_DATA_HOME`. If you configured this plugin manually, remove that registration before switching to automatic discovery. The installer refuses to replace an unmanaged directory or link.
 
+## Updating from alpha.2
+
+After restarting OpenCode, type `@potato-` to find the renamed skills. In `/mcps`, look for `potato-review` and `potato-iac-hardening`. The plugin still accepts the previous `iac-hardening` key in `disabledServers` and `binaries`. Update standalone client commands and custom binary directories to use the new executable name.
+
 ## Choose a version
 
 The default is the most recently published stable release. Until one exists, the installer selects the newest prerelease. To install or return to a particular release, pass its tag to Bash. The first compatible tag is `v0.1.0-alpha.2`.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/norandom/opencode-potato/main/install.sh | POTATO_VERSION=v0.1.0-alpha.2 bash
+curl -fsSL https://raw.githubusercontent.com/norandom/opencode-potato/main/install.sh | POTATO_VERSION=v0.1.0-alpha.3 bash
 ```
 
 The selection applies to this invocation. Previous versions remain on disk for reuse. To uninstall, remove the installer-created symlink, then delete any versions you no longer need from the data directory.
@@ -77,7 +81,7 @@ Continue with [project configuration](#configure-one-project).
 To build from source, use Git, current stable Rust with a C compiler, Node.js 22.18+ and npm. Run these commands in a directory you can keep.
 
 ```sh
-git clone --branch v0.1.0-alpha.2 --depth 1 https://github.com/norandom/opencode-potato.git
+git clone --branch v0.1.0-alpha.3 --depth 1 https://github.com/norandom/opencode-potato.git
 cd opencode-potato/rust
 cargo build --locked --release --workspace
 cd ../opencode-plugin
@@ -100,7 +104,9 @@ For a manual or source install, keep the plugin directory in place. Copy the pri
 
 ## Check the installation
 
-Restart OpenCode and confirm both servers are connected. To run the plugin's integration check after a Bash install, use the plugin directory below. For a manual install, use the cloned `opencode-plugin` directory instead.
+Open `/mcps` to check the two server connections. Open `/skills` to find the [five workflows](README.md). If `/potato-code-review-changes` returns "No matching commands", type `@potato-` and choose the skill from the suggestions. The slash menu lists commands.
+
+To run the plugin's integration check after a Bash install, use the plugin directory below. For a manual install, use the cloned `opencode-plugin` directory instead.
 
 ```sh
 cd "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/plugins/opencode-potato"

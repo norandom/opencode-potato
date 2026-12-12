@@ -1,6 +1,6 @@
 import type { PluginOptions } from "@opencode/plugin";
 
-export const SERVER_NAMES = ["potato-review", "iac-hardening"] as const;
+export const SERVER_NAMES = ["potato-review", "potato-iac-hardening"] as const;
 
 export type ServerName = (typeof SERVER_NAMES)[number];
 
@@ -14,6 +14,12 @@ export interface ParsedPluginOptions {
 
 export function isServerName(value: unknown): value is ServerName {
   return typeof value === "string" && (SERVER_NAMES as readonly string[]).includes(value);
+}
+
+// Keep pre-alpha.3 opt-outs and path overrides effective after an update.
+function canonicalServerName(value: unknown): ServerName | undefined {
+  if (value === "iac-hardening") return "potato-iac-hardening";
+  return isServerName(value) ? value : undefined;
 }
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
@@ -45,8 +51,9 @@ export function parsePluginOptions(raw: PluginOptions | Record<string, unknown> 
       warnings.push("Option 'disabledServers' must be an array of server names; ignoring.");
     } else {
       for (const entry of raw.disabledServers) {
-        if (isServerName(entry)) {
-          disabledServers.add(entry);
+        const server = canonicalServerName(entry);
+        if (server) {
+          disabledServers.add(server);
         } else {
           warnings.push(
             `Unknown or invalid server in 'disabledServers': ${JSON.stringify(entry)} (expected one of: ${SERVER_NAMES.join(", ")}).`,
@@ -61,7 +68,8 @@ export function parsePluginOptions(raw: PluginOptions | Record<string, unknown> 
       warnings.push("Option 'binaries' must be an object mapping server names to file paths; ignoring.");
     } else {
       for (const [key, value] of Object.entries(raw.binaries)) {
-        if (!isServerName(key)) {
+        const server = canonicalServerName(key);
+        if (!server) {
           warnings.push(
             `Unknown server key in 'binaries': ${JSON.stringify(key)} (expected one of: ${SERVER_NAMES.join(", ")}).`,
           );
@@ -72,7 +80,9 @@ export function parsePluginOptions(raw: PluginOptions | Record<string, unknown> 
           warnings.push(`Invalid binary path override for '${key}': expected a non-empty string; ignoring.`);
           continue;
         }
-        binaries[key] = parsedPath;
+        if (server === key || binaries[server] === undefined) {
+          binaries[server] = parsedPath;
+        }
       }
     }
   }

@@ -1,11 +1,11 @@
 ---
 name: severity-scale
-description: Sunfire's severity scale (critical, high, medium, low) used to rate security findings, and what each finding field means.
+description: Potato's severity scale (critical, high, medium, low) used to rate security findings, and what each finding field means.
 ---
 
 # Severity scale
 
-Sunfire Review rates each finding with Sunfire's scale, from what the code
+Potato Review rates each finding with Potato's scale, from what the code
 read proves. Findings come from reading the code, not from running it: each
 is a hypothesis to confirm.
 
@@ -16,9 +16,9 @@ is a hypothesis to confirm.
 | medium | Confirmed, bounded impact: one customer context, or scoped denial of service. | Confirmed + bounded |
 | low | Confirmed weakness with limited impact: the code shows how it is exploited, but only under several conditions or for little gain. | Confirmed + limited |
 
-The table is Sunfire's rubric (`settings/severity_settings.py`), except the
-low row: Sunfire's reads "anti-pattern with no confirmed impact", because a
-later Sunfire stage confirms findings. Sunfire Review has no such stage, so
+The table is Potato's rubric (`settings/severity_settings.py`), except the
+low row: Potato's reads "anti-pattern with no confirmed impact", because a
+later Potato stage confirms findings. Potato Review has no such stage, so
 a weakness without a confirmed exploitation path is not reported at all.
 How the sub-agents apply it:
 
@@ -56,7 +56,7 @@ How the sub-agents apply it:
 
 # Report files
 
-Each run lives in `<repo>/.sunfire/runs/<id>/` (git ignores `.sunfire/`):
+Each run lives in `<repo>/.potato-review/<id>/` (git ignores `.potato-review/`):
 `run.json` (scope and files), `units/` (each file's findings),
 `findings.json`, `report.md` and `report.sarif`. A repository scan adds
 `entrypoints/store.json` (the discovery sub-agent's store) and

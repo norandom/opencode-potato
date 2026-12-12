@@ -1,6 +1,6 @@
 # Report (steps S9 and D6)
 
-The result is an interactive HTML map plus a short answer in the conversation. `map_report` writes the map; you never write report files yourself, and nothing goes into the user's repository outside `.sunfire/`.
+The result is an interactive HTML map plus a short answer in the conversation. `map_report` writes the map; you never write report files yourself, and nothing goes into the user's repository outside `.potato-map/`.
 
 ## Who reads it
 
@@ -25,7 +25,7 @@ Call `map_report` once, after verification (S8) and the line check, with the par
 - `rows`: corrections to the reviewers' rows after verification, same shape as `map_submit`'s;
 - `coverage`: `stacks_with_recipe`, `stacks_without_recipe`, `not_reviewed` (paths or groups you left out, with the reason), `notes` (anything else worth knowing; the inventory sentence and the advice to run the map again are added for you).
 
-The server adds the rest from the map folder: the principals, guards and every entry point's row (clean rows in columns; rows nobody submitted as `unknown`, "not reached"), `coverage.inventory`, `files_read` and `verification`. It checks the findings (the finding gate, `verified_by`, every evidence `path:line` against the file) and refuses with the list of what to fix: fix those and call it again. Then it writes, in `<repo>/.sunfire/maps/<id>/` and nowhere else:
+The server adds the rest from the map folder: the principals, guards and every entry point's row (clean rows in columns; rows nobody submitted as `unknown`, "not reached"), `coverage.inventory`, `files_read` and `verification`. It checks the findings (the finding gate, `verified_by`, every evidence `path:line` against the file) and refuses with the list of what to fix: fix those and call it again. Then it writes, in `<repo>/.potato-map/<id>/` and nowhere else:
 - `index.html`: the interactive map (Overview, Map, Findings, Coverage). It opens offline in any browser, and the link `map_report` returns serves it on 127.0.0.1 while the Vibe session is open;
 - `security-map-data.js`: the document the page loads;
 - `security-map.json`: the machine-readable record, for tools and for comparing runs.

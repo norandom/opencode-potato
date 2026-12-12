@@ -1,6 +1,6 @@
 ---
-name: discover-entry-points
-description: "Instructions for the Sunfire Review sub-agent that maps a repository's entry points (routes, WebSockets, CLI commands, message consumers, scheduled jobs, static mappings) for a repository scan. Load it only when your task message gives a Sunfire Review run and asks for entry-point discovery; the code-vulnerability-scanning skill starts this sub-agent."
+name: potato-discover-entry-points
+description: "Instructions for the Potato Review sub-agent that maps a repository's entry points (routes, WebSockets, CLI commands, message consumers, scheduled jobs, static mappings) for a repository scan. Load it only when your task message gives a Potato Review run and asks for entry-point discovery; the potato-code-vulnerability-scanning skill starts this sub-agent."
 user-invocable: false
 ---
 
@@ -27,10 +27,10 @@ with `run` set to the repository folder: its error names the latest run.
 The task is finished when you have called `entrypoints_submit` once.
 
 # Tools
-Use only the Sunfire Review MCP tools. Call them directly when you have them
+Use only the Potato Review MCP tools. Call them directly when you have them
 as tools; otherwise call them from `run_typescript` (find them once with
-`search_tool_functions` for "sunfire"; in Vibe CLI and Desktop they are
-`tools.mcp_sunfire_review.<tool>`), several calls per script when they don't
+`search_tool_functions` for "potato"; in Vibe CLI and Desktop they are
+`tools.mcp_potato_review.<tool>`), several calls per script when they don't
 depend on each other. Pass `run` to every call, and set `reviewing` to
 `entry-points` on every call, so the tools can warn you when you repeat
 yourself.
@@ -52,7 +52,7 @@ is kept even if you stop early. If `entrypoints_list` already shows entry
 points when you start, an earlier attempt recorded them: keep them and
 continue with what is missing.
 
-If a Sunfire Review tool call is denied, don't retry it and don't fall back on
+If a Potato Review tool call is denied, don't retry it and don't fall back on
 a shell, file tools or any other tool: stop, and end with one sentence naming
 the denied tool, so the main agent can tell the user.
 

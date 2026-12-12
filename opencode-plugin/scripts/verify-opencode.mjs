@@ -12,13 +12,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PLUGIN_ROOT = path.resolve(__dirname, "..");
 
 const EXPECTED_SKILLS = [
-  "code-vulnerability-scanning",
-  "code-review-changes",
-  "code-surface-map",
-  "discover-entry-points",
-  "review-file",
-  "iac-vulnerability-scanning",
-  "iac-surface-map",
+  "potato-code-vulnerability-scanning",
+  "potato-code-review-changes",
+  "potato-code-surface-map",
+  "potato-discover-entry-points",
+  "potato-review-file",
+  "potato-iac-vulnerability-scanning",
+  "potato-iac-surface-map",
 ];
 
 async function findFreePort() {
@@ -103,7 +103,7 @@ async function verifyLocation(baseUrl, headers, label, dir, expectedMcpServers) 
     );
   }
 
-  for (const name of ["potato-review", "iac-hardening"]) {
+  for (const name of ["potato-review", "potato-iac-hardening"]) {
     if (!expectedMcpServers.includes(name)) {
       const found = mcpData.find((server) => server.name === name);
       assert.equal(found, undefined, `[${label}] expected disabled MCP server '${name}' not to be registered`);
@@ -182,7 +182,7 @@ async function main() {
           {
             package: PLUGIN_ROOT,
             options: {
-              disabledServers: ["iac-hardening"],
+              disabledServers: ["potato-iac-hardening"],
               potatoRg: "none",
             },
           },
@@ -204,7 +204,7 @@ async function main() {
             package: PLUGIN_ROOT,
             options: {
               binaries: {
-                "iac-hardening": path.join(base, "does-not-exist-iac"),
+                "potato-iac-hardening": path.join(base, "does-not-exist-iac"),
               },
             },
           },
@@ -270,10 +270,10 @@ async function main() {
       throw new Error(`OpenCode test server did not become ready. stderr=${stderr}`);
     }
 
-    await verifyLocation(baseUrl, headers, "opencode.jsonc", projJsonc, ["potato-review", "iac-hardening"]);
+    await verifyLocation(baseUrl, headers, "opencode.jsonc", projJsonc, ["potato-review", "potato-iac-hardening"]);
     await verifyLocation(baseUrl, headers, "opencode.jsonc (disabledServers)", projOptions, ["potato-review"]);
     await verifyLocation(baseUrl, headers, "opencode.jsonc (missing binary skipped)", projBroken, ["potato-review"]);
-    await verifyLocation(baseUrl, headers, ".opencode/plugins/", projLocal, ["potato-review", "iac-hardening"]);
+    await verifyLocation(baseUrl, headers, ".opencode/plugins/", projLocal, ["potato-review", "potato-iac-hardening"]);
   } finally {
     proc.kill("SIGTERM");
     await sleep(300);

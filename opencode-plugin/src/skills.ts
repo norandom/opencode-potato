@@ -5,13 +5,13 @@ import { fileURLToPath } from "node:url";
 import { Skill } from "@opencode/plugin";
 
 export const SKILL_IDS = [
-  "code-vulnerability-scanning",
-  "code-review-changes",
-  "code-surface-map",
-  "discover-entry-points",
-  "review-file",
-  "iac-vulnerability-scanning",
-  "iac-surface-map",
+  "potato-code-vulnerability-scanning",
+  "potato-code-review-changes",
+  "potato-code-surface-map",
+  "potato-discover-entry-points",
+  "potato-review-file",
+  "potato-iac-vulnerability-scanning",
+  "potato-iac-surface-map",
 ] as const;
 
 export type PotatoSkillId = (typeof SKILL_IDS)[number];

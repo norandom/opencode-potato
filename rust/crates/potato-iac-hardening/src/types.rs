@@ -1,4 +1,4 @@
-//! Shared primitive types for `iac-hardening`.
+//! Shared primitive types for `potato-iac-hardening`.
 
 use serde::Serialize;
 

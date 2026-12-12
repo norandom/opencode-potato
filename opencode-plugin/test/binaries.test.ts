@@ -59,13 +59,23 @@ describe("platform target and binary filename mapping (Req 7.2)", () => {
 
   it("appends .exe only on win32", () => {
     assert.equal(binaryFilename("potato-review", "linux"), "potato-review");
-    assert.equal(binaryFilename("iac-hardening", "darwin"), "iac-hardening");
+    assert.equal(binaryFilename("potato-iac-hardening", "darwin"), "potato-iac-hardening");
     assert.equal(binaryFilename("potato-review", "win32"), "potato-review.exe");
-    assert.equal(binaryFilename("iac-hardening", "win32"), "iac-hardening.exe");
+    assert.equal(binaryFilename("potato-iac-hardening", "win32"), "potato-iac-hardening.exe");
   });
 });
 
 describe("parsePluginOptions (Req 7.6)", () => {
+  it("preserves existing IaC opt-outs and binary paths across the server rename", () => {
+    const parsed = parsePluginOptions({
+      disabledServers: ["iac-hardening"],
+      binaries: { "iac-hardening": "/custom/old" },
+    });
+    assert.ok(parsed.disabledServers.has("potato-iac-hardening"));
+    assert.equal(parsed.binaries["potato-iac-hardening"], "/custom/old");
+    assert.deepEqual(parsed.warnings, []);
+  });
+
   it("defaults safely when options are undefined or empty", () => {
     const parsed = parsePluginOptions(undefined);
     assert.deepEqual([...parsed.disabledServers], []);
@@ -77,7 +87,7 @@ describe("parsePluginOptions (Req 7.6)", () => {
 
   it("parses disabledServers, binaries overrides, binaryDir, and potatoRg", () => {
     const parsed = parsePluginOptions({
-      disabledServers: ["iac-hardening"],
+      disabledServers: ["potato-iac-hardening"],
       binaries: {
         "potato-review": "/opt/bin/potato-review",
       },
@@ -85,7 +95,7 @@ describe("parsePluginOptions (Req 7.6)", () => {
       potatoRg: "/usr/bin/rg",
     });
 
-    assert.equal(parsed.disabledServers.has("iac-hardening"), true);
+    assert.equal(parsed.disabledServers.has("potato-iac-hardening"), true);
     assert.equal(parsed.disabledServers.has("potato-review"), false);
     assert.equal(parsed.binaries["potato-review"], "/opt/bin/potato-review");
     assert.equal(parsed.binaryDir, "/opt/potato");
@@ -98,14 +108,14 @@ describe("parsePluginOptions (Req 7.6)", () => {
       disabledServers: ["unknown-server", "potato-review", 42],
       binaries: {
         "unknown-server": "/tmp/x",
-        "iac-hardening": "",
+        "potato-iac-hardening": "",
       },
       POTATO_RG: "none",
     });
 
     assert.equal(parsed.disabledServers.has("potato-review"), true);
     assert.equal(parsed.disabledServers.size, 1);
-    assert.equal(parsed.binaries["iac-hardening"], undefined);
+    assert.equal(parsed.binaries["potato-iac-hardening"], undefined);
     assert.equal(parsed.potatoRg, "none");
     assert.ok(parsed.warnings.length >= 2, "expected warnings for invalid option entries");
   });
@@ -152,7 +162,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
     try {
       const targetDir = path.join(root, "bin", "linux-x64");
       createFakeBinary(path.join(targetDir, "potato-review"), true);
-      createFakeBinary(path.join(targetDir, "iac-hardening"), true);
+      createFakeBinary(path.join(targetDir, "potato-iac-hardening"), true);
 
       const results = resolveAllServerBinaries({
         pluginRoot: root,
@@ -179,7 +189,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
     try {
       const targetDir = path.join(root, "bin", "win32-x64");
       createFakeBinary(path.join(targetDir, "potato-review.exe"), false);
-      createFakeBinary(path.join(targetDir, "iac-hardening.exe"), false);
+      createFakeBinary(path.join(targetDir, "potato-iac-hardening.exe"), false);
 
       const res = resolveServerBinary("potato-review", {
         pluginRoot: root,
@@ -200,7 +210,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
   it("reports missing binary cleanly without blocking the other server (Req 7.5)", () => {
     const root = makeTempDir("potato-plugin-missing-");
     try {
-      createFakeBinary(path.join(root, "bin", "darwin-arm64", "iac-hardening"), true);
+      createFakeBinary(path.join(root, "bin", "darwin-arm64", "potato-iac-hardening"), true);
 
       const results = resolveAllServerBinaries({
         pluginRoot: root,
@@ -210,7 +220,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
       });
 
       const potato = results.find((r) => r.server === "potato-review");
-      const iac = results.find((r) => r.server === "iac-hardening");
+      const iac = results.find((r) => r.server === "potato-iac-hardening");
 
       assert.ok(potato && potato.status === "missing");
       assert.match(potato.reason, /potato-review/);
@@ -271,7 +281,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
     try {
       // Valid bundled binaries exist, plus a custom override binary
       createFakeBinary(path.join(root, "bin", "linux-x64", "potato-review"), true);
-      createFakeBinary(path.join(root, "bin", "linux-x64", "iac-hardening"), true);
+      createFakeBinary(path.join(root, "bin", "linux-x64", "potato-iac-hardening"), true);
 
       const customDir = path.join(root, "custom");
       const customPotato = path.join(customDir, "my-potato");
@@ -292,12 +302,12 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
         assert.equal(validRes.binaryPath, customPotato);
       }
 
-      const brokenRes = resolveServerBinary("iac-hardening", {
+      const brokenRes = resolveServerBinary("potato-iac-hardening", {
         pluginRoot: root,
         platform: "linux",
         arch: "x64",
         options: parsePluginOptions({
-          binaries: { "iac-hardening": path.join(customDir, "does-not-exist") },
+          binaries: { "potato-iac-hardening": path.join(customDir, "does-not-exist") },
         }),
       });
       assert.equal(brokenRes.status, "missing");
@@ -315,7 +325,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
     try {
       const customBinDir = path.join(root, "release");
       createFakeBinary(path.join(customBinDir, "potato-review"), true);
-      createFakeBinary(path.join(customBinDir, "iac-hardening"), true);
+      createFakeBinary(path.join(customBinDir, "potato-iac-hardening"), true);
 
       const results = resolveAllServerBinaries({
         pluginRoot: root,
@@ -323,12 +333,12 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
         arch: "x64",
         options: parsePluginOptions({
           binaryDir: customBinDir,
-          disabledServers: ["iac-hardening"],
+          disabledServers: ["potato-iac-hardening"],
         }),
       });
 
       const potato = results.find((r) => r.server === "potato-review");
-      const iac = results.find((r) => r.server === "iac-hardening");
+      const iac = results.find((r) => r.server === "potato-iac-hardening");
 
       assert.ok(potato && potato.status === "resolved");
       if (potato.status === "resolved") {
@@ -379,13 +389,13 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
         assert.equal(resolved.binaryPath, customBin);
       }
 
-      const disabled = resolveServerBinary("iac-hardening", {
+      const disabled = resolveServerBinary("potato-iac-hardening", {
         pluginRoot: root,
         platform: "freebsd",
         arch: "x64",
         options: parsePluginOptions({
-          disabledServers: ["iac-hardening"],
-          binaries: { "iac-hardening": "/does/not/exist" },
+          disabledServers: ["potato-iac-hardening"],
+          binaries: { "potato-iac-hardening": "/does/not/exist" },
         }),
       });
       assert.equal(disabled.status, "disabled");
@@ -401,7 +411,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
       const homeBin = path.join(fakeHome, "tools", "potato-review");
       createFakeBinary(homeBin, true);
       // Bundled binary also exists, to verify broken binaryDir does not silently fall back
-      createFakeBinary(path.join(root, "bin", "linux-x64", "iac-hardening"), true);
+      createFakeBinary(path.join(root, "bin", "linux-x64", "potato-iac-hardening"), true);
 
       const resolved = resolveServerBinary("potato-review", {
         pluginRoot: root,
@@ -417,7 +427,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
         assert.equal(resolved.binaryPath, homeBin);
       }
 
-      const brokenDirRes = resolveServerBinary("iac-hardening", {
+      const brokenDirRes = resolveServerBinary("potato-iac-hardening", {
         pluginRoot: root,
         homeDir: fakeHome,
         platform: "linux",

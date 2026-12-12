@@ -203,9 +203,9 @@ jobs:
           CC_x86_64_unknown_linux_musl: musl-gcc
         run: |
           if [ "${{ matrix.use_zigbuild }}" = "true" ]; then
-            cargo zigbuild --release --target ${{ matrix.target }} --bin iac-hardening --bin potato-review
+            cargo zigbuild --release --target ${{ matrix.target }} --bin potato-iac-hardening --bin potato-review
           else
-            cargo build --release --target ${{ matrix.target }} --bin iac-hardening --bin potato-review
+            cargo build --release --target ${{ matrix.target }} --bin potato-iac-hardening --bin potato-review
           fi
         shell: bash
 
@@ -214,7 +214,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for bin in iac-hardening potato-review; do
+          for bin in potato-iac-hardening potato-review; do
             path="rust/target/${{ matrix.target }}/release/${bin}"
             info="$(file "$path")"
             echo "$info"
@@ -228,9 +228,9 @@ jobs:
           set -euo pipefail
           iso="$(mktemp -d)"
           trap 'rm -rf "$iso"' EXIT
-          cp "rust/target/${{ matrix.target }}/release/iac-hardening" "$iso/iac-hardening"
+          cp "rust/target/${{ matrix.target }}/release/potato-iac-hardening" "$iso/potato-iac-hardening"
           cp "rust/target/${{ matrix.target }}/release/potato-review" "$iso/potato-review"
-          chmod +x "$iso/iac-hardening" "$iso/potato-review"
+          chmod +x "$iso/potato-iac-hardening" "$iso/potato-review"
 
           fixtures="$(cd rust/parity/iac/fixtures && pwd)"
           # Run inside empty isolated directory with PATH cleared (no node, no rg, no .wasm, no .mjs).
@@ -239,9 +239,9 @@ jobs:
               '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-smoke","version":"1"}}}' \
               '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
               "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"iac_check\",\"arguments\":{\"path\":\".\",\"workspace\":\"${fixtures}\"}}}" \
-              | env -i ./iac-hardening > "$iso/iac_out.jsonl"
+              | env -i ./potato-iac-hardening > "$iso/iac_out.jsonl"
           )
-          grep -q '"name":"iac-hardening"' "$iso/iac_out.jsonl"
+          grep -q '"name":"potato-iac-hardening"' "$iso/iac_out.jsonl"
           grep -q '"version":"0.2.0"' "$iso/iac_out.jsonl"
           grep -q '"AWS-S3-01"' "$iso/iac_out.jsonl"
           grep -q '"K8S-POD-01"' "$iso/iac_out.jsonl"
@@ -265,7 +265,7 @@ jobs:
           $iso = Join-Path ([System.IO.Path]::GetTempPath()) ("potato-smoke-" + [System.Guid]::NewGuid().ToString("N"))
           New-Item -ItemType Directory -Path $iso | Out-Null
           try {
-            Copy-Item "rust\target\${{ matrix.target }}\release\iac-hardening.exe" "$iso\iac-hardening.exe"
+            Copy-Item "rust\target\${{ matrix.target }}\release\potato-iac-hardening.exe" "$iso\potato-iac-hardening.exe"
             Copy-Item "rust\target\${{ matrix.target }}\release\potato-review.exe" "$iso\potato-review.exe"
             $fixtures = (Resolve-Path "rust\parity\iac\fixtures").Path.Replace("\", "\\")
             $savedPath = $env:PATH
@@ -277,11 +277,11 @@ jobs:
                 '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
                 "{`"jsonrpc`":`"2.0`",`"id`":3,`"method`":`"tools/call`",`"params`":{`"name`":`"iac_check`",`"arguments`":{`"path`":`".`",`"workspace`":`"$fixtures`"}}}"
               ) -join "`n"
-              $iacOut = $iacInput | & "$iso\iac-hardening.exe"
-              if ($LASTEXITCODE -ne 0) { throw "iac-hardening.exe exited $LASTEXITCODE" }
+              $iacOut = $iacInput | & "$iso\potato-iac-hardening.exe"
+              if ($LASTEXITCODE -ne 0) { throw "potato-iac-hardening.exe exited $LASTEXITCODE" }
               $iacJoined = $iacOut -join "`n"
-              if ($iacJoined -notmatch '"name":"iac-hardening"' -or $iacJoined -notmatch '"AWS-S3-01"') {
-                throw "Unexpected iac-hardening.exe output: $iacJoined"
+              if ($iacJoined -notmatch '"name":"potato-iac-hardening"' -or $iacJoined -notmatch '"AWS-S3-01"') {
+                throw "Unexpected potato-iac-hardening.exe output: $iacJoined"
               }
 
               $env:POTATO_RG = "none"
@@ -309,10 +309,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist/stage
-          cp "rust/target/${{ matrix.target }}/release/iac-hardening" dist/stage/
+          cp "rust/target/${{ matrix.target }}/release/potato-iac-hardening" dist/stage/
           cp "rust/target/${{ matrix.target }}/release/potato-review" dist/stage/
           archive="potato-mcp-${{ matrix.target }}.tar.gz"
-          tar -C dist/stage -czf "dist/${archive}" iac-hardening potato-review
+          tar -C dist/stage -czf "dist/${archive}" potato-iac-hardening potato-review
           (
             cd dist
             if command -v sha256sum >/dev/null 2>&1; then
@@ -329,10 +329,10 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory -Force -Path dist\stage | Out-Null
-          Copy-Item "rust\target\${{ matrix.target }}\release\iac-hardening.exe" dist\stage\
+          Copy-Item "rust\target\${{ matrix.target }}\release\potato-iac-hardening.exe" dist\stage\
           Copy-Item "rust\target\${{ matrix.target }}\release\potato-review.exe" dist\stage\
           $archive = "potato-mcp-${{ matrix.target }}.zip"
-          Compress-Archive -Path dist\stage\iac-hardening.exe, dist\stage\potato-review.exe -DestinationPath "dist\$archive" -Force
+          Compress-Archive -Path dist\stage\potato-iac-hardening.exe, dist\stage\potato-review.exe -DestinationPath "dist\$archive" -Force
           $hash = (Get-FileHash "dist\$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $archive" | Out-File -Encoding ascii -NoNewline "dist\SHA256SUMS-${{ matrix.target }}.txt"
           "`n" | Out-File -Encoding ascii -Append -NoNewline "dist\SHA256SUMS-${{ matrix.target }}.txt"
