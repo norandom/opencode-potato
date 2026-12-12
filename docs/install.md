@@ -1,12 +1,30 @@
-# Install prebuilt servers
+# Install or update opencode-potato
 
-[All guides](README.md) · [Build from a tag](../README.md#install-in-opencode-v2)
+[All guides](README.md) · [Releases](https://github.com/norandom/opencode-potato/releases) · [Read the installer](../install.sh)
 
-Open [Releases](https://github.com/norandom/opencode-potato/releases) and choose a version with both an archive for your machine and `SHA256SUMS.txt`. A Git tag alone only gives you source. If the assets are absent, use the source build above.
+On Linux and macOS, install OpenCode V2, Node.js 22.18+ and npm, then run this in Bash with curl and tar available. Run it again to update.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/norandom/opencode-potato/main/install.sh | bash
+```
+
+The installer selects a static Linux or native macOS build for the architecture of Node.js. It checks the plugin and server archives against the release's `SHA256SUMS.txt`, installs locked dependencies, then switches the active plugin link. An interrupted download leaves the existing version active. Restart OpenCode after a change.
+
+By default the link is `~/.config/opencode/plugins/opencode-potato` and versions live under `~/.local/share/opencode-potato`. The installer respects `XDG_CONFIG_HOME` and `XDG_DATA_HOME`. If you configured this plugin manually, remove that registration before switching to automatic discovery. The installer refuses to replace an unmanaged directory or link.
+
+## Choose a version
+
+The default is the most recently published stable release. Until one exists, the installer selects the newest prerelease. To install or return to a particular release, pass its tag to Bash. The first compatible tag is `v0.1.0-alpha.2`.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/norandom/opencode-potato/main/install.sh | POTATO_VERSION=v0.1.0-alpha.2 bash
+```
+
+The selection applies to this invocation. Previous versions remain on disk for reuse. To uninstall, remove the installer-created symlink, then delete any versions you no longer need from the data directory.
 
 ## Choose a download
 
-Download `potato-mcp-<target>.tar.gz` on Linux or macOS and `potato-mcp-<target>.zip` on Windows. Save the checksum file from the same release alongside it in an empty directory.
+For Windows or a manual install, open [Releases](https://github.com/norandom/opencode-potato/releases). Download `potato-mcp-<target>.tar.gz` on Linux or macOS and `potato-mcp-<target>.zip` on Windows. Save the checksum file from the same release alongside it in an empty directory.
 
 | Host | x64 | ARM64 |
 | --- | --- | --- |
@@ -52,10 +70,43 @@ npm run stage-binaries -- ../../servers
 node -p "process.cwd()"
 ```
 
-Use the printed path in the [OpenCode configuration](../README.md#install-in-opencode-v2). Keep the plugin directory in place.
+Continue with [project configuration](#configure-one-project).
+
+## Build from source
+
+To build from source, use Git, current stable Rust with a C compiler, Node.js 22.18+ and npm. Run these commands in a directory you can keep.
+
+```sh
+git clone --branch v0.1.0-alpha.2 --depth 1 https://github.com/norandom/opencode-potato.git
+cd opencode-potato/rust
+cargo build --locked --release --workspace
+cd ../opencode-plugin
+npm ci
+npm run stage-binaries
+node -p "process.cwd()"
+```
+
+## Configure one project
+
+For a manual or source install, keep the plugin directory in place. Copy the printed plugin path into the project's `opencode.jsonc`. On Windows use forward slashes, such as `C:/tools/opencode-potato/opencode-plugin`. If you already have a `plugins` array, append the object.
+
+```json
+{
+  "plugins": [
+    { "package": "/absolute/path/to/opencode-potato/opencode-plugin" }
+  ]
+}
+```
 
 ## Check the installation
 
-Run `npm run verify:opencode` from `opencode-plugin` with `opencode` on your PATH. This tests temporary projects and creates a directory symlink, which may need Developer Mode on Windows. The first PASS line should show both servers connected and seven skills loaded. Later cases deliberately disable or omit a server.
+Restart OpenCode and confirm both servers are connected. To run the plugin's integration check after a Bash install, use the plugin directory below. For a manual install, use the cloned `opencode-plugin` directory instead.
+
+```sh
+cd "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/plugins/opencode-potato"
+npm run verify:opencode
+```
+
+Run the check with `opencode` on your PATH. This tests temporary projects and creates a directory symlink, which may need Developer Mode on Windows. The first PASS line should show both servers connected and seven skills loaded. Later cases deliberately disable or omit a server.
 
 If this passes but your project has no tools, check the absolute plugin path and restart OpenCode there. If a binary is missing, check that staging copied both files under `bin/<platform>-<arch>/` for the machine running OpenCode. See [binary overrides](../opencode-plugin/README.md) for custom locations.

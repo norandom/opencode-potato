@@ -338,6 +338,15 @@ jobs:
           "`n" | Out-File -Encoding ascii -Append -NoNewline "dist\SHA256SUMS-${{ matrix.target }}.txt"
           Get-Content "dist\SHA256SUMS-${{ matrix.target }}.txt"
 
+      - uses: actions/setup-node@v4
+        if: matrix.can_run_native && (matrix.verify_static_musl || runner.os == 'macOS')
+        with:
+          node-version: "22"
+
+      - name: Test installation and updates
+        if: matrix.can_run_native && (matrix.verify_static_musl || runner.os == 'macOS')
+        run: bash scripts/test-install.sh dist/potato-mcp-${{ matrix.target }}.tar.gz
+
       - name: Upload target release artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -355,6 +364,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - name: Download all target artifacts
         uses: actions/download-artifact@v4
         with:
@@ -366,6 +376,8 @@ jobs:
         run: |
           set -euo pipefail
           cd release-assets
+          git -C .. archive --format=tar.gz HEAD:opencode-plugin > opencode-potato.tar.gz
+          sha256sum opencode-potato.tar.gz > SHA256SUMS-plugin.txt
           cat SHA256SUMS-*.txt | LC_ALL=C sort -k2 > SHA256SUMS.txt
           rm -f SHA256SUMS-*.txt
           cat SHA256SUMS.txt
@@ -376,5 +388,6 @@ jobs:
           prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true
           files: |
+            release-assets/opencode-potato.tar.gz
             release-assets/potato-mcp-*
             release-assets/SHA256SUMS.txt

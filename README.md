@@ -4,35 +4,15 @@ Bring security review into your AI software development lifecycle (AI SDLC). In 
 
 ## Install in OpenCode V2
 
-Check [GitHub Releases](https://github.com/norandom/opencode-potato/releases) first. If your version has a `potato-mcp-*` archive, [install the prebuilt servers](docs/install.md) to skip the Rust build. The archive contains both servers. The OpenCode plugin and its guides come from the matching source tag.
-
-To build from source, use Git, current stable Rust with a C compiler, Node.js 22.18+ and npm. Run these commands in a directory you can keep. On Windows, replace `v0.1.0-alpha.1` with `main` to include the report viewer fix.
+On Linux or macOS (x64 or ARM64), use the same command to install and update. You'll need Bash, curl, tar, Node.js 22.18+ and npm.
 
 ```sh
-git clone --branch v0.1.0-alpha.1 --depth 1 https://github.com/norandom/opencode-potato.git
-cd opencode-potato/rust
-cargo build --locked --release --workspace
-cd ../opencode-plugin
-npm ci
-npm run stage-binaries
-node -p "process.cwd()"
+curl -fsSL https://raw.githubusercontent.com/norandom/opencode-potato/main/install.sh | bash
 ```
 
-Copy the printed plugin path into the project's `opencode.jsonc`. On Windows use forward slashes, such as `C:/tools/opencode-potato/opencode-plugin`. If you already have a `plugins` array, append the object.
+Restart OpenCode. You should see `potato-review` and `iac-hardening` connected. The [installer](install.sh) adds the plugin for your user across projects and leaves `opencode.jsonc` alone. It uses the newest stable release, or the newest prerelease until the first stable release.
 
-```json
-{
-  "plugins": [
-    { "package": "/absolute/path/to/opencode-potato/opencode-plugin" }
-  ]
-}
-```
-
-Restart OpenCode in that project. Check that `potato-review` and `iac-hardening` are connected. For a first run in the cloned repository, try this prompt.
-
-> Use iac_inventory on rust/parity/iac/fixtures/k8s. List the Kubernetes objects and any parsing errors. Leave the files unchanged.
-
-On the alpha tag, expect 12 Kubernetes objects from two YAML files. If the tool is missing, [check the installation](docs/install.md#check-the-installation).
+[Windows and manual setup](docs/install.md#choose-a-download) · [Pin a version or roll back](docs/install.md#choose-a-version) · [Verify the installation](docs/install.md#check-the-installation)
 
 ## Pick a review
 
