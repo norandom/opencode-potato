@@ -221,7 +221,7 @@ describe("binary resolution (Req 7.2, 7.5, 7.6)", () => {
     }
   });
 
-  it("rejects non-executable binary on POSIX with clear diagnostic (Req 7.5)", () => {
+  it("rejects non-executable binary on POSIX with clear diagnostic (Req 7.5)", { skip: process.platform === "win32" && "Windows has no POSIX execute bit" }, () => {
     const root = makeTempDir("potato-plugin-noexec-");
     try {
       const binPath = path.join(root, "bin", "linux-x64", "potato-review");

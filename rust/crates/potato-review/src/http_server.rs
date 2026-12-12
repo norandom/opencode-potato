@@ -9,7 +9,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::RwLock;
 
-use crate::state::confine_path;
+use crate::state::{clean_canonical_path, confine_path};
 
 /// Shared handle to the loopback report server.
 #[derive(Debug, Clone)]
@@ -114,7 +114,7 @@ fn resolve_confined_http_file(base_dir: &Path, raw_rel: &str) -> Result<Option<P
         }
     }
 
-    let canonical_base = fs::canonicalize(base_dir).map_err(|_| ())?;
+    let canonical_base = clean_canonical_path(base_dir).map_err(|_| ())?;
     let mut cur = canonical_base.clone();
     for comp in rel_path.components() {
         if let Component::Normal(seg) = comp {

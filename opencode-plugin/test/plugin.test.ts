@@ -267,7 +267,27 @@ describe("opencode-potato setup(ctx) registration (Req 7.2, 7.3, 7.4, 7.5, 7.6)"
     }
   });
 
-  it("does not register any broken MCP entry when binaries are non-executable (Req 7.5)", async () => {
+  it("registers readable Windows executables without POSIX execute bits", async () => {
+    const root = makeFakePluginRoot({ platformDir: "win32-x64", executable: false });
+    try {
+      const harness = createMockHarness();
+      const plugin = createPotatoPlugin({
+        pluginRoot: root,
+        platform: "win32",
+        arch: "x64",
+        logger: harness.logger,
+      });
+
+      await plugin.setup(harness.ctx);
+
+      assert.equal(harness.mcpServers.size, 2);
+      assert.deepEqual(harness.logs.errors, []);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("does not register any broken MCP entry when binaries are non-executable (Req 7.5)", { skip: process.platform === "win32" && "Windows has no POSIX execute bit" }, async () => {
     const root = makeFakePluginRoot({ executable: false });
     try {
       const harness = createMockHarness();
