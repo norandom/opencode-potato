@@ -47,6 +47,14 @@ for (const file of readdirSync(assetsRoot, { recursive: true })) {
     .replaceAll("iac_hardening.", "potato_iac_hardening.")
     .replaceAll("/vibe-security:", "@");
   for (const skill of skills) text = text.replaceAll(skill, "potato-" + skill);
+  if (file === path.join("skills", "potato-code-vulnerability-scanning", "SKILL.md")) {
+    // The upstream client-specific preflight treats OpenCode as headless.
+    const start = text.indexOf("\n# Scan a repository");
+    const end = text.indexOf("\n## 2. The quick pass", start);
+    if (start < 0 || end < 0) throw new Error("Upstream scope section changed");
+    const dialogue = readFileSync(path.join(__dirname, "scope-dialogue.md"), "utf8");
+    text = text.slice(0, text.indexOf("\n", start + 1)) + "\n\n" + dialogue + text.slice(end);
+  }
   writeFileSync(target, text);
 }
 

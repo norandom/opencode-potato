@@ -4,6 +4,7 @@
 //! `select_files`, `dispatch`, `batch_instructions`, `scan_record`.
 
 use std::collections::BTreeSet;
+use std::fmt::Write as _;
 use std::path::Path;
 
 use mcp_core::{McpError, ToolOutput, ToolRegistry, Workflow};
@@ -418,6 +419,38 @@ fn parse_scan_strategy(args: &Value) -> Result<&'static str, McpError> {
     }
 }
 
+/// Ask before a large repository review or an implicit partial depth pass.
+fn scope_confirmation(strategy: &str, count: usize, filtered: bool, explicit_limit: bool) -> bool {
+    strategy == "depth"
+        && ((!filtered && count > 250) || (!explicit_limit && count > DEFAULT_MAX_FILES))
+}
+
+fn scope_message(
+    state: &RunState,
+    strategy: &str,
+    max_files: usize,
+    parallel: usize,
+    ask: bool,
+) -> String {
+    let count = state.files.len();
+    let head = &state.head;
+    let mut text = format!(
+        "Started repository scan ({strategy}).\nrun: {}\nhead: {head}\neligible files: {count}",
+        state.dir
+    );
+    if strategy == "depth" && count > 0 {
+        let _ = write!(
+            text,
+            "\nDepth estimate: up to {} of {count} tracked files, at most {parallel} concurrent reviewers.",
+            count.min(max_files)
+        );
+        if ask {
+            text.push_str("\nASK FIRST: Confirm the scope, depth file limit and concurrency with the user before continuing.");
+        }
+    }
+    text
+}
+
 fn handle_start_scan(args: &Value) -> Result<ToolOutput, McpError> {
     const TOOL: &str = "start_scan";
     let repo_raw = require_str(TOOL, args, "repo")?;
@@ -492,10 +525,13 @@ fn handle_start_scan(args: &Value) -> Result<ToolOutput, McpError> {
 
     let folder_list: Vec<String> = folders.into_iter().collect();
     let count = tracked.len();
-    let text = format!(
-        "Started repository scan ({strategy}).\nrun: {}\nhead: {head}\neligible files: {count}",
-        state.dir
+    let ask = scope_confirmation(
+        strategy,
+        count,
+        !path_filters.is_empty(),
+        args.get("max_files").and_then(Value::as_u64).is_some(),
     );
+    let text = scope_message(&state, strategy, max_files, parallel, ask);
     let structured = json!({
         "text": text,
         "run": state.dir,
@@ -511,7 +547,7 @@ fn handle_start_scan(args: &Value) -> Result<ToolOutput, McpError> {
         "depth_limit": max_files,
         "parallel": parallel,
         "estimate": format!("{count} files"),
-        "ask": false,
+        "ask": ask,
         "folders": folder_list,
     });
     Ok(ToolOutput::new(text, structured))
@@ -853,4 +889,30 @@ fn handle_scan_record(args: &Value) -> Result<ToolOutput, McpError> {
         "count": count,
     });
     Ok(ToolOutput::new(text, structured))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{DEFAULT_MAX_FILES, scope_confirmation};
+
+    #[test]
+    fn large_scope_confirmation_respects_user_choices() {
+        assert!(!scope_confirmation("depth", 250, false, true));
+        assert!(scope_confirmation("depth", 251, false, true));
+        assert!(!scope_confirmation("depth", 251, true, true));
+        assert!(!scope_confirmation(
+            "depth",
+            DEFAULT_MAX_FILES,
+            false,
+            false
+        ));
+        assert!(scope_confirmation(
+            "depth",
+            DEFAULT_MAX_FILES + 1,
+            true,
+            false
+        ));
+        assert!(!scope_confirmation("quick", 251, false, false));
+        assert!(!scope_confirmation("entry-points", 251, false, false));
+    }
 }

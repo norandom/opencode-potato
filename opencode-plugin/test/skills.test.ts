@@ -99,6 +99,12 @@ describe("loadBundledSkills (Req 7.3)", () => {
       assert.equal(skill.content.startsWith("---"), false, `frontmatter should be stripped for ${String(skill.id)}`);
     }
 
+    const scan = skills.find((skill) => skill.id === "potato-code-vulnerability-scanning");
+    assert.ok(scan);
+    assert.match(scan.content, /ASK FIRST/);
+    assert.match(scan.content, /Wait for the user's answer/);
+    assert.doesNotMatch(scan.content, /unspecified client/);
+
     const iacRefsDir = path.join(BUNDLED_SKILLS_DIR, "potato-iac-vulnerability-scanning", "references");
     for (const refFile of [
       "checks-aws.md",
