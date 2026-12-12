@@ -1,0 +1,380 @@
+name: Rust CI & Cross-Platform Release
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    name: Format, Clippy & Docs
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "rust -> target"
+
+      - name: Check formatting
+        run: cargo fmt --all --check
+
+      - name: Run clippy
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
+      - name: Build workspace rustdoc
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --quiet
+
+  test:
+    name: Test & Differential Parity (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "rust -> target"
+
+      - name: Build workspace binaries
+        run: cargo build --workspace
+
+      - name: Run workspace unit, integration & differential parity tests
+        run: cargo test --workspace
+
+  plugin-test:
+    name: OpenCode V2 Plugin Typecheck & Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: opencode-plugin
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: opencode-plugin/package-lock.json
+
+      - name: Install plugin dependencies
+        run: npm ci
+
+      - name: Typecheck plugin
+        run: npm run typecheck
+
+      - name: Run plugin unit & integration tests
+        run: npm test
+
+  build:
+    name: Release Build (${{ matrix.target }})
+    needs: [lint, test, plugin-test]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-musl
+            os: ubuntu-latest
+            archive_ext: tar.gz
+            bin_ext: ""
+            use_zigbuild: false
+            use_musl_tools: true
+            can_run_native: true
+            verify_static_musl: true
+
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-latest
+            archive_ext: tar.gz
+            bin_ext: ""
+            use_zigbuild: true
+            use_musl_tools: false
+            can_run_native: false
+            verify_static_musl: true
+
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+            archive_ext: tar.gz
+            bin_ext: ""
+            use_zigbuild: false
+            use_musl_tools: false
+            can_run_native: true
+            verify_static_musl: false
+
+          - target: aarch64-unknown-linux-gnu
+            os: ubuntu-latest
+            archive_ext: tar.gz
+            bin_ext: ""
+            use_zigbuild: true
+            use_musl_tools: false
+            can_run_native: false
+            verify_static_musl: false
+
+          - target: aarch64-apple-darwin
+            os: macos-latest
+            archive_ext: tar.gz
+            bin_ext: ""
+            use_zigbuild: false
+            use_musl_tools: false
+            can_run_native: true
+            verify_static_musl: false
+
+          - target: x86_64-apple-darwin
+            os: macos-latest
+            archive_ext: tar.gz
+            bin_ext: ""
+            use_zigbuild: false
+            use_musl_tools: false
+            can_run_native: false
+            verify_static_musl: false
+
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+            archive_ext: zip
+            bin_ext: ".exe"
+            use_zigbuild: false
+            use_musl_tools: false
+            can_run_native: true
+            verify_static_musl: false
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "rust -> target"
+          key: ${{ matrix.target }}
+
+      - name: Install musl-tools (native Linux x86_64 musl)
+        if: matrix.use_musl_tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+
+      - name: Install zig and cargo-zigbuild (Linux aarch64 cross-compilation)
+        if: matrix.use_zigbuild
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/zig-venv"
+          "$RUNNER_TEMP/zig-venv/bin/pip" install --quiet ziglang cargo-zigbuild
+          echo "$RUNNER_TEMP/zig-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Build release binaries
+        working-directory: rust
+        env:
+          CC_x86_64_unknown_linux_musl: musl-gcc
+        run: |
+          if [ "${{ matrix.use_zigbuild }}" = "true" ]; then
+            cargo zigbuild --release --target ${{ matrix.target }} --bin iac-hardening --bin potato-review
+          else
+            cargo build --release --target ${{ matrix.target }} --bin iac-hardening --bin potato-review
+          fi
+        shell: bash
+
+      - name: Verify static linking for Linux musl binaries
+        if: matrix.verify_static_musl
+        shell: bash
+        run: |
+          set -euo pipefail
+          for bin in iac-hardening potato-review; do
+            path="rust/target/${{ matrix.target }}/release/${bin}"
+            info="$(file "$path")"
+            echo "$info"
+            echo "$info" | grep -qiE "statically linked|static-pie linked"
+          done
+
+      - name: Verify standalone single-binary execution without Node.js or WASM (Unix)
+        if: matrix.can_run_native && runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          iso="$(mktemp -d)"
+          trap 'rm -rf "$iso"' EXIT
+          cp "rust/target/${{ matrix.target }}/release/iac-hardening" "$iso/iac-hardening"
+          cp "rust/target/${{ matrix.target }}/release/potato-review" "$iso/potato-review"
+          chmod +x "$iso/iac-hardening" "$iso/potato-review"
+
+          fixtures="$(cd rust/parity/iac/fixtures && pwd)"
+          # Run inside empty isolated directory with PATH cleared (no node, no rg, no .wasm, no .mjs).
+          (
+            cd "$iso" && printf '%s\n' \
+              '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-smoke","version":"1"}}}' \
+              '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+              "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"iac_check\",\"arguments\":{\"path\":\".\",\"workspace\":\"${fixtures}\"}}}" \
+              | env -i ./iac-hardening > "$iso/iac_out.jsonl"
+          )
+          grep -q '"name":"iac-hardening"' "$iso/iac_out.jsonl"
+          grep -q '"version":"0.2.0"' "$iso/iac_out.jsonl"
+          grep -q '"AWS-S3-01"' "$iso/iac_out.jsonl"
+          grep -q '"K8S-POD-01"' "$iso/iac_out.jsonl"
+
+          (
+            cd "$iso" && printf '%s\n' \
+              '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-smoke","version":"1"}}}' \
+              '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+              | env -i POTATO_RG=none ./potato-review > "$iso/rev_out.jsonl"
+          )
+          grep -q '"name":"potato-review"' "$iso/rev_out.jsonl"
+          grep -q '"version":"0.1.0"' "$iso/rev_out.jsonl"
+          grep -q '"map_report"' "$iso/rev_out.jsonl"
+          grep -q '"open_report"' "$iso/rev_out.jsonl"
+
+      - name: Verify standalone single-binary execution without Node.js or WASM (Windows)
+        if: matrix.can_run_native && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $iso = Join-Path ([System.IO.Path]::GetTempPath()) ("potato-smoke-" + [System.Guid]::NewGuid().ToString("N"))
+          New-Item -ItemType Directory -Path $iso | Out-Null
+          try {
+            Copy-Item "rust\target\${{ matrix.target }}\release\iac-hardening.exe" "$iso\iac-hardening.exe"
+            Copy-Item "rust\target\${{ matrix.target }}\release\potato-review.exe" "$iso\potato-review.exe"
+            $fixtures = (Resolve-Path "rust\parity\iac\fixtures").Path.Replace("\", "\\")
+            $savedPath = $env:PATH
+            $env:PATH = ""
+            try {
+              Push-Location $iso
+              $iacInput = @(
+                '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-smoke","version":"1"}}}'
+                '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+                "{`"jsonrpc`":`"2.0`",`"id`":3,`"method`":`"tools/call`",`"params`":{`"name`":`"iac_check`",`"arguments`":{`"path`":`".`",`"workspace`":`"$fixtures`"}}}"
+              ) -join "`n"
+              $iacOut = $iacInput | & "$iso\iac-hardening.exe"
+              if ($LASTEXITCODE -ne 0) { throw "iac-hardening.exe exited $LASTEXITCODE" }
+              $iacJoined = $iacOut -join "`n"
+              if ($iacJoined -notmatch '"name":"iac-hardening"' -or $iacJoined -notmatch '"AWS-S3-01"') {
+                throw "Unexpected iac-hardening.exe output: $iacJoined"
+              }
+
+              $env:POTATO_RG = "none"
+              $revInput = @(
+                '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-smoke","version":"1"}}}'
+                '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+              ) -join "`n"
+              $revOut = $revInput | & "$iso\potato-review.exe"
+              if ($LASTEXITCODE -ne 0) { throw "potato-review.exe exited $LASTEXITCODE" }
+              $revJoined = $revOut -join "`n"
+              if ($revJoined -notmatch '"name":"potato-review"' -or $revJoined -notmatch '"open_report"') {
+                throw "Unexpected potato-review.exe output: $revJoined"
+              }
+            } finally {
+              Pop-Location
+              $env:PATH = $savedPath
+            }
+          } finally {
+            Remove-Item -Recurse -Force $iso -ErrorAction SilentlyContinue
+          }
+
+      - name: Package release archive & SHA-256 checksum (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/stage
+          cp "rust/target/${{ matrix.target }}/release/iac-hardening" dist/stage/
+          cp "rust/target/${{ matrix.target }}/release/potato-review" dist/stage/
+          archive="potato-mcp-${{ matrix.target }}.tar.gz"
+          tar -C dist/stage -czf "dist/${archive}" iac-hardening potato-review
+          (
+            cd dist
+            if command -v sha256sum >/dev/null 2>&1; then
+              sha256sum "${archive}" > "SHA256SUMS-${{ matrix.target }}.txt"
+            else
+              shasum -a 256 "${archive}" > "SHA256SUMS-${{ matrix.target }}.txt"
+            fi
+          )
+          cat "dist/SHA256SUMS-${{ matrix.target }}.txt"
+
+      - name: Package release archive & SHA-256 checksum (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path dist\stage | Out-Null
+          Copy-Item "rust\target\${{ matrix.target }}\release\iac-hardening.exe" dist\stage\
+          Copy-Item "rust\target\${{ matrix.target }}\release\potato-review.exe" dist\stage\
+          $archive = "potato-mcp-${{ matrix.target }}.zip"
+          Compress-Archive -Path dist\stage\iac-hardening.exe, dist\stage\potato-review.exe -DestinationPath "dist\$archive" -Force
+          $hash = (Get-FileHash "dist\$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $archive" | Out-File -Encoding ascii -NoNewline "dist\SHA256SUMS-${{ matrix.target }}.txt"
+          "`n" | Out-File -Encoding ascii -Append -NoNewline "dist\SHA256SUMS-${{ matrix.target }}.txt"
+          Get-Content "dist\SHA256SUMS-${{ matrix.target }}.txt"
+
+      - name: Upload target release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}
+          path: |
+            dist/potato-mcp-${{ matrix.target }}.${{ matrix.archive_ext }}
+            dist/SHA256SUMS-${{ matrix.target }}.txt
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all target artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Combine SHA-256 checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release-assets
+          cat SHA256SUMS-*.txt | LC_ALL=C sort -k2 > SHA256SUMS.txt
+          rm -f SHA256SUMS-*.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          files: |
+            release-assets/potato-mcp-*
+            release-assets/SHA256SUMS.txt

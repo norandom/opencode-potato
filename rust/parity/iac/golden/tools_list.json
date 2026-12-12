@@ -1,0 +1,362 @@
+{
+  "tools": [
+    {
+      "name": "iac_inventory",
+      "title": "Inventory infrastructure-as-code",
+      "description": "Lists, deterministically, what a folder holds for an IaC hardening review: Terraform files, providers, every resource and data source (address <type>.<name>, file, line, whether it uses count/for_each), module calls (local folder or remote source), count/for_each/dynamic usage per folder, Kubernetes objects from plain YAML (Kind/namespace/name, file, line, one per --- document), parse errors, and what is out of scope (other providers, Helm templates, CloudFormation). Read-only; runs nothing, no network. Returns JSON: scope, summary, files, providers, resource_types, folders, modules, kubernetes_kinds, resources, kubernetes_objects, parse_errors, out_of_scope, skipped, notes (truncated: true when lists were cut to stay under 100,000 characters; then call again on a sub-folder). Call it once at the start of a review, then iac_check.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "default": ".",
+            "description": "Folder to review, relative to the workspace (the user's files; `.` for all of it), or an absolute path inside it. Paths outside the workspace and symbolic links are refused; the error names the workspace.",
+            "type": "string",
+            "maxLength": 1024
+          },
+          "workspace": {
+            "description": "Outside Vibe Work only: the absolute path of the project folder (your working directory), the same in every call. Files in the results are relative to it. Ignored in Vibe Work, where the workspace is the user's files.",
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "files": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "resources": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "resources"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "resource_types": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "kubernetes_kinds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "kubernetes_objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "parse_errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "out_of_scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "scope",
+          "summary",
+          "files",
+          "providers",
+          "resource_types",
+          "folders",
+          "modules",
+          "kubernetes_kinds",
+          "resources",
+          "kubernetes_objects",
+          "parse_errors",
+          "out_of_scope",
+          "skipped",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "iac_check",
+      "title": "Check infrastructure-as-code for hardening issues",
+      "description": "Runs the iac-hardening checks deterministically over a folder's Terraform (AWS, GCP, kubernetes_*) and plain Kubernetes YAML, and returns candidate findings for the model to verify. It resolves literals, variable defaults and tfvars, locals, string templates, jsonencode/heredoc/file() JSON, aws_iam_policy_document and google_iam_policy data sources, count/for_each over known collections, dynamic blocks and local module calls; values it cannot resolve give status \"unresolved\" with what would settle it. Each finding: check, severity, title, file, line, resource (the resource that holds the attribute; Terraform address or Kind/namespace/name), status (confirmed or unresolved), evidence (the quoted attribute), and when relevant verify (a judgement left to the model: a \"Not a finding when\" rule), unresolved, module (the module call chain), instances. Also returns counts, coverage (every checked resource type or kind: resources, instances checked, check IDs, findings: use it as the report's coverage table), implemented_checks, not_implemented, set_aside (statements dropped by a mechanical rule such as a narrowing IAM condition or a disabled firewall rule), unread_policies (policies to open by hand) and notes. Under 100,000 characters: lower-severity findings beyond the cap are counted in omitted_findings. Read-only; runs nothing, no network. 74 of the reference files' check IDs are implemented (listed in implemented_checks).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "default": ".",
+            "description": "Folder to review, relative to the workspace (the user's files; `.` for all of it), or an absolute path inside it. Paths outside the workspace and symbolic links are refused; the error names the workspace.",
+            "type": "string",
+            "maxLength": 1024
+          },
+          "workspace": {
+            "description": "Outside Vibe Work only: the absolute path of the project folder (your working directory), the same in every call. Files in the results are relative to it. Ignored in Vibe Work, where the workspace is the user's files.",
+            "type": "string",
+            "maxLength": 1024
+          },
+          "checks": {
+            "description": "Check IDs or prefixes to run, such as [\"AWS-IAM\", \"K8S-POD-01\"]. Default: all.",
+            "maxItems": 80,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            }
+          },
+          "severity_min": {
+            "description": "Only return findings at or above this severity (counts and coverage still cover all). Default: low.",
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "counts": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "how_to_use": {
+            "type": "string"
+          },
+          "implemented_checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "not_implemented": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "set_aside": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "unread_policies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "omitted_findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "scope",
+          "summary",
+          "counts",
+          "how_to_use",
+          "implemented_checks",
+          "not_implemented",
+          "coverage",
+          "findings",
+          "set_aside",
+          "unread_policies",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

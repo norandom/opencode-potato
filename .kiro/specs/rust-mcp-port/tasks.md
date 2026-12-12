@@ -1,0 +1,126 @@
+# Implementation Plan
+
+> **Rust Porting & Quality Standards** (per `rust-port` and `rust-best-practices`):
+> - **Behavior-first, tests-first**: Capture characterization fixtures from the reference `.mjs` servers before porting each domain; port behavior into idiomatic Rust types (enums, newtypes, `Option`, `Result`), never JS transliteration.
+> - **Deterministic ordering**: Use `Vec` / `BTreeMap` or explicit `sort_by` wherever output order is observable—never expose raw `HashMap` iteration order.
+> - **Zero `unsafe`** in workspace crates; no `unwrap()` outside tests; no `bool` parameters in public APIs; `thiserror` in library crates (`mcp-core`), `anyhow` in binary entry points.
+> - **Verification gate per task**: `cargo fmt --check`, `cargo clippy --all-targets --all-features -- -D warnings`, and `cargo test` must pass cleanly.
+
+- [x] 1. Initialize Rust workspace, lints, and shared `mcp-core` stdio crate
+- [x] 1.1 Create Cargo workspace (`rust/Cargo.toml`) with `[workspace.dependencies]` and `[workspace.lints]`
+  - Create flat `crates/` layout: `mcp-core` (lib), `iac-hardening` (bin), and `potato-review` (bin)
+  - Configure `[workspace.lints]` (clippy pedantic/correctness, `unsafe_code = "forbid"`, no `#![deny(warnings)]` in source) and release profile (`lto = "thin"`, `strip = true`, `codegen-units = 1`, `panic = "abort"`)
+  - Verify `cargo check --workspace` and `cargo clippy --all-targets -- -D warnings` pass cleanly
+  - _Requirements: 5.1_
+- [x] 1.2 Implement MCP stdio JSON-RPC 2.0 transport and composable tool registry in `mcp-core`
+  - Model JSON-RPC / MCP protocol messages and errors with typed enums (`thiserror`) implementing `Error + Display + Send + Sync + 'static`
+  - Implement `initialize`, `notifications/initialized`, `tools/list`, and `tools/call` over `tokio::io::stdin/stdout` with strict `stderr`-only `tracing` output
+  - Design a composable `ToolRegistry` / `Workflow` registration API so `potato-review` can add custom workflows later without touching transport code
+  - Pin `Send` bounds with compile-time assertions and add unit tests for handshake, schema listing, valid calls, and `isError: true` responses
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 4.9_
+
+- [x] 2. Port `iac-hardening` MCP server with native Tree-sitter HCL and YAML parsing
+- [x] 2.1 Capture characterization fixtures from `server/iac/index.mjs`
+  - Create shared Terraform (`.tf`, `.tf.json`) and Kubernetes (`.yaml`, `.yml`, multi-doc, malformed) fixture corpus covering `iac_inventory` and all 74 `iac_check` rules
+  - Record reference `tools/list`, `iac_inventory`, and `iac_check` outputs from `node server/iac/index.mjs` as golden characterization expectations
+  - _Requirements: 2.4, 3.4, 6.1_
+- [x] 2.2 (P) Implement native HCL parser using `tree-sitter` and `tree-sitter-hcl`
+  - Link `tree-sitter` and `tree-sitter-hcl` statically (zero `.wasm` files, zero workspace `unsafe`)
+  - Model Terraform blocks (`Resource`, `Data`, `Module`, `Provider`, `Variable`, `Locals`), attributes, and 1-based `LineRange` as owned Rust structs/enums (no `bool` flags or sentinel values)
+  - Support `.tf.json` alongside `.tf` and verify against HCL characterization fixtures
+  - _Boundary: iac-hardening::hcl_parser_
+  - _Depends: 2.1_
+  - _Requirements: 2.1, 2.2_
+- [x] 2.3 (P) Implement multi-document Kubernetes YAML parser with line tracking
+  - Parse `.yaml`/`.yml` multi-document manifests with 1-based line tracking and typed `K8sObject` structs (`api_version`, `kind`, `metadata`, `spec`)
+  - Record per-document parse diagnostics as typed `ParseDiagnostic` values without aborting directory scans
+  - Verify against valid, multi-doc, and malformed YAML characterization fixtures
+  - _Boundary: iac-hardening::k8s_parser_
+  - _Depends: 2.1_
+  - _Requirements: 2.3_
+- [x] 2.4 Implement path-confined directory scanner and `iac_inventory` tool
+  - Combine HCL and K8s parsers with deterministic path sorting (`BTreeMap` / `sort_by`) and root path confinement (`PathBuf` canonicalization)
+  - Verify `iac_inventory` output matches golden characterization output from `server/iac/index.mjs`
+  - _Depends: 2.2, 2.3_
+  - _Requirements: 2.4_
+- [x] 2.5 (P) Port all 28 AWS hardening rules (`AWS-NET-01` through `AWS-KMS-01`, in the reference's `implemented_checks` order)
+  - Model `RuleId`, `Severity`, and `Finding` with strongly typed enums/structs
+  - Implement all 28 AWS rules with positive and negative unit tests pinned to characterization fixtures
+  - _Boundary: iac-hardening::rules::aws_
+  - _Depends: 2.2_
+  - _Requirements: 3.1_
+- [x] 2.6 (P) Port all 26 GCP hardening rules (`GCP-GCE-01` through `GCP-SQL-02`)
+  - Implement all 26 GCP rules with positive and negative unit tests pinned to characterization fixtures
+  - _Boundary: iac-hardening::rules::gcp_
+  - _Depends: 2.2_
+  - _Requirements: 3.2_
+- [x] 2.7 (P) Port all 20 Kubernetes hardening rules (`K8S-CTRL-01` through `K8S-RBAC-03`)
+  - Implement all 20 Kubernetes rules with positive and negative unit tests pinned to characterization fixtures
+  - _Boundary: iac-hardening::rules::k8s_
+  - _Depends: 2.3_
+  - _Requirements: 3.3_
+- [x] 2.8 Wire `iac_check` engine and `iac-hardening` binary entry point
+  - Register `iac_inventory` and `iac_check` with exact schemas from `mcp-manifest.json` and deterministic finding ordering
+  - Verify standalone single-binary execution with `cargo clippy --all-targets -- -D warnings` and `cargo test`
+  - _Depends: 1.2, 2.4, 2.5, 2.6, 2.7_
+  - _Requirements: 1.1, 1.2, 3.4, 5.2_
+
+- [x] 3. Port `potato-review` MCP server (32 tools + extensible workflow architecture)
+- [x] 3.1 Capture characterization fixtures from `server/generated/index.mjs`
+  - Record reference `tools/list` schemas and representative `tools/call` outputs on a temporary git fixture repo for review, scan, entrypoints, findings, and surface-map workflows
+  - Document intentional `sunfire` → `potato` renames (`potato-review`, `POTATO_RG`, report branding)
+  - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 6.1_
+- [x] 3.2 (P) Implement atomic run state store, `git` wrapper, and repo inspection tools
+  - Model domain IDs (`RunId`, `FindingId`, `EntrypointId`) as newtypes and file/run states as enums (making invalid states unrepresentable)
+  - Implement atomic JSON persistence (temp file + rename), cross-platform `git` CLI wrapper (`file_diff`), and path-confined `repo_read`, `repo_list`, `repo_search` (native `ignore` + `grep-searcher` with `POTATO_RG` override)
+  - Verify with unit tests on temporary git repositories
+  - _Boundary: potato-review::state, potato-review::git, potato-review::repo_
+  - _Depends: 3.1_
+  - _Requirements: 4.3, 4.6, 5.3_
+- [x] 3.3 Implement review lifecycle, whole-repo scan, and batch dispatch workflow module
+  - Implement `start_review`, `review_status`, `reset_file`, `start_scan`, `select_files`, `dispatch`, `batch_instructions`, `scan_record` as a self-contained workflow module
+  - Verify state transitions and deterministic batch ordering against characterization fixtures
+  - _Depends: 3.2_
+  - _Requirements: 4.1, 4.2, 4.9_
+- [x] 3.4 (P) Implement entry-point, finding, and file-completion CRUD workflow module
+  - Implement `entrypoints_{add,list,replace,delete,submit}`, `findings_{add,list,replace,delete}`, `file_submit`, `file_fail`
+  - Verify input validation, deterministic ID/list ordering, and structured error responses
+  - _Boundary: potato-review::records_
+  - _Depends: 3.2_
+  - _Requirements: 4.3, 4.4, 4.9_
+- [x] 3.5 (P) Implement attack-surface-map workflow module
+  - Implement `map_start`, `map_entrypoints_add`, `map_plan`, `map_dispatch`, `map_submit`, `map_status`, `map_report`
+  - Embed `server/pages/security-map/index.html` via `include_str!`
+  - _Boundary: potato-review::surface_map_
+  - _Depends: 3.2_
+  - _Requirements: 4.5, 4.7, 4.9_
+- [x] 3.6 Implement report generators (`review_report`), loopback HTTP server (`open_report`), and `potato-review` binary
+  - Implement Markdown, SARIF 2.1.0, and HTML report generators with `potato` branding
+  - Implement `open_report` with ephemeral-port `127.0.0.1:0` HTTP server
+  - Wire all 32 tools into `potato-review` via the composable `Workflow` registry; verify `cargo clippy --all-targets -- -D warnings` and `cargo test`
+  - _Depends: 1.2, 3.3, 3.4, 3.5_
+  - _Requirements: 4.1, 4.7, 4.8, 4.9, 5.2_
+
+- [x] 4. Differential parity verification, `PORTING.md`, and cross-platform single-binary CI
+- [x] 4.1 Build differential parity test harness (`rust/tests/parity`) and write `PORTING.md`
+  - Spawn reference Node.js `.mjs` servers and Rust binaries over stdio on shared fixtures; assert schema and semantic output parity (accounting for intentional `sunfire` → `potato` renames)
+  - Write `rust/PORTING.md` documenting API mapping, test mapping, deliberate differences, preserved quirks, and verification command results
+  - _Depends: 2.8, 3.6_
+  - _Requirements: 3.4, 6.1, 6.2_
+- [x] 4.2 Add cross-platform release build matrix for Windows, Linux, and macOS
+  - Add GitHub Actions workflow running `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, and release builds for `x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`/`musl`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, and `aarch64-apple-darwin`
+  - Verify single-binary execution with no Node.js or `.wasm` files present
+  - _Depends: 4.1_
+  - _Requirements: 5.1, 5.2, 5.3, 5.4, 6.3_
+
+- [x] 5. Build and package the OpenCode V2 plugin (`opencode-potato`)
+- [x] 5.1 Scaffold OpenCode V2 plugin package (`opencode-plugin/`)
+  - Create `package.json` (`name: "opencode-potato"`, `@opencode/plugin` dependency, `exports: { ".": "./src/index.ts" }`)
+  - Implement OS/arch binary resolver (`src/binaries.ts`) supporting bundled `bin/<platform>-<arch>/` binaries and `ctx.options` overrides
+  - _Requirements: 7.1, 7.2, 7.5, 7.6_
+- [x] 5.2 Implement `Plugin.define` (`id: "potato"`) registering Rust MCP servers, skills, and knowledge references
+  - Register `potato-review` and `iac-hardening` local stdio MCP servers via `ctx.mcp.transform`
+  - Register all 7 security skills via `ctx.skill.transform` and `knowledge/` via `ctx.reference.transform`
+  - Verify loading in OpenCode via `.opencode/plugins/` and `opencode.jsonc` `plugins` entry
+  - _Depends: 4.2, 5.1_
+  - _Requirements: 7.2, 7.3, 7.4, 7.5, 7.6_

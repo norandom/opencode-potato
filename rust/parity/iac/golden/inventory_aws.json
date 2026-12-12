@@ -1,0 +1,587 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"scope\":\"aws\",\"summary\":\"6 .tf files, 65 resources, 1 data sources, 2 module calls (1 remote); 0 YAML files, 0 Kubernetes objects\",\"files\":{\"terraform\":6,\"tfvars\":1,\"yaml\":0,\"yaml_with_kubernetes_objects\":0,\"kustomizations\":0},\"providers\":[{\"name\":\"aws\",\"resources\":65}],\"resource_types\":[{\"type\":\"aws_api_gateway_method\",\"count\":2},{\"type\":\"aws_cloudfront_distribution\",\"count\":1},{\"type\":\"aws_cloudtrail\",\"count\":1},{\"type\":\"aws_codebuild_project\",\"count\":1},{\"type\":\"aws_db_instance\",\"count\":1},{\"type\":\"aws_db_snapshot\",\"count\":1},{\"type\":\"aws_default_security_group\",\"count\":2},{\"type\":\"aws_ebs_volume\",\"count\":1},{\"type\":\"aws_ecr_repository\",\"count\":1},{\"type\":\"aws_ecs_service\",\"count\":1},{\"type\":\"aws_ecs_task_definition\",\"count\":1},{\"type\":\"aws_eks_cluster\",\"count\":1},{\"type\":\"aws_eks_node_group\",\"count\":1},{\"type\":\"aws_elasticache_replication_group\",\"count\":1},{\"type\":\"aws_flow_log\",\"count\":1},{\"type\":\"aws_iam_access_key\",\"count\":1},{\"type\":\"aws_iam_policy\",\"count\":5},{\"type\":\"aws_iam_role\",\"count\":3},{\"type\":\"aws_iam_role_policy_attachment\",\"count\":2},{\"type\":\"aws_instance\",\"count\":2},{\"type\":\"aws_kinesis_stream\",\"count\":1},{\"type\":\"aws_kms_key\",\"count\":2},{\"type\":\"aws_lambda_function_url\",\"count\":1},{\"type\":\"aws_lambda_permission\",\"count\":1},{\"type\":\"aws_lb\",\"count\":1},{\"type\":\"aws_lb_listener\",\"count\":3},{\"type\":\"aws_mwaa_environment\",\"count\":1},{\"type\":\"aws_network_acl\",\"count\":2},{\"type\":\"aws_network_acl_rule\",\"count\":1},{\"type\":\"aws_opensearch_domain\",\"count\":1},{\"type\":\"aws_s3_bucket\",\"count\":2},{\"type\":\"aws_s3_bucket_acl\",\"count\":1},{\"type\":\"aws_s3_bucket_logging\",\"count\":1},{\"type\":\"aws_s3_bucket_policy\",\"count\":1},{\"type\":\"aws_s3_bucket_public_access_block\",\"count\":2},{\"type\":\"aws_s3_bucket_server_side_encryption_configuration\",\"count\":1},{\"type\":\"aws_s3_bucket_versioning\",\"count\":1},{\"type\":\"aws_security_group\",\"count\":5},{\"type\":\"aws_security_group_rule\",\"count\":1},{\"type\":\"aws_sns_topic\",\"count\":1},{\"type\":\"aws_sqs_queue\",\"count\":1},{\"type\":\"aws_subnet\",\"count\":1},{\"type\":\"aws_vpc\",\"count\":2},{\"type\":\"aws_vpc_security_group_ingress_rule\",\"count\":1},{\"type\":\"data.aws_iam_policy_document\",\"count\":1}],\"folders\":[{\"folder\":\"aws\",\"role\":\"root or module (not called from the folder)\",\"tf_files\":5,\"resources\":64,\"data_sources\":1,\"module_calls\":2,\"count\":1,\"for_each\":1,\"dynamic_blocks\":1},{\"folder\":\"aws/modules/sg\",\"role\":\"local module\",\"tf_files\":1,\"resources\":1,\"data_sources\":0,\"module_calls\":0,\"count\":0,\"for_each\":0,\"dynamic_blocks\":0}],\"modules\":[{\"call\":\"module.local_sg\",\"file\":\"aws/dynamic_eval.tf\",\"line\":60,\"source\":\"./modules/sg\",\"kind\":\"local\",\"folder\":\"aws/modules/sg\"},{\"call\":\"module.remote_admin\",\"file\":\"aws/iam.tf\",\"line\":168,\"source\":\"terraform-aws-modules/iam/aws//modules/iam-assumable-role\",\"kind\":\"remote\"}],\"kubernetes_kinds\":[],\"resources\":[{\"address\":\"aws_instance.no_imds\",\"file\":\"aws/compute_ops.tf\",\"line\":1},{\"address\":\"aws_instance.hardened_imds\",\"file\":\"aws/compute_ops.tf\",\"line\":7},{\"address\":\"aws_ecs_task_definition.priv_task\",\"file\":\"aws/compute_ops.tf\",\"line\":18},{\"address\":\"aws_codebuild_project.priv_build\",\"file\":\"aws/compute_ops.tf\",\"line\":29},{\"address\":\"aws_eks_cluster.open_eks\",\"file\":\"aws/compute_ops.tf\",\"line\":36},{\"address\":\"aws_lambda_function_url.open_url\",\"file\":\"aws/compute_ops.tf\",\"line\":45},{\"address\":\"aws_api_gateway_method.open_get\",\"file\":\"aws/compute_ops.tf\",\"line\":50},{\"address\":\"aws_api_gateway_method.safe_options\",\"file\":\"aws/compute_ops.tf\",\"line\":57},{\"address\":\"aws_ecr_repository.mutable_repo\",\"file\":\"aws/compute_ops.tf\",\"line\":64},{\"address\":\"aws_cloudtrail.weak_trail\",\"file\":\"aws/compute_ops.tf\",\"line\":68},{\"address\":\"aws_lb.no_logs\",\"file\":\"aws/compute_ops.tf\",\"line\":76},{\"address\":\"aws_kms_key.asymmetric_safe\",\"file\":\"aws/compute_ops.tf\",\"line\":81},{\"address\":\"aws_security_group.dynamic_sg\",\"file\":\"aws/dynamic_eval.tf\",\"line\":23},{\"address\":\"aws_security_group.disabled_sg\",\"file\":\"aws/dynamic_eval.tf\",\"line\":37,\"iterates\":\"count\"},{\"address\":\"aws_security_group.unresolved_sg\",\"file\":\"aws/dynamic_eval.tf\",\"line\":49},{\"address\":\"aws_iam_policy.admin_star\",\"file\":\"aws/iam.tf\",\"line\":1},{\"address\":\"aws_iam_policy.wildcard_scoped\",\"file\":\"aws/iam.tf\",\"line\":16},{\"address\":\"aws_iam_policy.privesc_and_data\",\"file\":\"aws/iam.tf\",\"line\":30},{\"address\":\"aws_iam_policy.from_file_json\",\"file\":\"aws/iam.tf\",\"line\":55},{\"address\":\"aws_iam_policy.unread_not_json\",\"file\":\"aws/iam.tf\",\"line\":60},{\"address\":\"data.aws_iam_policy_document.open_trust\",\"file\":\"aws/iam.tf\",\"line\":65},{\"address\":\"aws_iam_role.open_role\",\"file\":\"aws/iam.tf\",\"line\":76},{\"address\":\"aws_iam_role.narrowed_trust\",\"file\":\"aws/iam.tf\",\"line\":81},{\"address\":\"aws_iam_role.oidc_open\",\"file\":\"aws/iam.tf\",\"line\":100},{\"address\":\"aws_iam_role_policy_attachment.managed_admin\",\"file\":\"aws/iam.tf\",\"line\":114},{\"address\":\"aws_iam_role_policy_attachment.managed_power\",\"file\":\"aws/iam.tf\",\"line\":119},{\"address\":\"aws_s3_bucket_policy.open_bucket_policy\",\"file\":\"aws/iam.tf\",\"line\":124},{\"address\":\"aws_lambda_permission.open_service\",\"file\":\"aws/iam.tf\",\"line\":141},{\"address\":\"aws_kms_key.root_default_policy\",\"file\":\"aws/iam.tf\",\"line\":147},{\"address\":\"aws_iam_access_key.user_key\",\"file\":\"aws/iam.tf\",\"line\":164},{\"address\":\"aws_security_group.mod_sg\",\"file\":\"aws/modules/sg/main.tf\",\"line\":5},{\"address\":\"aws_vpc.main\",\"file\":\"aws/net.tf\",\"line\":1},{\"address\":\"aws_vpc.hardened\",\"file\":\"aws/net.tf\",\"line\":5},{\"address\":\"aws_default_security_group.hardened_default\",\"file\":\"aws/net.tf\",\"line\":9},{\"address\":\"aws_flow_log.hardened_logs\",\"file\":\"aws/net.tf\",\"line\":13},{\"address\":\"aws_default_security_group.open_default\",\"file\":\"aws/net.tf\",\"line\":18},{\"address\":\"aws_security_group.web_and_admin\",\"file\":\"aws/net.tf\",\"line\":28},{\"address\":\"aws_security_group_rule.rdp_open\",\"file\":\"aws/net.tf\",\"line\":54},{\"address\":\"aws_vpc_security_group_ingress_rule.all_ipv6\",\"file\":\"aws/net.tf\",\"line\":63},{\"address\":\"aws_eks_node_group.open_ssh\",\"file\":\"aws/net.tf\",\"line\":69},{\"address\":\"aws_network_acl.open_nacl\",\"file\":\"aws/net.tf\",\"line\":79},{\"address\":\"aws_network_acl.denied_nacl\",\"file\":\"aws/net.tf\",\"line\":92},{\"address\":\"aws_network_acl_rule.allow_all\",\"file\":\"aws/net.tf\",\"line\":114},{\"address\":\"aws_subnet.public\",\"file\":\"aws/net.tf\",\"line\":123},{\"address\":\"aws_ecs_service.public_svc\",\"file\":\"aws/net.tf\",\"line\":129},{\"address\":\"aws_s3_bucket.public_and_bare\",\"file\":\"aws/s3_db_enc.tf\",\"line\":1},{\"address\":\"aws_s3_bucket_acl.grant_all\",\"file\":\"aws/s3_db_enc.tf\",\"line\":6},{\"address\":\"aws_s3_bucket.hardened\",\"file\":\"aws/s3_db_enc.tf\",\"line\":19},{\"address\":\"aws_s3_bucket_public_access_block.hardened\",\"file\":\"aws/s3_db_enc.tf\",\"line\":23},{\"address\":\"aws_s3_bucket_public_access_block.partial_pab\",\"file\":\"aws/s3_db_enc.tf\",\"line\":31},{\"address\":\"aws_s3_bucket_server_side_encryption_configuration.hardened\",\"file\":\"aws/s3_db_enc.tf\",\"line\":37},{\"address\":\"aws_s3_bucket_versioning.hardened\",\"file\":\"aws/s3_db_enc.tf\",\"line\":41},{\"address\":\"aws_s3_bucket_logging.hardened\",\"file\":\"aws/s3_db_enc.tf\",\"line\":48},{\"address\":\"aws_db_instance.public_db\",\"file\":\"aws/s3_db_enc.tf\",\"line\":54},{\"address\":\"aws_opensearch_domain.public_search\",\"file\":\"aws/s3_db_enc.tf\",\"line\":62},{\"address\":\"aws_mwaa_environment.public_airflow\",\"file\":\"aws/s3_db_enc.tf\",\"line\":66},{\"address\":\"aws_db_snapshot.public_snap\",\"file\":\"aws/s3_db_enc.tf\",\"line\":71},{\"address\":\"aws_ebs_volume.unencrypted\",\"file\":\"aws/s3_db_enc.tf\",\"line\":77},{\"address\":\"aws_sqs_queue.unencrypted\",\"file\":\"aws/s3_db_enc.tf\",\"line\":82},{\"address\":\"aws_sns_topic.unencrypted\",\"file\":\"aws/s3_db_enc.tf\",\"line\":87},{\"address\":\"aws_kinesis_stream.unencrypted\",\"file\":\"aws/s3_db_enc.tf\",\"line\":91},{\"address\":\"aws_elasticache_replication_group.unencrypted\",\"file\":\"aws/s3_db_enc.tf\",\"line\":96},{\"address\":\"aws_lb_listener.http_plain\",\"file\":\"aws/s3_db_enc.tf\",\"line\":103},{\"address\":\"aws_lb_listener.http_redirect_safe\",\"file\":\"aws/s3_db_enc.tf\",\"line\":113},{\"address\":\"aws_lb_listener.old_tls\",\"file\":\"aws/s3_db_enc.tf\",\"line\":127},{\"address\":\"aws_cloudfront_distribution.http_allowed\",\"file\":\"aws/s3_db_enc.tf\",\"line\":134}],\"kubernetes_objects\":[],\"parse_errors\":[],\"out_of_scope\":[],\"skipped\":[],\"notes\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "scope": "aws",
+    "summary": "6 .tf files, 65 resources, 1 data sources, 2 module calls (1 remote); 0 YAML files, 0 Kubernetes objects",
+    "files": {
+      "terraform": 6,
+      "tfvars": 1,
+      "yaml": 0,
+      "yaml_with_kubernetes_objects": 0,
+      "kustomizations": 0
+    },
+    "providers": [
+      {
+        "name": "aws",
+        "resources": 65
+      }
+    ],
+    "resource_types": [
+      {
+        "type": "aws_api_gateway_method",
+        "count": 2
+      },
+      {
+        "type": "aws_cloudfront_distribution",
+        "count": 1
+      },
+      {
+        "type": "aws_cloudtrail",
+        "count": 1
+      },
+      {
+        "type": "aws_codebuild_project",
+        "count": 1
+      },
+      {
+        "type": "aws_db_instance",
+        "count": 1
+      },
+      {
+        "type": "aws_db_snapshot",
+        "count": 1
+      },
+      {
+        "type": "aws_default_security_group",
+        "count": 2
+      },
+      {
+        "type": "aws_ebs_volume",
+        "count": 1
+      },
+      {
+        "type": "aws_ecr_repository",
+        "count": 1
+      },
+      {
+        "type": "aws_ecs_service",
+        "count": 1
+      },
+      {
+        "type": "aws_ecs_task_definition",
+        "count": 1
+      },
+      {
+        "type": "aws_eks_cluster",
+        "count": 1
+      },
+      {
+        "type": "aws_eks_node_group",
+        "count": 1
+      },
+      {
+        "type": "aws_elasticache_replication_group",
+        "count": 1
+      },
+      {
+        "type": "aws_flow_log",
+        "count": 1
+      },
+      {
+        "type": "aws_iam_access_key",
+        "count": 1
+      },
+      {
+        "type": "aws_iam_policy",
+        "count": 5
+      },
+      {
+        "type": "aws_iam_role",
+        "count": 3
+      },
+      {
+        "type": "aws_iam_role_policy_attachment",
+        "count": 2
+      },
+      {
+        "type": "aws_instance",
+        "count": 2
+      },
+      {
+        "type": "aws_kinesis_stream",
+        "count": 1
+      },
+      {
+        "type": "aws_kms_key",
+        "count": 2
+      },
+      {
+        "type": "aws_lambda_function_url",
+        "count": 1
+      },
+      {
+        "type": "aws_lambda_permission",
+        "count": 1
+      },
+      {
+        "type": "aws_lb",
+        "count": 1
+      },
+      {
+        "type": "aws_lb_listener",
+        "count": 3
+      },
+      {
+        "type": "aws_mwaa_environment",
+        "count": 1
+      },
+      {
+        "type": "aws_network_acl",
+        "count": 2
+      },
+      {
+        "type": "aws_network_acl_rule",
+        "count": 1
+      },
+      {
+        "type": "aws_opensearch_domain",
+        "count": 1
+      },
+      {
+        "type": "aws_s3_bucket",
+        "count": 2
+      },
+      {
+        "type": "aws_s3_bucket_acl",
+        "count": 1
+      },
+      {
+        "type": "aws_s3_bucket_logging",
+        "count": 1
+      },
+      {
+        "type": "aws_s3_bucket_policy",
+        "count": 1
+      },
+      {
+        "type": "aws_s3_bucket_public_access_block",
+        "count": 2
+      },
+      {
+        "type": "aws_s3_bucket_server_side_encryption_configuration",
+        "count": 1
+      },
+      {
+        "type": "aws_s3_bucket_versioning",
+        "count": 1
+      },
+      {
+        "type": "aws_security_group",
+        "count": 5
+      },
+      {
+        "type": "aws_security_group_rule",
+        "count": 1
+      },
+      {
+        "type": "aws_sns_topic",
+        "count": 1
+      },
+      {
+        "type": "aws_sqs_queue",
+        "count": 1
+      },
+      {
+        "type": "aws_subnet",
+        "count": 1
+      },
+      {
+        "type": "aws_vpc",
+        "count": 2
+      },
+      {
+        "type": "aws_vpc_security_group_ingress_rule",
+        "count": 1
+      },
+      {
+        "type": "data.aws_iam_policy_document",
+        "count": 1
+      }
+    ],
+    "folders": [
+      {
+        "folder": "aws",
+        "role": "root or module (not called from the folder)",
+        "tf_files": 5,
+        "resources": 64,
+        "data_sources": 1,
+        "module_calls": 2,
+        "count": 1,
+        "for_each": 1,
+        "dynamic_blocks": 1
+      },
+      {
+        "folder": "aws/modules/sg",
+        "role": "local module",
+        "tf_files": 1,
+        "resources": 1,
+        "data_sources": 0,
+        "module_calls": 0,
+        "count": 0,
+        "for_each": 0,
+        "dynamic_blocks": 0
+      }
+    ],
+    "modules": [
+      {
+        "call": "module.local_sg",
+        "file": "aws/dynamic_eval.tf",
+        "line": 60,
+        "source": "./modules/sg",
+        "kind": "local",
+        "folder": "aws/modules/sg"
+      },
+      {
+        "call": "module.remote_admin",
+        "file": "aws/iam.tf",
+        "line": 168,
+        "source": "terraform-aws-modules/iam/aws//modules/iam-assumable-role",
+        "kind": "remote"
+      }
+    ],
+    "kubernetes_kinds": [],
+    "resources": [
+      {
+        "address": "aws_instance.no_imds",
+        "file": "aws/compute_ops.tf",
+        "line": 1
+      },
+      {
+        "address": "aws_instance.hardened_imds",
+        "file": "aws/compute_ops.tf",
+        "line": 7
+      },
+      {
+        "address": "aws_ecs_task_definition.priv_task",
+        "file": "aws/compute_ops.tf",
+        "line": 18
+      },
+      {
+        "address": "aws_codebuild_project.priv_build",
+        "file": "aws/compute_ops.tf",
+        "line": 29
+      },
+      {
+        "address": "aws_eks_cluster.open_eks",
+        "file": "aws/compute_ops.tf",
+        "line": 36
+      },
+      {
+        "address": "aws_lambda_function_url.open_url",
+        "file": "aws/compute_ops.tf",
+        "line": 45
+      },
+      {
+        "address": "aws_api_gateway_method.open_get",
+        "file": "aws/compute_ops.tf",
+        "line": 50
+      },
+      {
+        "address": "aws_api_gateway_method.safe_options",
+        "file": "aws/compute_ops.tf",
+        "line": 57
+      },
+      {
+        "address": "aws_ecr_repository.mutable_repo",
+        "file": "aws/compute_ops.tf",
+        "line": 64
+      },
+      {
+        "address": "aws_cloudtrail.weak_trail",
+        "file": "aws/compute_ops.tf",
+        "line": 68
+      },
+      {
+        "address": "aws_lb.no_logs",
+        "file": "aws/compute_ops.tf",
+        "line": 76
+      },
+      {
+        "address": "aws_kms_key.asymmetric_safe",
+        "file": "aws/compute_ops.tf",
+        "line": 81
+      },
+      {
+        "address": "aws_security_group.dynamic_sg",
+        "file": "aws/dynamic_eval.tf",
+        "line": 23
+      },
+      {
+        "address": "aws_security_group.disabled_sg",
+        "file": "aws/dynamic_eval.tf",
+        "line": 37,
+        "iterates": "count"
+      },
+      {
+        "address": "aws_security_group.unresolved_sg",
+        "file": "aws/dynamic_eval.tf",
+        "line": 49
+      },
+      {
+        "address": "aws_iam_policy.admin_star",
+        "file": "aws/iam.tf",
+        "line": 1
+      },
+      {
+        "address": "aws_iam_policy.wildcard_scoped",
+        "file": "aws/iam.tf",
+        "line": 16
+      },
+      {
+        "address": "aws_iam_policy.privesc_and_data",
+        "file": "aws/iam.tf",
+        "line": 30
+      },
+      {
+        "address": "aws_iam_policy.from_file_json",
+        "file": "aws/iam.tf",
+        "line": 55
+      },
+      {
+        "address": "aws_iam_policy.unread_not_json",
+        "file": "aws/iam.tf",
+        "line": 60
+      },
+      {
+        "address": "data.aws_iam_policy_document.open_trust",
+        "file": "aws/iam.tf",
+        "line": 65
+      },
+      {
+        "address": "aws_iam_role.open_role",
+        "file": "aws/iam.tf",
+        "line": 76
+      },
+      {
+        "address": "aws_iam_role.narrowed_trust",
+        "file": "aws/iam.tf",
+        "line": 81
+      },
+      {
+        "address": "aws_iam_role.oidc_open",
+        "file": "aws/iam.tf",
+        "line": 100
+      },
+      {
+        "address": "aws_iam_role_policy_attachment.managed_admin",
+        "file": "aws/iam.tf",
+        "line": 114
+      },
+      {
+        "address": "aws_iam_role_policy_attachment.managed_power",
+        "file": "aws/iam.tf",
+        "line": 119
+      },
+      {
+        "address": "aws_s3_bucket_policy.open_bucket_policy",
+        "file": "aws/iam.tf",
+        "line": 124
+      },
+      {
+        "address": "aws_lambda_permission.open_service",
+        "file": "aws/iam.tf",
+        "line": 141
+      },
+      {
+        "address": "aws_kms_key.root_default_policy",
+        "file": "aws/iam.tf",
+        "line": 147
+      },
+      {
+        "address": "aws_iam_access_key.user_key",
+        "file": "aws/iam.tf",
+        "line": 164
+      },
+      {
+        "address": "aws_security_group.mod_sg",
+        "file": "aws/modules/sg/main.tf",
+        "line": 5
+      },
+      {
+        "address": "aws_vpc.main",
+        "file": "aws/net.tf",
+        "line": 1
+      },
+      {
+        "address": "aws_vpc.hardened",
+        "file": "aws/net.tf",
+        "line": 5
+      },
+      {
+        "address": "aws_default_security_group.hardened_default",
+        "file": "aws/net.tf",
+        "line": 9
+      },
+      {
+        "address": "aws_flow_log.hardened_logs",
+        "file": "aws/net.tf",
+        "line": 13
+      },
+      {
+        "address": "aws_default_security_group.open_default",
+        "file": "aws/net.tf",
+        "line": 18
+      },
+      {
+        "address": "aws_security_group.web_and_admin",
+        "file": "aws/net.tf",
+        "line": 28
+      },
+      {
+        "address": "aws_security_group_rule.rdp_open",
+        "file": "aws/net.tf",
+        "line": 54
+      },
+      {
+        "address": "aws_vpc_security_group_ingress_rule.all_ipv6",
+        "file": "aws/net.tf",
+        "line": 63
+      },
+      {
+        "address": "aws_eks_node_group.open_ssh",
+        "file": "aws/net.tf",
+        "line": 69
+      },
+      {
+        "address": "aws_network_acl.open_nacl",
+        "file": "aws/net.tf",
+        "line": 79
+      },
+      {
+        "address": "aws_network_acl.denied_nacl",
+        "file": "aws/net.tf",
+        "line": 92
+      },
+      {
+        "address": "aws_network_acl_rule.allow_all",
+        "file": "aws/net.tf",
+        "line": 114
+      },
+      {
+        "address": "aws_subnet.public",
+        "file": "aws/net.tf",
+        "line": 123
+      },
+      {
+        "address": "aws_ecs_service.public_svc",
+        "file": "aws/net.tf",
+        "line": 129
+      },
+      {
+        "address": "aws_s3_bucket.public_and_bare",
+        "file": "aws/s3_db_enc.tf",
+        "line": 1
+      },
+      {
+        "address": "aws_s3_bucket_acl.grant_all",
+        "file": "aws/s3_db_enc.tf",
+        "line": 6
+      },
+      {
+        "address": "aws_s3_bucket.hardened",
+        "file": "aws/s3_db_enc.tf",
+        "line": 19
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.hardened",
+        "file": "aws/s3_db_enc.tf",
+        "line": 23
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.partial_pab",
+        "file": "aws/s3_db_enc.tf",
+        "line": 31
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.hardened",
+        "file": "aws/s3_db_enc.tf",
+        "line": 37
+      },
+      {
+        "address": "aws_s3_bucket_versioning.hardened",
+        "file": "aws/s3_db_enc.tf",
+        "line": 41
+      },
+      {
+        "address": "aws_s3_bucket_logging.hardened",
+        "file": "aws/s3_db_enc.tf",
+        "line": 48
+      },
+      {
+        "address": "aws_db_instance.public_db",
+        "file": "aws/s3_db_enc.tf",
+        "line": 54
+      },
+      {
+        "address": "aws_opensearch_domain.public_search",
+        "file": "aws/s3_db_enc.tf",
+        "line": 62
+      },
+      {
+        "address": "aws_mwaa_environment.public_airflow",
+        "file": "aws/s3_db_enc.tf",
+        "line": 66
+      },
+      {
+        "address": "aws_db_snapshot.public_snap",
+        "file": "aws/s3_db_enc.tf",
+        "line": 71
+      },
+      {
+        "address": "aws_ebs_volume.unencrypted",
+        "file": "aws/s3_db_enc.tf",
+        "line": 77
+      },
+      {
+        "address": "aws_sqs_queue.unencrypted",
+        "file": "aws/s3_db_enc.tf",
+        "line": 82
+      },
+      {
+        "address": "aws_sns_topic.unencrypted",
+        "file": "aws/s3_db_enc.tf",
+        "line": 87
+      },
+      {
+        "address": "aws_kinesis_stream.unencrypted",
+        "file": "aws/s3_db_enc.tf",
+        "line": 91
+      },
+      {
+        "address": "aws_elasticache_replication_group.unencrypted",
+        "file": "aws/s3_db_enc.tf",
+        "line": 96
+      },
+      {
+        "address": "aws_lb_listener.http_plain",
+        "file": "aws/s3_db_enc.tf",
+        "line": 103
+      },
+      {
+        "address": "aws_lb_listener.http_redirect_safe",
+        "file": "aws/s3_db_enc.tf",
+        "line": 113
+      },
+      {
+        "address": "aws_lb_listener.old_tls",
+        "file": "aws/s3_db_enc.tf",
+        "line": 127
+      },
+      {
+        "address": "aws_cloudfront_distribution.http_allowed",
+        "file": "aws/s3_db_enc.tf",
+        "line": 134
+      }
+    ],
+    "kubernetes_objects": [],
+    "parse_errors": [],
+    "out_of_scope": [],
+    "skipped": [],
+    "notes": []
+  }
+}

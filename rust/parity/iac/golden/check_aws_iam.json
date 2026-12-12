@@ -1,0 +1,295 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"scope\":\"aws\",\"summary\":\"11 candidate findings (critical 5, high 3, medium 2, low 1; 1 unresolved) on 67 Terraform resource instances and 0 Kubernetes objects\",\"counts\":{\"critical\":5,\"high\":3,\"medium\":2,\"low\":1,\"unresolved\":1},\"how_to_use\":\"These are candidates from static rules. For each: open the file at the line, apply the check's 'Not a finding when' (the verify field says what to decide), trace exposure, and set the final status (confirmed, unresolved or by-design). Then look for what the tool cannot check (unread_policies, remote modules, Helm, the checks in not_implemented). The coverage table is the report's coverage table.\",\"implemented_checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"not_implemented\":[],\"coverage\":[{\"type\":\"aws_iam_access_key\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"findings\":1},{\"type\":\"aws_iam_policy\",\"resources\":5,\"instances_checked\":5,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"findings\":5},{\"type\":\"aws_iam_role\",\"resources\":3,\"instances_checked\":3,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"findings\":1},{\"type\":\"aws_iam_role_policy_attachment\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"findings\":2},{\"type\":\"aws_kms_key\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"findings\":0},{\"type\":\"aws_lambda_permission\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"findings\":0},{\"type\":\"aws_s3_bucket_policy\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"findings\":0},{\"type\":\"data.aws_iam_policy_document\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\"],\"findings\":1}],\"findings\":[{\"check\":\"AWS-IAM-01\",\"file\":\"aws/iam.tf\",\"line\":3,\"resource\":\"aws_iam_policy.admin_star\",\"status\":\"confirmed\",\"evidence\":\"Sid \\\"Admin\\\": Action [*] on [*]\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"critical\",\"title\":\"Administrator-equivalent permissions\"},{\"check\":\"AWS-IAM-01\",\"file\":\"aws/iam.tf\",\"line\":116,\"resource\":\"aws_iam_role_policy_attachment.managed_admin\",\"status\":\"confirmed\",\"evidence\":\"policy_arn = \\\"arn:aws:iam::aws:policy/AdministratorAccess\\\": AWS managed AdministratorAccess attached\",\"severity\":\"critical\",\"title\":\"Administrator-equivalent permissions\"},{\"check\":\"AWS-IAM-01\",\"file\":\"aws/iam.tf\",\"line\":172,\"resource\":\"module.remote_admin\",\"status\":\"confirmed\",\"evidence\":\"policy_arns passes AWS managed AdministratorAccess into remote module \\\"remote_admin\\\" (terraform-aws-modules/iam/aws//modules/iam-assumable-role)\",\"verify\":\"The module attaches it to the role or user it creates: check who can assume or use that identity (Not a finding when: a break-glass administrator role whose trust is restricted to named principals with MFA).\",\"severity\":\"critical\",\"title\":\"Administrator-equivalent permissions\"},{\"check\":\"AWS-IAM-05\",\"file\":\"aws/iam.tf\",\"line\":66,\"resource\":\"data.aws_iam_policy_document.open_trust\",\"status\":\"confirmed\",\"evidence\":\"Principal {\\\"AWS\\\": \\\"*\\\"} without a narrowing condition; used by aws_iam_role.open_role (assume_role_policy)\",\"severity\":\"critical\",\"title\":\"Role that anyone can assume\"},{\"check\":\"AWS-IAM-05\",\"file\":\"aws/iam.tf\",\"line\":102,\"resource\":\"aws_iam_role.oidc_open\",\"status\":\"confirmed\",\"evidence\":\"Federated token.actions.githubusercontent.com without a condition on sub\",\"severity\":\"critical\",\"title\":\"Role that anyone can assume\"},{\"check\":\"AWS-IAM-02\",\"file\":\"aws/iam.tf\",\"line\":18,\"resource\":\"aws_iam_policy.wildcard_scoped\",\"status\":\"confirmed\",\"evidence\":\"Action [*] on [arn:aws:s3:::my-specific-bucket/*]\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"high\",\"title\":\"Wildcard action\"},{\"check\":\"AWS-IAM-03\",\"file\":\"aws/iam.tf\",\"line\":32,\"resource\":\"aws_iam_policy.privesc_and_data\",\"status\":\"confirmed\",\"evidence\":\"Action [iam:PassRole, s3:GetObject] on [*]: iam:passrole\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"high\",\"title\":\"Privilege escalation or credential access without constraint\"},{\"check\":\"AWS-IAM-03\",\"file\":\"aws/iam.tf\",\"line\":57,\"resource\":\"aws_iam_policy.from_file_json\",\"status\":\"confirmed\",\"evidence\":\"Action [secretsmanager:GetSecretValue] on [*]: secretsmanager:getsecretvalue\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"high\",\"title\":\"Privilege escalation or credential access without constraint\"},{\"check\":\"AWS-IAM-04\",\"file\":\"aws/iam.tf\",\"line\":32,\"resource\":\"aws_iam_policy.privesc_and_data\",\"status\":\"confirmed\",\"evidence\":\"Action [iam:PassRole, s3:GetObject] on [*]: s3:getobject\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"medium\",\"title\":\"Data or write access on every resource\"},{\"check\":\"AWS-IAM-04\",\"file\":\"aws/iam.tf\",\"line\":121,\"resource\":\"aws_iam_role_policy_attachment.managed_power\",\"status\":\"unresolved\",\"evidence\":\"policy_arn = \\\"arn:aws:iam::aws:policy/PowerUserAccess\\\": AWS managed PowerUserAccess (broad data or write access; not administrator-equivalent by its name)\",\"unresolved\":\"AWS managed policy: the tool cannot read its document; judge it by what it grants, never by its name\",\"severity\":\"medium\",\"title\":\"Data or write access on every resource\"},{\"check\":\"AWS-IAM-06\",\"file\":\"aws/iam.tf\",\"line\":164,\"resource\":\"aws_iam_access_key.user_key\",\"status\":\"confirmed\",\"evidence\":\"access key created in Terraform (the secret lands in state)\",\"severity\":\"low\",\"title\":\"Long-lived IAM users with direct permissions\"}],\"set_aside\":[{\"check\":\"AWS-IAM-01..04\",\"file\":\"aws/iam.tf\",\"line\":32,\"resource\":\"aws_iam_policy.privesc_and_data\",\"reason\":\"Sid \\\"NarrowedByCondition\\\": Action [s3:GetObject] on [*]: narrowed by condition StringEquals aws:SourceAccount\"},{\"check\":\"AWS-IAM-03\",\"file\":\"aws/iam.tf\",\"line\":150,\"resource\":\"aws_kms_key.root_default_policy\",\"reason\":\"key policy statement for the account root (standard default key policy)\"},{\"check\":\"AWS-IAM-05\",\"file\":\"aws/iam.tf\",\"line\":83,\"resource\":\"aws_iam_role.narrowed_trust\",\"reason\":\"Principal * narrowed by StringEquals sts:ExternalId\"}],\"unread_policies\":[{\"file\":\"aws/iam.tf\",\"line\":62,\"resource\":\"aws_iam_policy.unread_not_json\",\"instance\":\"aws_iam_policy.unread_not_json\",\"why\":\"the policy is not JSON\"}],\"notes\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "scope": "aws",
+    "summary": "11 candidate findings (critical 5, high 3, medium 2, low 1; 1 unresolved) on 67 Terraform resource instances and 0 Kubernetes objects",
+    "counts": {
+      "critical": 5,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "unresolved": 1
+    },
+    "how_to_use": "These are candidates from static rules. For each: open the file at the line, apply the check's 'Not a finding when' (the verify field says what to decide), trace exposure, and set the final status (confirmed, unresolved or by-design). Then look for what the tool cannot check (unread_policies, remote modules, Helm, the checks in not_implemented). The coverage table is the report's coverage table.",
+    "implemented_checks": [
+      "AWS-IAM-01",
+      "AWS-IAM-02",
+      "AWS-IAM-03",
+      "AWS-IAM-04",
+      "AWS-IAM-05",
+      "AWS-IAM-06"
+    ],
+    "not_implemented": [],
+    "coverage": [
+      {
+        "type": "aws_iam_access_key",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_iam_policy",
+        "resources": 5,
+        "instances_checked": 5,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06"
+        ],
+        "findings": 5
+      },
+      {
+        "type": "aws_iam_role",
+        "resources": 3,
+        "instances_checked": 3,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_iam_role_policy_attachment",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "aws_kms_key",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06"
+        ],
+        "findings": 0
+      },
+      {
+        "type": "aws_lambda_permission",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06"
+        ],
+        "findings": 0
+      },
+      {
+        "type": "aws_s3_bucket_policy",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06"
+        ],
+        "findings": 0
+      },
+      {
+        "type": "data.aws_iam_policy_document",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06"
+        ],
+        "findings": 1
+      }
+    ],
+    "findings": [
+      {
+        "check": "AWS-IAM-01",
+        "file": "aws/iam.tf",
+        "line": 3,
+        "resource": "aws_iam_policy.admin_star",
+        "status": "confirmed",
+        "evidence": "Sid \"Admin\": Action [*] on [*]",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "critical",
+        "title": "Administrator-equivalent permissions"
+      },
+      {
+        "check": "AWS-IAM-01",
+        "file": "aws/iam.tf",
+        "line": 116,
+        "resource": "aws_iam_role_policy_attachment.managed_admin",
+        "status": "confirmed",
+        "evidence": "policy_arn = \"arn:aws:iam::aws:policy/AdministratorAccess\": AWS managed AdministratorAccess attached",
+        "severity": "critical",
+        "title": "Administrator-equivalent permissions"
+      },
+      {
+        "check": "AWS-IAM-01",
+        "file": "aws/iam.tf",
+        "line": 172,
+        "resource": "module.remote_admin",
+        "status": "confirmed",
+        "evidence": "policy_arns passes AWS managed AdministratorAccess into remote module \"remote_admin\" (terraform-aws-modules/iam/aws//modules/iam-assumable-role)",
+        "verify": "The module attaches it to the role or user it creates: check who can assume or use that identity (Not a finding when: a break-glass administrator role whose trust is restricted to named principals with MFA).",
+        "severity": "critical",
+        "title": "Administrator-equivalent permissions"
+      },
+      {
+        "check": "AWS-IAM-05",
+        "file": "aws/iam.tf",
+        "line": 66,
+        "resource": "data.aws_iam_policy_document.open_trust",
+        "status": "confirmed",
+        "evidence": "Principal {\"AWS\": \"*\"} without a narrowing condition; used by aws_iam_role.open_role (assume_role_policy)",
+        "severity": "critical",
+        "title": "Role that anyone can assume"
+      },
+      {
+        "check": "AWS-IAM-05",
+        "file": "aws/iam.tf",
+        "line": 102,
+        "resource": "aws_iam_role.oidc_open",
+        "status": "confirmed",
+        "evidence": "Federated token.actions.githubusercontent.com without a condition on sub",
+        "severity": "critical",
+        "title": "Role that anyone can assume"
+      },
+      {
+        "check": "AWS-IAM-02",
+        "file": "aws/iam.tf",
+        "line": 18,
+        "resource": "aws_iam_policy.wildcard_scoped",
+        "status": "confirmed",
+        "evidence": "Action [*] on [arn:aws:s3:::my-specific-bucket/*]",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "high",
+        "title": "Wildcard action"
+      },
+      {
+        "check": "AWS-IAM-03",
+        "file": "aws/iam.tf",
+        "line": 32,
+        "resource": "aws_iam_policy.privesc_and_data",
+        "status": "confirmed",
+        "evidence": "Action [iam:PassRole, s3:GetObject] on [*]: iam:passrole",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "high",
+        "title": "Privilege escalation or credential access without constraint"
+      },
+      {
+        "check": "AWS-IAM-03",
+        "file": "aws/iam.tf",
+        "line": 57,
+        "resource": "aws_iam_policy.from_file_json",
+        "status": "confirmed",
+        "evidence": "Action [secretsmanager:GetSecretValue] on [*]: secretsmanager:getsecretvalue",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "high",
+        "title": "Privilege escalation or credential access without constraint"
+      },
+      {
+        "check": "AWS-IAM-04",
+        "file": "aws/iam.tf",
+        "line": 32,
+        "resource": "aws_iam_policy.privesc_and_data",
+        "status": "confirmed",
+        "evidence": "Action [iam:PassRole, s3:GetObject] on [*]: s3:getobject",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "medium",
+        "title": "Data or write access on every resource"
+      },
+      {
+        "check": "AWS-IAM-04",
+        "file": "aws/iam.tf",
+        "line": 121,
+        "resource": "aws_iam_role_policy_attachment.managed_power",
+        "status": "unresolved",
+        "evidence": "policy_arn = \"arn:aws:iam::aws:policy/PowerUserAccess\": AWS managed PowerUserAccess (broad data or write access; not administrator-equivalent by its name)",
+        "unresolved": "AWS managed policy: the tool cannot read its document; judge it by what it grants, never by its name",
+        "severity": "medium",
+        "title": "Data or write access on every resource"
+      },
+      {
+        "check": "AWS-IAM-06",
+        "file": "aws/iam.tf",
+        "line": 164,
+        "resource": "aws_iam_access_key.user_key",
+        "status": "confirmed",
+        "evidence": "access key created in Terraform (the secret lands in state)",
+        "severity": "low",
+        "title": "Long-lived IAM users with direct permissions"
+      }
+    ],
+    "set_aside": [
+      {
+        "check": "AWS-IAM-01..04",
+        "file": "aws/iam.tf",
+        "line": 32,
+        "resource": "aws_iam_policy.privesc_and_data",
+        "reason": "Sid \"NarrowedByCondition\": Action [s3:GetObject] on [*]: narrowed by condition StringEquals aws:SourceAccount"
+      },
+      {
+        "check": "AWS-IAM-03",
+        "file": "aws/iam.tf",
+        "line": 150,
+        "resource": "aws_kms_key.root_default_policy",
+        "reason": "key policy statement for the account root (standard default key policy)"
+      },
+      {
+        "check": "AWS-IAM-05",
+        "file": "aws/iam.tf",
+        "line": 83,
+        "resource": "aws_iam_role.narrowed_trust",
+        "reason": "Principal * narrowed by StringEquals sts:ExternalId"
+      }
+    ],
+    "unread_policies": [
+      {
+        "file": "aws/iam.tf",
+        "line": 62,
+        "resource": "aws_iam_policy.unread_not_json",
+        "instance": "aws_iam_policy.unread_not_json",
+        "why": "the policy is not JSON"
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Potato Attack Surface Map</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f1218;
+      --panel: #171c26;
+      --border: #2a3344;
+      --text: #e6edf7;
+      --muted: #9aa7bd;
+      --accent: #6ea8fe;
+      --crit: #f85149;
+      --high: #f0883e;
+      --med: #d29922;
+      --low: #3fb950;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fa;
+        --panel: #ffffff;
+        --border: #d0d7de;
+        --text: #1f2328;
+        --muted: #59636e;
+        --accent: #0969da;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    main { padding: 1.5rem 1.75rem; max-width: 1400px; margin: 0 auto; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+    .card .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card .value { font-size: 1.6rem; font-weight: 700; margin-top: 0.2rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0;
+      align-items: center;
+    }
+    input[type="search"], select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.9rem;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+    section h2 { margin: 0 0 0.75rem 0; font-size: 1.05rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .sev-critical { color: var(--crit); border-color: var(--crit); }
+    .sev-high { color: var(--high); border-color: var(--high); }
+    .sev-medium { color: var(--med); border-color: var(--med); }
+    .sev-low { color: var(--low); border-color: var(--low); }
+    .empty { color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Potato Attack Surface Map</h1>
+      <div class="meta" id="meta-line">Loading map-data.json…</div>
+    </div>
+    <div class="meta" id="gen-line"></div>
+  </header>
+  <main>
+    <div class="cards" id="stats"></div>
+    <section>
+      <h2>Summary</h2>
+      <p id="summary" class="empty">No summary loaded.</p>
+    </section>
+    <section>
+      <h2>Entry Points &amp; Authorization Matrix</h2>
+      <div class="toolbar">
+        <input id="filter-q" type="search" placeholder="Filter by ID, trigger, handler, or exposure…">
+        <select id="filter-kind"><option value="">All kinds</option></select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Kind</th>
+            <th>Trigger</th>
+            <th>Exposure</th>
+            <th>Handler</th>
+            <th>AuthN</th>
+            <th>Func / Object / Field / Tenant</th>
+          </tr>
+        </thead>
+        <tbody id="ep-tbody"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Findings</h2>
+      <table>
+        <thead>
+          <tr><th>Severity</th><th>Title / Summary</th><th>Details</th></tr>
+        </thead>
+        <tbody id="findings-tbody"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Notes</h2>
+      <ul id="notes-list"></ul>
+    </section>
+  </main>
+  <script>
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+    }
+    function cellText(v) {
+      if (v == null) return "—";
+      if (typeof v === "string") return v;
+      if (typeof v === "object" && v.status) return v.status + (v.note ? " (" + v.note + ")" : "");
+      return JSON.stringify(v);
+    }
+    function render(data) {
+      const eps = Array.isArray(data.entry_points) ? data.entry_points : [];
+      const rows = (data.rows && typeof data.rows === "object") ? data.rows : {};
+      const findings = Array.isArray(data.findings) ? data.findings : [];
+      const notes = Array.isArray(data.notes) ? data.notes : [];
+
+      document.getElementById("meta-line").textContent =
+        `Repository: ${data.repo || "unknown"} | Commit: ${data.commit || "unknown"}`;
+      document.getElementById("gen-line").textContent =
+        `Generator: ${data.generator || "potato-review"} | ${data.generated_at || ""}`;
+      document.getElementById("summary").textContent = data.summary || "No summary provided.";
+      document.getElementById("summary").className = data.summary ? "" : "empty";
+
+      const stats = [
+        ["Entry Points", eps.length],
+        ["Reviewed Rows", Object.keys(rows).length],
+        ["Findings", findings.length],
+        ["Notes", notes.length],
+      ];
+      document.getElementById("stats").innerHTML = stats
+        .map(([label, val]) => `<div class="card"><div class="label">${esc(label)}</div><div class="value">${esc(val)}</div></div>`)
+        .join("");
+
+      const kinds = [...new Set(eps.map((e) => e.kind).filter(Boolean))].sort();
+      const kindSel = document.getElementById("filter-kind");
+      kindSel.innerHTML = `<option value="">All kinds</option>` + kinds.map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+
+      const drawRows = () => {
+        const q = (document.getElementById("filter-q").value || "").toLowerCase();
+        const k = kindSel.value;
+        const filtered = eps.filter((ep) => {
+          if (k && ep.kind !== k) return false;
+          if (!q) return true;
+          return [ep.id, ep.kind, ep.trigger, ep.exposure, ep.handler]
+            .some((field) => String(field || "").toLowerCase().includes(q));
+        });
+        const tbody = document.getElementById("ep-tbody");
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="empty">No matching entry points.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = filtered.map((ep) => {
+          const row = rows[ep.id] || {};
+          const authz = ["function_level", "object_level", "field_level", "tenant"]
+            .map((key) => `${key}: ${cellText(row[key])}`)
+            .join(" | ");
+          return `<tr>
+            <td><code>${esc(ep.id)}</code></td>
+            <td><span class="badge">${esc(ep.kind)}</span></td>
+            <td><code>${esc(ep.trigger)}</code></td>
+            <td>${esc(ep.exposure)}</td>
+            <td><code>${esc(ep.handler)}</code></td>
+            <td>${esc(cellText(row.authn))}</td>
+            <td>${esc(authz)}</td>
+          </tr>`;
+        }).join("");
+      };
+      document.getElementById("filter-q").addEventListener("input", drawRows);
+      kindSel.addEventListener("change", drawRows);
+      drawRows();
+
+      const fBody = document.getElementById("findings-tbody");
+      fBody.innerHTML = findings.length
+        ? findings.map((f) => {
+            const sev = String(f.severity || "medium").toLowerCase();
+            return `<tr>
+              <td><span class="badge sev-${esc(sev)}">${esc(sev.toUpperCase())}</span></td>
+              <td>${esc(f.title || f.vulnerability || f.summary || "Finding")}</td>
+              <td><code>${esc(typeof f === "object" ? JSON.stringify(f) : String(f))}</code></td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="3" class="empty">No findings recorded.</td></tr>`;
+
+      const notesList = document.getElementById("notes-list");
+      notesList.innerHTML = notes.length
+        ? notes.map((n) => `<li>${esc(n)}</li>`).join("")
+        : `<li class="empty">No notes recorded.</li>`;
+    }
+
+    fetch("./map-data.json")
+      .then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+      .then(render)
+      .catch((err) => {
+        document.getElementById("meta-line").textContent =
+          `Could not load ./map-data.json (${err.message}). Open this directory via a local HTTP server.`;
+      });
+  </script>
+</body>
+</html>

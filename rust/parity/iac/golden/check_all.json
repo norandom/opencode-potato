@@ -1,0 +1,2496 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"scope\":\".\",\"summary\":\"150 candidate findings (critical 33, high 29, medium 54, low 34; 4 unresolved) on 100 Terraform resource instances and 14 Kubernetes objects\",\"counts\":{\"critical\":33,\"high\":29,\"medium\":54,\"low\":34,\"unresolved\":4},\"how_to_use\":\"These are candidates from static rules. For each: open the file at the line, apply the check's 'Not a finding when' (the verify field says what to decide), trace exposure, and set the final status (confirmed, unresolved or by-design). Then look for what the tool cannot check (unread_policies, remote modules, Helm, the checks in not_implemented). The coverage table is the report's coverage table.\",\"implemented_checks\":[\"AWS-NET-01\",\"AWS-NET-02\",\"AWS-NET-03\",\"AWS-NET-04\",\"AWS-NET-05\",\"AWS-NET-06\",\"AWS-S3-01\",\"AWS-S3-02\",\"AWS-S3-03\",\"AWS-DB-01\",\"AWS-ENC-01\",\"AWS-ENC-02\",\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-RES-01\",\"AWS-IAM-06\",\"AWS-EC2-01\",\"AWS-EC2-02\",\"AWS-EKS-01\",\"AWS-EKS-02\",\"AWS-LAMBDA-01\",\"AWS-ECR-01\",\"AWS-LOG-01\",\"AWS-LOG-02\",\"AWS-KMS-01\",\"GCP-NET-01\",\"GCP-NET-02\",\"GCP-NET-03\",\"GCP-NET-04\",\"GCP-PUB-01\",\"GCP-PUB-02\",\"GCP-GCS-01\",\"GCP-GCS-02\",\"GCP-SQL-01\",\"GCP-SQL-02\",\"GCP-REDIS-01\",\"GCP-IAM-01\",\"GCP-IAM-02\",\"GCP-IAM-03\",\"GCP-IAM-04\",\"GCP-IAM-05\",\"GCP-GCE-01\",\"GCP-GCE-02\",\"GCP-GCE-03\",\"GCP-GCE-04\",\"GCP-GKE-01\",\"GCP-GKE-02\",\"GCP-GKE-03\",\"GCP-GKE-04\",\"GCP-LOG-01\",\"GCP-KMS-01\",\"K8S-POD-01\",\"K8S-POD-02\",\"K8S-POD-03\",\"K8S-POD-04\",\"K8S-POD-05\",\"K8S-POD-06\",\"K8S-POD-07\",\"K8S-POD-08\",\"K8S-POD-09\",\"K8S-POD-10\",\"K8S-POD-11\",\"K8S-POD-12\",\"K8S-POD-13\",\"K8S-NET-01\",\"K8S-NET-02\",\"K8S-ING-01\",\"K8S-RBAC-01\",\"K8S-RBAC-02\",\"K8S-RBAC-03\",\"K8S-CTRL-01\"],\"not_implemented\":[],\"coverage\":[{\"type\":\"aws_api_gateway_method\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-LAMBDA-01\"],\"findings\":1},{\"type\":\"aws_cloudfront_distribution\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-ENC-02\",\"AWS-LOG-02\"],\"findings\":2},{\"type\":\"aws_cloudtrail\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-LOG-01\"],\"findings\":1},{\"type\":\"aws_codebuild_project\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-EC2-02\"],\"findings\":1},{\"type\":\"aws_db_instance\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-DB-01\",\"AWS-ENC-01\",\"AWS-LOG-02\"],\"findings\":3},{\"type\":\"aws_db_snapshot\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-DB-01\"],\"findings\":1},{\"type\":\"aws_default_security_group\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-NET-01\",\"AWS-NET-02\",\"AWS-NET-05\"],\"findings\":2},{\"type\":\"aws_ebs_volume\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-ENC-01\"],\"findings\":1},{\"type\":\"aws_ecr_repository\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-ECR-01\"],\"findings\":1},{\"type\":\"aws_ecs_service\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-NET-04\"],\"findings\":1},{\"type\":\"aws_ecs_task_definition\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-EC2-02\"],\"findings\":1},{\"type\":\"aws_eks_cluster\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-EKS-01\",\"AWS-EKS-02\"],\"findings\":2},{\"type\":\"aws_eks_node_group\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-NET-01\"],\"findings\":1},{\"type\":\"aws_elasticache_replication_group\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-ENC-01\",\"AWS-ENC-02\"],\"findings\":2},{\"type\":\"aws_iam_access_key\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\",\"AWS-RES-01\"],\"findings\":1},{\"type\":\"aws_iam_policy\",\"resources\":5,\"instances_checked\":5,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\",\"AWS-RES-01\"],\"findings\":5},{\"type\":\"aws_iam_role\",\"resources\":3,\"instances_checked\":3,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\",\"AWS-RES-01\"],\"findings\":1},{\"type\":\"aws_iam_role_policy_attachment\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\",\"AWS-RES-01\"],\"findings\":2},{\"type\":\"aws_instance\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-EC2-01\",\"AWS-ENC-01\",\"AWS-NET-04\"],\"findings\":3},{\"type\":\"aws_kinesis_stream\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-ENC-01\"],\"findings\":1},{\"type\":\"aws_kms_key\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\",\"AWS-KMS-01\",\"AWS-RES-01\"],\"findings\":1},{\"type\":\"aws_lambda_function_url\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-LAMBDA-01\"],\"findings\":1},{\"type\":\"aws_lambda_permission\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\",\"AWS-RES-01\"],\"findings\":1},{\"type\":\"aws_lb\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-LOG-02\"],\"findings\":1},{\"type\":\"aws_lb_listener\",\"resources\":3,\"instances_checked\":3,\"checks\":[\"AWS-ENC-02\"],\"findings\":2},{\"type\":\"aws_mwaa_environment\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-DB-01\"],\"findings\":1},{\"type\":\"aws_network_acl\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-NET-03\"],\"findings\":1},{\"type\":\"aws_network_acl_rule\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-NET-03\"],\"findings\":1},{\"type\":\"aws_opensearch_domain\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-DB-01\",\"AWS-ENC-01\",\"AWS-ENC-02\",\"AWS-LOG-02\"],\"findings\":4},{\"type\":\"aws_s3_bucket\",\"resources\":3,\"instances_checked\":3,\"checks\":[\"AWS-S3-01\",\"AWS-S3-02\",\"AWS-S3-03\"],\"findings\":5},{\"type\":\"aws_s3_bucket_acl\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-S3-01\"],\"findings\":1},{\"type\":\"aws_s3_bucket_policy\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\",\"AWS-RES-01\"],\"findings\":1},{\"type\":\"aws_s3_bucket_public_access_block\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-S3-02\"],\"findings\":1},{\"type\":\"aws_security_group\",\"resources\":5,\"instances_checked\":6,\"checks\":[\"AWS-NET-01\",\"AWS-NET-02\"],\"findings\":7},{\"type\":\"aws_security_group_rule\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-NET-01\",\"AWS-NET-02\"],\"findings\":1},{\"type\":\"aws_sns_topic\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-ENC-01\"],\"findings\":1},{\"type\":\"aws_sqs_queue\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-ENC-01\"],\"findings\":1},{\"type\":\"aws_subnet\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-NET-04\"],\"findings\":1},{\"type\":\"aws_vpc\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"AWS-NET-05\",\"AWS-NET-06\"],\"findings\":2},{\"type\":\"aws_vpc_security_group_ingress_rule\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-NET-01\",\"AWS-NET-02\"],\"findings\":1},{\"type\":\"data.aws_iam_policy_document\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"AWS-IAM-01\",\"AWS-IAM-02\",\"AWS-IAM-03\",\"AWS-IAM-04\",\"AWS-IAM-05\",\"AWS-IAM-06\",\"AWS-RES-01\"],\"findings\":1},{\"type\":\"data.google_iam_policy\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-GCE-01\",\"GCP-IAM-01\",\"GCP-IAM-02\",\"GCP-IAM-03\",\"GCP-PUB-01\",\"GCP-PUB-02\"],\"findings\":2},{\"type\":\"google_cloud_run_v2_service\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-PUB-02\"],\"findings\":1},{\"type\":\"google_cloud_run_v2_service_iam_member\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-GCE-01\",\"GCP-IAM-01\",\"GCP-IAM-02\",\"GCP-IAM-03\",\"GCP-PUB-01\",\"GCP-PUB-02\"],\"findings\":1},{\"type\":\"google_cloudfunctions2_function\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-PUB-02\"],\"findings\":1},{\"type\":\"google_compute_firewall\",\"resources\":4,\"instances_checked\":4,\"checks\":[\"GCP-NET-01\",\"GCP-NET-02\"],\"findings\":2},{\"type\":\"google_compute_instance\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-GCE-01\",\"GCP-GCE-02\",\"GCP-GCE-03\",\"GCP-GCE-04\"],\"findings\":4},{\"type\":\"google_compute_network\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"GCP-NET-03\"],\"findings\":1},{\"type\":\"google_compute_subnetwork\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-NET-04\"],\"findings\":1},{\"type\":\"google_container_cluster\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-GCE-01\",\"GCP-GKE-01\",\"GCP-GKE-02\",\"GCP-GKE-03\",\"GCP-GKE-04\"],\"findings\":5},{\"type\":\"google_container_node_pool\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-GCE-01\",\"GCP-GKE-02\",\"GCP-GKE-03\",\"GCP-GKE-04\"],\"findings\":3},{\"type\":\"google_iam_workload_identity_pool_provider\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"GCP-IAM-04\"],\"findings\":1},{\"type\":\"google_kms_crypto_key\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"GCP-KMS-01\"],\"findings\":1},{\"type\":\"google_project\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-LOG-01\",\"GCP-NET-03\"],\"findings\":2},{\"type\":\"google_project_iam_audit_config\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-LOG-01\"],\"findings\":1},{\"type\":\"google_project_iam_member\",\"resources\":3,\"instances_checked\":3,\"checks\":[\"GCP-GCE-01\",\"GCP-IAM-01\",\"GCP-IAM-02\",\"GCP-IAM-03\",\"GCP-PUB-01\",\"GCP-PUB-02\"],\"findings\":3},{\"type\":\"google_redis_instance\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-REDIS-01\"],\"findings\":1},{\"type\":\"google_service_account_key\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-IAM-05\"],\"findings\":1},{\"type\":\"google_sql_database_instance\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-SQL-01\",\"GCP-SQL-02\"],\"findings\":2},{\"type\":\"google_storage_bucket\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-GCS-01\",\"GCP-GCS-02\"],\"findings\":2},{\"type\":\"google_storage_bucket_iam_member\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-GCE-01\",\"GCP-IAM-01\",\"GCP-IAM-02\",\"GCP-IAM-03\",\"GCP-PUB-01\",\"GCP-PUB-02\"],\"findings\":1},{\"type\":\"google_storage_bucket_iam_policy\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"GCP-GCE-01\",\"GCP-IAM-01\",\"GCP-IAM-02\",\"GCP-IAM-03\",\"GCP-PUB-01\",\"GCP-PUB-02\"],\"findings\":0},{\"type\":\"kubernetes_deployment_v1\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"K8S-CTRL-01\",\"K8S-NET-02\",\"K8S-POD-01\",\"K8S-POD-02\",\"K8S-POD-03\",\"K8S-POD-04\",\"K8S-POD-05\",\"K8S-POD-06\",\"K8S-POD-07\",\"K8S-POD-08\",\"K8S-POD-09\",\"K8S-POD-10\",\"K8S-POD-11\",\"K8S-POD-12\",\"K8S-POD-13\"],\"findings\":8},{\"type\":\"kubernetes_service_v1\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"K8S-NET-01\"],\"findings\":1},{\"type\":\"ClusterRole\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"K8S-RBAC-01\",\"K8S-RBAC-03\"],\"findings\":2},{\"type\":\"ClusterRoleBinding\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"K8S-RBAC-02\",\"K8S-RBAC-03\"],\"findings\":2},{\"type\":\"Deployment\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"K8S-POD-01\",\"K8S-POD-02\",\"K8S-POD-03\",\"K8S-POD-04\",\"K8S-POD-05\",\"K8S-POD-06\",\"K8S-POD-07\",\"K8S-POD-08\",\"K8S-POD-09\",\"K8S-POD-10\",\"K8S-POD-11\",\"K8S-POD-12\",\"K8S-POD-13\",\"K8S-NET-02\",\"K8S-CTRL-01\"],\"findings\":8},{\"type\":\"Ingress\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"K8S-ING-01\"],\"findings\":1},{\"type\":\"NetworkPolicy\",\"resources\":1,\"instances_checked\":1,\"checks\":[],\"findings\":0},{\"type\":\"Pod\",\"resources\":3,\"instances_checked\":3,\"checks\":[\"K8S-POD-01\",\"K8S-POD-02\",\"K8S-POD-03\",\"K8S-POD-04\",\"K8S-POD-05\",\"K8S-POD-06\",\"K8S-POD-07\",\"K8S-POD-08\",\"K8S-POD-09\",\"K8S-POD-10\",\"K8S-POD-11\",\"K8S-POD-12\",\"K8S-POD-13\",\"K8S-NET-02\",\"K8S-CTRL-01\"],\"findings\":20},{\"type\":\"Role\",\"resources\":1,\"instances_checked\":1,\"checks\":[\"K8S-RBAC-01\",\"K8S-RBAC-03\"],\"findings\":1},{\"type\":\"Service\",\"resources\":2,\"instances_checked\":2,\"checks\":[\"K8S-NET-01\"],\"findings\":1}],\"findings\":[{\"check\":\"AWS-DB-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":58,\"resource\":\"aws_db_instance.public_db\",\"status\":\"confirmed\",\"evidence\":\"publicly_accessible = true\",\"verify\":\"Not a finding if the instance sits in private subnets only and its security group admits no internet source: say which you verified.\",\"severity\":\"critical\",\"title\":\"Database or data service reachable from the internet\"},{\"check\":\"AWS-DB-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":62,\"resource\":\"aws_opensearch_domain.public_search\",\"status\":\"confirmed\",\"evidence\":\"no vpc_options: the domain has a public endpoint\",\"verify\":\"If the access policy limits principals to specific roles or IP ranges, it is high, not critical: say so.\",\"severity\":\"critical\",\"title\":\"Database or data service reachable from the internet\"},{\"check\":\"AWS-DB-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":68,\"resource\":\"aws_mwaa_environment.public_airflow\",\"status\":\"confirmed\",\"evidence\":\"webserver_access_mode = \\\"PUBLIC_ONLY\\\"\",\"severity\":\"critical\",\"title\":\"Database or data service reachable from the internet\"},{\"check\":\"AWS-DB-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":74,\"resource\":\"aws_db_snapshot.public_snap\",\"status\":\"confirmed\",\"evidence\":\"shared_accounts = [\\\"all\\\"]\",\"severity\":\"critical\",\"title\":\"Database or data service reachable from the internet\"},{\"check\":\"AWS-IAM-01\",\"file\":\"aws/iam.tf\",\"line\":3,\"resource\":\"aws_iam_policy.admin_star\",\"status\":\"confirmed\",\"evidence\":\"Sid \\\"Admin\\\": Action [*] on [*]\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"critical\",\"title\":\"Administrator-equivalent permissions\"},{\"check\":\"AWS-IAM-01\",\"file\":\"aws/iam.tf\",\"line\":116,\"resource\":\"aws_iam_role_policy_attachment.managed_admin\",\"status\":\"confirmed\",\"evidence\":\"policy_arn = \\\"arn:aws:iam::aws:policy/AdministratorAccess\\\": AWS managed AdministratorAccess attached\",\"severity\":\"critical\",\"title\":\"Administrator-equivalent permissions\"},{\"check\":\"AWS-IAM-01\",\"file\":\"aws/iam.tf\",\"line\":172,\"resource\":\"module.remote_admin\",\"status\":\"confirmed\",\"evidence\":\"policy_arns passes AWS managed AdministratorAccess into remote module \\\"remote_admin\\\" (terraform-aws-modules/iam/aws//modules/iam-assumable-role)\",\"verify\":\"The module attaches it to the role or user it creates: check who can assume or use that identity (Not a finding when: a break-glass administrator role whose trust is restricted to named principals with MFA).\",\"severity\":\"critical\",\"title\":\"Administrator-equivalent permissions\"},{\"check\":\"AWS-IAM-05\",\"file\":\"aws/iam.tf\",\"line\":66,\"resource\":\"data.aws_iam_policy_document.open_trust\",\"status\":\"confirmed\",\"evidence\":\"Principal {\\\"AWS\\\": \\\"*\\\"} without a narrowing condition; used by aws_iam_role.open_role (assume_role_policy)\",\"severity\":\"critical\",\"title\":\"Role that anyone can assume\"},{\"check\":\"AWS-IAM-05\",\"file\":\"aws/iam.tf\",\"line\":102,\"resource\":\"aws_iam_role.oidc_open\",\"status\":\"confirmed\",\"evidence\":\"Federated token.actions.githubusercontent.com without a condition on sub\",\"severity\":\"critical\",\"title\":\"Role that anyone can assume\"},{\"check\":\"AWS-NET-01\",\"file\":\"aws/dynamic_eval.tf\",\"line\":32,\"resource\":\"aws_security_group.dynamic_sg\",\"status\":\"confirmed\",\"evidence\":\"ingress 22-22/tcp: cidr_blocks = local.all_cidrs (resolves to [\\\"192.168.0.0/16\\\", \\\"0.0.0.0/0\\\"]) (port 22 from 0.0.0.0/0)\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\"},{\"check\":\"AWS-NET-01\",\"file\":\"aws/dynamic_eval.tf\",\"line\":45,\"resource\":\"aws_security_group.disabled_sg\",\"status\":\"unresolved\",\"evidence\":\"ingress 22-22/tcp: cidr_blocks = [\\\"0.0.0.0/0\\\"] (port 22 from 0.0.0.0/0)\",\"unresolved\":\"count = var.disabled_count is 0 with the values found (the resource may not exist)\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\",\"instances\":[\"aws_security_group.disabled_sg[0]\"]},{\"check\":\"AWS-NET-01\",\"file\":\"aws/dynamic_eval.tf\",\"line\":56,\"resource\":\"aws_security_group.unresolved_sg\",\"status\":\"unresolved\",\"evidence\":\"ingress 22-22/tcp: cidr_blocks = [var.unknown_cidr] (port 22 from an unresolved source)\",\"unresolved\":\"var.unknown_cidr: var.unknown_cidr has no default and no tfvars file in the folder sets it\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\"},{\"check\":\"AWS-NET-01\",\"file\":\"aws/modules/sg/main.tf\",\"line\":11,\"resource\":\"aws_security_group.mod_sg\",\"status\":\"confirmed\",\"evidence\":\"ingress 22-22/tcp: cidr_blocks = var.cidr_list (resolves to [\\\"0.0.0.0/0\\\"]) (port 22 from 0.0.0.0/0)\",\"module\":\"module \\\"local_sg\\\" (aws/dynamic_eval.tf:60)\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\",\"instances\":[\"module.local_sg[\\\"a\\\"].aws_security_group.mod_sg\",\"module.local_sg[\\\"b\\\"].aws_security_group.mod_sg\"]},{\"check\":\"AWS-NET-01\",\"file\":\"aws/net.tf\",\"line\":24,\"resource\":\"aws_default_security_group.open_default\",\"status\":\"confirmed\",\"evidence\":\"ingress 22-22/tcp: cidr_blocks = [\\\"0.0.0.0/0\\\"] (port 22 from 0.0.0.0/0)\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\"},{\"check\":\"AWS-NET-01\",\"file\":\"aws/net.tf\",\"line\":36,\"resource\":\"aws_security_group.web_and_admin\",\"status\":\"confirmed\",\"evidence\":\"ingress 22-22/tcp: cidr_blocks = [\\\"0.0.0.0/0\\\"] (port 22 from 0.0.0.0/0)\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\"},{\"check\":\"AWS-NET-01\",\"file\":\"aws/net.tf\",\"line\":59,\"resource\":\"aws_security_group_rule.rdp_open\",\"status\":\"confirmed\",\"evidence\":\"ingress 3389-3389/tcp: cidr_blocks = [\\\"0.0.0.0/0\\\"] (port 3389 from 0.0.0.0/0)\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\"},{\"check\":\"AWS-NET-01\",\"file\":\"aws/net.tf\",\"line\":74,\"resource\":\"aws_eks_node_group.open_ssh\",\"status\":\"confirmed\",\"evidence\":\"remote_access { ec2_ssh_key = \\\"my-key\\\" } without source_security_group_ids: SSH open to the internet\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\"},{\"check\":\"AWS-NET-02\",\"file\":\"aws/dynamic_eval.tf\",\"line\":32,\"resource\":\"aws_security_group.dynamic_sg\",\"status\":\"confirmed\",\"evidence\":\"ingress 6379-6379/tcp: cidr_blocks = local.all_cidrs (resolves to [\\\"192.168.0.0/16\\\", \\\"0.0.0.0/0\\\"]) (data/control port 6379 from 0.0.0.0/0)\",\"severity\":\"critical\",\"title\":\"All ports, or data-service ports, open to the internet\"},{\"check\":\"AWS-NET-02\",\"file\":\"aws/net.tf\",\"line\":43,\"resource\":\"aws_security_group.web_and_admin\",\"status\":\"confirmed\",\"evidence\":\"ingress 5432-5432/tcp: cidr_blocks = [\\\"0.0.0.0/0\\\"] (data/control port 5432 from 0.0.0.0/0)\",\"severity\":\"critical\",\"title\":\"All ports, or data-service ports, open to the internet\"},{\"check\":\"AWS-NET-02\",\"file\":\"aws/net.tf\",\"line\":66,\"resource\":\"aws_vpc_security_group_ingress_rule.all_ipv6\",\"status\":\"confirmed\",\"evidence\":\"ingress ?-?/-1: cidr_ipv6 = \\\"::/0\\\" (all ports, all protocols from ::/0)\",\"severity\":\"critical\",\"title\":\"All ports, or data-service ports, open to the internet\"},{\"check\":\"AWS-RES-01\",\"file\":\"aws/iam.tf\",\"line\":126,\"resource\":\"aws_s3_bucket_policy.open_bucket_policy\",\"status\":\"confirmed\",\"evidence\":\"Principal \\\"*\\\" Action [s3:GetObject] on [arn:aws:s3:::demo-hardened-bucket/*]\",\"severity\":\"critical\",\"title\":\"Resource policy open to everyone\"},{\"check\":\"AWS-RES-01\",\"file\":\"aws/iam.tf\",\"line\":144,\"resource\":\"aws_lambda_permission.open_service\",\"status\":\"confirmed\",\"evidence\":\"principal = \\\"s3.amazonaws.com\\\" without source_arn\",\"severity\":\"critical\",\"title\":\"Resource policy open to everyone\"},{\"check\":\"AWS-S3-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":3,\"resource\":\"aws_s3_bucket.public_and_bare\",\"status\":\"confirmed\",\"evidence\":\"acl = \\\"public-read\\\"\",\"verify\":\"Website or public-asset bucket? If so, record it with status by-design and say why.\",\"severity\":\"critical\",\"title\":\"Bucket made public by ACL\"},{\"check\":\"AWS-S3-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":9,\"resource\":\"aws_s3_bucket_acl.grant_all\",\"status\":\"confirmed\",\"evidence\":\"grant to http://acs.amazonaws.com/groups/global/AllUsers\",\"verify\":\"Website or public-asset bucket? If so, record it with status by-design and say why.\",\"severity\":\"critical\",\"title\":\"Bucket made public by ACL\"},{\"check\":\"GCP-IAM-04\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":40,\"resource\":\"google_iam_workload_identity_pool_provider.github_open\",\"status\":\"confirmed\",\"evidence\":\"OIDC provider (https://token.actions.githubusercontent.com) without attribute_condition\",\"severity\":\"critical\",\"title\":\"Workload identity federation without an attribute condition\"},{\"check\":\"GCP-NET-01\",\"file\":\"gcp/net_storage.tf\",\"line\":4,\"resource\":\"google_compute_firewall.open_ssh\",\"status\":\"confirmed\",\"evidence\":\"no source_ranges, source_tags or source_service_accounts (defaults to 0.0.0.0/0); allow { protocol = tcp, ports = [\\\"22\\\"] } (port 22 from 0.0.0.0/0)\",\"severity\":\"critical\",\"title\":\"Administration ports open to the internet\"},{\"check\":\"GCP-NET-02\",\"file\":\"gcp/net_storage.tf\",\"line\":14,\"resource\":\"google_compute_firewall.open_all\",\"status\":\"confirmed\",\"evidence\":\"source_ranges = [\\\"0.0.0.0/0\\\"]; allow { protocol = all, no ports (all) } (all ports from 0.0.0.0/0; also covers 22 and 3389)\",\"severity\":\"critical\",\"title\":\"All ports, or data-service ports, open to the internet\"},{\"check\":\"GCP-PUB-01\",\"file\":\"gcp/net_storage.tf\",\"line\":64,\"resource\":\"google_storage_bucket_iam_member.public_bucket\",\"status\":\"confirmed\",\"evidence\":\"role = roles/storage.objectViewer, member = \\\"allUsers\\\" grants roles/storage.objectViewer to allUsers\",\"verify\":\"Deliberate public website, asset or public-key (JWKS) bucket? Then status by-design, with the bucket name and why.\",\"severity\":\"critical\",\"title\":\"Data or keys granted to a public principal\"},{\"check\":\"GCP-SQL-01\",\"file\":\"gcp/net_storage.tf\",\"line\":95,\"resource\":\"google_sql_database_instance.open_sql\",\"status\":\"confirmed\",\"evidence\":\"authorized_networks { value = \\\"0.0.0.0/0\\\" }\",\"severity\":\"critical\",\"title\":\"Cloud SQL open to the internet\"},{\"check\":\"K8S-POD-01\",\"file\":\"k8s/manifests.yaml\",\"line\":23,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"container app: securityContext.privileged: true\",\"verify\":\"Known node agent (CNI, CSI driver, monitoring agent)? Then keep it, lower the severity as the check says, and name the reason.\",\"severity\":\"critical\",\"title\":\"Privileged container\"},{\"check\":\"K8S-POD-01\",\"file\":\"k8s/tf_k8s.tf\",\"line\":13,\"resource\":\"kubernetes_deployment_v1.tf_app\",\"status\":\"confirmed\",\"evidence\":\"Deployment prod/tf-app: container api: securityContext.privileged: true\",\"verify\":\"Known node agent (CNI, CSI driver, monitoring agent)? Then keep it, lower the severity as the check says, and name the reason.\",\"severity\":\"critical\",\"title\":\"Privileged container\"},{\"check\":\"K8S-POD-02\",\"file\":\"k8s/manifests.yaml\",\"line\":12,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"hostPath volume dockersock: path /var/run/docker.sock\",\"severity\":\"critical\",\"title\":\"Container runtime socket mounted\"},{\"check\":\"K8S-RBAC-02\",\"file\":\"k8s/manifests.yaml\",\"line\":139,\"resource\":\"ClusterRoleBinding/default/wild-binding\",\"status\":\"confirmed\",\"evidence\":\"binds ClusterRole cluster-admin to ServiceAccount app-sa\",\"severity\":\"critical\",\"title\":\"Cluster-wide administrator granted broadly\"},{\"check\":\"AWS-EC2-01\",\"file\":\"aws/compute_ops.tf\",\"line\":1,\"resource\":\"aws_instance.no_imds\",\"status\":\"confirmed\",\"evidence\":\"no metadata_options block: IMDSv1 allowed (http_tokens defaults to optional)\",\"severity\":\"high\",\"title\":\"Instance metadata v1 allowed\"},{\"check\":\"AWS-EC2-02\",\"file\":\"aws/compute_ops.tf\",\"line\":20,\"resource\":\"aws_ecs_task_definition.priv_task\",\"status\":\"confirmed\",\"evidence\":\"container_definitions: container \\\"app\\\" has \\\"privileged\\\": true\",\"severity\":\"high\",\"title\":\"Privileged container\"},{\"check\":\"AWS-EC2-02\",\"file\":\"aws/compute_ops.tf\",\"line\":32,\"resource\":\"aws_codebuild_project.priv_build\",\"status\":\"confirmed\",\"evidence\":\"environment { privileged_mode = true }\",\"verify\":\"If the project builds Docker images and needs it, lower to medium and say so.\",\"severity\":\"high\",\"title\":\"Privileged container\"},{\"check\":\"AWS-EKS-01\",\"file\":\"aws/compute_ops.tf\",\"line\":41,\"resource\":\"aws_eks_cluster.open_eks\",\"status\":\"confirmed\",\"evidence\":\"vpc_config: endpoint_public_access = true; public_access_cidrs absent (0.0.0.0/0)\",\"severity\":\"high\",\"title\":\"EKS API endpoint open to the internet\"},{\"check\":\"AWS-IAM-02\",\"file\":\"aws/iam.tf\",\"line\":18,\"resource\":\"aws_iam_policy.wildcard_scoped\",\"status\":\"confirmed\",\"evidence\":\"Action [*] on [arn:aws:s3:::my-specific-bucket/*]\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"high\",\"title\":\"Wildcard action\"},{\"check\":\"AWS-IAM-03\",\"file\":\"aws/iam.tf\",\"line\":32,\"resource\":\"aws_iam_policy.privesc_and_data\",\"status\":\"confirmed\",\"evidence\":\"Action [iam:PassRole, s3:GetObject] on [*]: iam:passrole\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"high\",\"title\":\"Privilege escalation or credential access without constraint\"},{\"check\":\"AWS-IAM-03\",\"file\":\"aws/iam.tf\",\"line\":57,\"resource\":\"aws_iam_policy.from_file_json\",\"status\":\"confirmed\",\"evidence\":\"Action [secretsmanager:GetSecretValue] on [*]: secretsmanager:getsecretvalue\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"high\",\"title\":\"Privilege escalation or credential access without constraint\"},{\"check\":\"AWS-LAMBDA-01\",\"file\":\"aws/compute_ops.tf\",\"line\":47,\"resource\":\"aws_lambda_function_url.open_url\",\"status\":\"confirmed\",\"evidence\":\"authorization_type = \\\"NONE\\\"\",\"verify\":\"Public by design (a webhook that verifies a signature, a public read API)? Then record it with status by-design, lowered to medium, and say why.\",\"severity\":\"high\",\"title\":\"Function or API reachable without authentication\"},{\"check\":\"AWS-LAMBDA-01\",\"file\":\"aws/compute_ops.tf\",\"line\":54,\"resource\":\"aws_api_gateway_method.open_get\",\"status\":\"confirmed\",\"evidence\":\"authorization = \\\"NONE\\\" on GET\",\"verify\":\"Public by design (a webhook that verifies a signature, a public read API)? Then record it with status by-design, lowered to medium, and say why.\",\"severity\":\"high\",\"title\":\"Function or API reachable without authentication\"},{\"check\":\"GCP-GCE-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":29,\"resource\":\"data.google_iam_policy.bucket_pol\",\"status\":\"confirmed\",\"evidence\":\"binding { role = roles/storage.admin, members = [\\\"serviceAccount:123456-compute@developer.gserviceaccount.com\\\"] }: roles/storage.admin to the default compute service account (serviceAccount:123456-compute@developer.gserviceaccount.com); used by google_storage_bucket_iam_policy.bucket_pol_attach\",\"severity\":\"high\",\"title\":\"Default compute service account used\"},{\"check\":\"GCP-GCE-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":67,\"resource\":\"google_compute_instance.exposed_vm\",\"status\":\"confirmed\",\"evidence\":\"service_account { email absent (default compute service account), scopes include cloud-platform }\",\"severity\":\"high\",\"title\":\"Default compute service account used\"},{\"check\":\"GCP-GCE-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":81,\"resource\":\"google_container_cluster.open_gke\",\"status\":\"confirmed\",\"evidence\":\"default node pool node_config: no service_account (GKE nodes use the default compute service account)\",\"severity\":\"high\",\"title\":\"Default compute service account used\"},{\"check\":\"GCP-GCE-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":89,\"resource\":\"google_container_node_pool.extra_pool\",\"status\":\"confirmed\",\"evidence\":\"node_config: no service_account (GKE nodes use the default compute service account)\",\"severity\":\"high\",\"title\":\"Default compute service account used\"},{\"check\":\"GCP-GKE-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":81,\"resource\":\"google_container_cluster.open_gke\",\"status\":\"confirmed\",\"evidence\":\"no master_authorized_networks_config and the endpoint is public\",\"severity\":\"high\",\"title\":\"Control plane reachable from anywhere\"},{\"check\":\"GCP-GKE-02\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":81,\"resource\":\"google_container_cluster.open_gke\",\"status\":\"confirmed\",\"evidence\":\"enable_legacy_abac = true; no workload_identity_config and the default pool's node_config lacks workload_metadata_config GKE_METADATA (pods can read the node's credentials)\",\"severity\":\"high\",\"title\":\"Legacy authentication or metadata exposure\"},{\"check\":\"GCP-GKE-02\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":89,\"resource\":\"google_container_node_pool.extra_pool\",\"status\":\"unresolved\",\"evidence\":\"node_config without workload_metadata_config { mode = \\\"GKE_METADATA\\\" }\",\"unresolved\":\"cluster ? is not in the folder: Workload Identity may be on\",\"severity\":\"high\",\"title\":\"Legacy authentication or metadata exposure\"},{\"check\":\"GCP-IAM-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":9,\"resource\":\"google_project_iam_member.basic_owner\",\"status\":\"confirmed\",\"evidence\":\"role = roles/owner, member = \\\"user:alice@example.com\\\": roles/owner to user:alice@example.com\",\"verify\":\"roles/owner to a break-glass group only? Then lower to medium and say so.\",\"severity\":\"high\",\"title\":\"Basic roles granted\"},{\"check\":\"GCP-IAM-02\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":15,\"resource\":\"google_project_iam_member.impersonate\",\"status\":\"confirmed\",\"evidence\":\"role = roles/iam.serviceAccountUser, member = \\\"group:devs@example.com\\\": roles/iam.serviceAccountUser at project level\",\"severity\":\"high\",\"title\":\"Service account impersonation granted broadly\"},{\"check\":\"GCP-IAM-03\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":25,\"resource\":\"google_project_iam_member.sa_admin\",\"status\":\"confirmed\",\"evidence\":\"role = roles/storage.admin, member = google_service_account.app_sa.member: roles/storage.admin to serviceAccount:google_service_account.app_sa.member\",\"severity\":\"high\",\"title\":\"Service account holds an administrator role\"},{\"check\":\"GCP-IAM-03\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":29,\"resource\":\"data.google_iam_policy.bucket_pol\",\"status\":\"confirmed\",\"evidence\":\"binding { role = roles/storage.admin, members = [\\\"serviceAccount:123456-compute@developer.gserviceaccount.com\\\"] }: roles/storage.admin to serviceAccount:123456-compute@developer.gserviceaccount.com; used by google_storage_bucket_iam_policy.bucket_pol_attach\",\"severity\":\"high\",\"title\":\"Service account holds an administrator role\"},{\"check\":\"GCP-PUB-02\",\"file\":\"gcp/net_storage.tf\",\"line\":67,\"resource\":\"google_cloud_run_v2_service.public_run\",\"status\":\"confirmed\",\"evidence\":\"ingress absent (defaults to INGRESS_TRAFFIC_ALL); a public invoker is granted in the folder\",\"severity\":\"high\",\"verify\":\"Public website or API that authenticates its users itself? Then status by-design.\",\"title\":\"Serverless endpoint invokable by anyone\"},{\"check\":\"GCP-PUB-02\",\"file\":\"gcp/net_storage.tf\",\"line\":76,\"resource\":\"google_cloud_run_v2_service_iam_member.public_run_invoker\",\"status\":\"confirmed\",\"evidence\":\"role = roles/run.invoker, member = \\\"allUsers\\\" grants roles/run.invoker to allUsers\",\"verify\":\"Public website or API that authenticates its users itself? Then status by-design, and say why.\",\"severity\":\"high\",\"title\":\"Serverless endpoint invokable by anyone\"},{\"check\":\"K8S-POD-03\",\"file\":\"k8s/manifests.yaml\",\"line\":7,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"hostNetwork: true, hostPID: true\",\"verify\":\"Known node agent (CNI, CSI driver, monitoring agent)? Then keep it, lower the severity as the check says, and name the reason.\",\"severity\":\"high\",\"title\":\"Host namespaces shared\"},{\"check\":\"K8S-POD-04\",\"file\":\"k8s/manifests.yaml\",\"line\":15,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"hostPath volume hostetc: /etc\",\"severity\":\"high\",\"title\":\"Host filesystem mounted\"},{\"check\":\"K8S-POD-05\",\"file\":\"k8s/manifests.yaml\",\"line\":26,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"container app: capabilities.add SYS_ADMIN\",\"severity\":\"high\",\"title\":\"Dangerous capabilities added\"},{\"check\":\"K8S-RBAC-01\",\"file\":\"k8s/manifests.yaml\",\"line\":127,\"resource\":\"ClusterRole/default/wild-role\",\"status\":\"confirmed\",\"evidence\":\"rule apiGroups [*] resources [*] verbs [*]\",\"severity\":\"high\",\"title\":\"Wildcards in a Role or ClusterRole\"},{\"check\":\"K8S-RBAC-03\",\"file\":\"k8s/manifests.yaml\",\"line\":127,\"resource\":\"ClusterRole/default/wild-role\",\"status\":\"confirmed\",\"evidence\":\"* on secrets without resourceNames; create on pods/exec; create on pods/attach; create on nodes/proxy\",\"severity\":\"high\",\"title\":\"Escalation-prone permissions\"},{\"check\":\"K8S-RBAC-03\",\"file\":\"k8s/manifests.yaml\",\"line\":150,\"resource\":\"Role/prod/secret-reader\",\"status\":\"confirmed\",\"evidence\":\"get,list,create on secrets without resourceNames; create on pods/exec\",\"severity\":\"high\",\"title\":\"Escalation-prone permissions\"},{\"check\":\"K8S-RBAC-03\",\"file\":\"k8s/manifests.yaml\",\"line\":158,\"resource\":\"ClusterRoleBinding/default/builtin-edit\",\"status\":\"confirmed\",\"evidence\":\"grants built-in ClusterRole edit (reads secrets) to Group devs\",\"verify\":\"Built-in role: confirm the subjects need it.\",\"severity\":\"high\",\"title\":\"Escalation-prone permissions\"},{\"check\":\"AWS-EKS-02\",\"file\":\"aws/compute_ops.tf\",\"line\":36,\"resource\":\"aws_eks_cluster.open_eks\",\"status\":\"confirmed\",\"evidence\":\"no encryption_config for secrets; enabled_cluster_log_types lacks api, audit, authenticator\",\"severity\":\"medium\",\"title\":\"EKS secrets encryption or control-plane logging off\"},{\"check\":\"AWS-ENC-01\",\"file\":\"aws/compute_ops.tf\",\"line\":1,\"resource\":\"aws_instance.no_imds\",\"status\":\"confirmed\",\"evidence\":\"no root_block_device with encrypted = true (the root volume is unencrypted unless the AMI or the account default encrypts it)\",\"severity\":\"medium\",\"title\":\"Storage not encrypted at rest\"},{\"check\":\"AWS-ENC-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":59,\"resource\":\"aws_db_instance.public_db\",\"status\":\"confirmed\",\"evidence\":\"storage_encrypted = false\",\"severity\":\"medium\",\"title\":\"Storage not encrypted at rest\"},{\"check\":\"AWS-ENC-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":62,\"resource\":\"aws_opensearch_domain.public_search\",\"status\":\"confirmed\",\"evidence\":\"encrypt_at_rest absent\",\"severity\":\"medium\",\"title\":\"Storage not encrypted at rest\"},{\"check\":\"AWS-ENC-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":77,\"resource\":\"aws_ebs_volume.unencrypted\",\"status\":\"confirmed\",\"evidence\":\"encrypted absent (unencrypted by default)\",\"severity\":\"medium\",\"title\":\"Storage not encrypted at rest\"},{\"check\":\"AWS-ENC-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":84,\"resource\":\"aws_sqs_queue.unencrypted\",\"status\":\"confirmed\",\"evidence\":\"sqs_managed_sse_enabled = false\",\"severity\":\"medium\",\"title\":\"Storage not encrypted at rest\"},{\"check\":\"AWS-ENC-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":87,\"resource\":\"aws_sns_topic.unencrypted\",\"status\":\"confirmed\",\"evidence\":\"kms_master_key_id absent (topic not encrypted)\",\"severity\":\"medium\",\"title\":\"Storage not encrypted at rest\"},{\"check\":\"AWS-ENC-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":91,\"resource\":\"aws_kinesis_stream.unencrypted\",\"status\":\"confirmed\",\"evidence\":\"encryption_type absent (unencrypted by default)\",\"severity\":\"medium\",\"title\":\"Storage not encrypted at rest\"},{\"check\":\"AWS-ENC-01\",\"file\":\"aws/s3_db_enc.tf\",\"line\":99,\"resource\":\"aws_elasticache_replication_group.unencrypted\",\"status\":\"confirmed\",\"evidence\":\"at_rest_encryption_enabled = false\",\"severity\":\"medium\",\"title\":\"Storage not encrypted at rest\"},{\"check\":\"AWS-ENC-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":62,\"resource\":\"aws_opensearch_domain.public_search\",\"status\":\"confirmed\",\"evidence\":\"domain_endpoint_options.enforce_https not true; node_to_node_encryption not enabled\",\"severity\":\"medium\",\"title\":\"Traffic not encrypted in transit\"},{\"check\":\"AWS-ENC-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":100,\"resource\":\"aws_elasticache_replication_group.unencrypted\",\"status\":\"confirmed\",\"evidence\":\"transit_encryption_enabled = false\",\"severity\":\"medium\",\"title\":\"Traffic not encrypted in transit\"},{\"check\":\"AWS-ENC-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":106,\"resource\":\"aws_lb_listener.http_plain\",\"status\":\"confirmed\",\"evidence\":\"protocol = \\\"HTTP\\\" without a redirect to HTTPS\",\"severity\":\"medium\",\"title\":\"Traffic not encrypted in transit\"},{\"check\":\"AWS-ENC-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":131,\"resource\":\"aws_lb_listener.old_tls\",\"status\":\"confirmed\",\"evidence\":\"ssl_policy = \\\"ELBSecurityPolicy-2016-08\\\" allows TLS older than 1.2\",\"severity\":\"medium\",\"title\":\"Traffic not encrypted in transit\"},{\"check\":\"AWS-ENC-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":137,\"resource\":\"aws_cloudfront_distribution.http_allowed\",\"status\":\"confirmed\",\"evidence\":\"viewer_protocol_policy = \\\"allow-all\\\"\",\"severity\":\"medium\",\"title\":\"Traffic not encrypted in transit\"},{\"check\":\"AWS-IAM-04\",\"file\":\"aws/iam.tf\",\"line\":32,\"resource\":\"aws_iam_policy.privesc_and_data\",\"status\":\"confirmed\",\"evidence\":\"Action [iam:PassRole, s3:GetObject] on [*]: s3:getobject\",\"verify\":\"Read the whole statement: a Condition the tool doesn't know may still narrow it.\",\"severity\":\"medium\",\"title\":\"Data or write access on every resource\"},{\"check\":\"AWS-IAM-04\",\"file\":\"aws/iam.tf\",\"line\":121,\"resource\":\"aws_iam_role_policy_attachment.managed_power\",\"status\":\"unresolved\",\"evidence\":\"policy_arn = \\\"arn:aws:iam::aws:policy/PowerUserAccess\\\": AWS managed PowerUserAccess (broad data or write access; not administrator-equivalent by its name)\",\"unresolved\":\"AWS managed policy: the tool cannot read its document; judge it by what it grants, never by its name\",\"severity\":\"medium\",\"title\":\"Data or write access on every resource\"},{\"check\":\"AWS-LOG-01\",\"file\":\"aws/compute_ops.tf\",\"line\":68,\"resource\":\"aws_cloudtrail.weak_trail\",\"status\":\"confirmed\",\"evidence\":\"is_multi_region_trail = false; enable_log_file_validation = false; enable_logging = false\",\"severity\":\"medium\",\"title\":\"CloudTrail incomplete\"},{\"check\":\"AWS-NET-03\",\"file\":\"aws/net.tf\",\"line\":82,\"resource\":\"aws_network_acl.open_nacl\",\"status\":\"confirmed\",\"evidence\":\"ingress rule 100 allow 22-22/tcp from 0.0.0.0/0 (covers 22)\",\"severity\":\"medium\",\"title\":\"Network ACL allows administration or all ports from the internet\"},{\"check\":\"AWS-NET-03\",\"file\":\"aws/net.tf\",\"line\":114,\"resource\":\"aws_network_acl_rule.allow_all\",\"status\":\"confirmed\",\"evidence\":\"rule 200 allow ?-?/-1 from 0.0.0.0/0 (all ports)\",\"severity\":\"medium\",\"title\":\"Network ACL allows administration or all ports from the internet\"},{\"check\":\"AWS-NET-04\",\"file\":\"aws/compute_ops.tf\",\"line\":4,\"resource\":\"aws_instance.no_imds\",\"status\":\"confirmed\",\"evidence\":\"associate_public_ip_address = true\",\"verify\":\"Is it a deliberate public endpoint (bastion, NAT instance, public subnet for load balancers) whose security group is restricted?\",\"severity\":\"medium\",\"title\":\"Public IP addresses assigned automatically\"},{\"check\":\"AWS-NET-04\",\"file\":\"aws/net.tf\",\"line\":126,\"resource\":\"aws_subnet.public\",\"status\":\"confirmed\",\"evidence\":\"map_public_ip_on_launch = true\",\"verify\":\"Is it a deliberate public endpoint (bastion, NAT instance, public subnet for load balancers) whose security group is restricted?\",\"severity\":\"medium\",\"title\":\"Public IP addresses assigned automatically\"},{\"check\":\"AWS-NET-04\",\"file\":\"aws/net.tf\",\"line\":133,\"resource\":\"aws_ecs_service.public_svc\",\"status\":\"confirmed\",\"evidence\":\"assign_public_ip = true\",\"verify\":\"Is it a deliberate public endpoint (bastion, NAT instance, public subnet for load balancers) whose security group is restricted?\",\"severity\":\"medium\",\"title\":\"Public IP addresses assigned automatically\"},{\"check\":\"AWS-NET-05\",\"file\":\"aws/net.tf\",\"line\":1,\"resource\":\"aws_vpc.main\",\"status\":\"confirmed\",\"evidence\":\"VPC created here with no aws_default_security_group that empties its default group\",\"severity\":\"medium\",\"title\":\"Default security group not locked down\"},{\"check\":\"AWS-NET-05\",\"file\":\"aws/net.tf\",\"line\":20,\"resource\":\"aws_default_security_group.open_default\",\"status\":\"confirmed\",\"evidence\":\"aws_default_security_group declares 1 ingress and 0 egress rule(s)\",\"severity\":\"medium\",\"title\":\"Default security group not locked down\"},{\"check\":\"AWS-NET-06\",\"file\":\"aws/net.tf\",\"line\":1,\"resource\":\"aws_vpc.main\",\"status\":\"confirmed\",\"evidence\":\"no aws_flow_log with vpc_id pointing to this VPC\",\"severity\":\"medium\",\"title\":\"VPC without flow logs\"},{\"check\":\"AWS-S3-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":1,\"resource\":\"aws_s3_bucket.public_and_bare\",\"status\":\"confirmed\",\"evidence\":\"no aws_s3_bucket_public_access_block for this bucket, and no account-level block in the folder\",\"severity\":\"medium\",\"title\":\"Bucket without a public access block\"},{\"check\":\"AWS-S3-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":31,\"resource\":\"aws_s3_bucket_public_access_block.partial_pab\",\"status\":\"confirmed\",\"evidence\":\"block_public_policy absent (defaults to false); ignore_public_acls = false; restrict_public_buckets absent (defaults to false)\",\"severity\":\"medium\",\"title\":\"Bucket without a public access block\"},{\"check\":\"AWS-S3-02\",\"file\":\"edge_cases/malformed.tf\",\"line\":1,\"resource\":\"aws_s3_bucket.broken\",\"status\":\"confirmed\",\"evidence\":\"no aws_s3_bucket_public_access_block for this bucket, and no account-level block in the folder\",\"severity\":\"medium\",\"title\":\"Bucket without a public access block\"},{\"check\":\"GCP-GCE-02\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":73,\"resource\":\"google_compute_instance.exposed_vm\",\"status\":\"confirmed\",\"evidence\":\"network_interface has an access_config block (external IP)\",\"verify\":\"Deliberate public endpoint? Say so.\",\"severity\":\"medium\",\"title\":\"VM with an external IP\"},{\"check\":\"GCP-GCE-03\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":76,\"resource\":\"google_compute_instance.exposed_vm\",\"status\":\"confirmed\",\"evidence\":\"serial-port-enable = true; block-project-ssh-keys not true (and no OS Login)\",\"severity\":\"medium\",\"title\":\"Instance access hardening off\"},{\"check\":\"GCP-GCS-01\",\"file\":\"gcp/net_storage.tf\",\"line\":56,\"resource\":\"google_storage_bucket.bare_bucket\",\"status\":\"confirmed\",\"evidence\":\"public_access_prevention absent (inherited); uniform_bucket_level_access absent (false)\",\"verify\":\"Meant to be public? Then GCP-PUB-01's by-design note applies.\",\"severity\":\"medium\",\"title\":\"Bucket without public access prevention or uniform access\"},{\"check\":\"GCP-GKE-03\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":81,\"resource\":\"google_container_cluster.open_gke\",\"status\":\"confirmed\",\"evidence\":\"no private_cluster_config (nodes get public IPs)\",\"severity\":\"medium\",\"title\":\"Nodes with public IPs\"},{\"check\":\"GCP-IAM-05\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":57,\"resource\":\"google_service_account_key.user_key\",\"status\":\"confirmed\",\"evidence\":\"user-managed service account key created in Terraform (the private key lands in state)\",\"severity\":\"medium\",\"title\":\"User-managed service account keys\"},{\"check\":\"GCP-LOG-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":1,\"resource\":\"google_project.demo_proj\",\"status\":\"confirmed\",\"evidence\":\"project created here with no audit config for allServices in the folder\",\"severity\":\"medium\",\"title\":\"Data Access audit logs not configured\"},{\"check\":\"GCP-LOG-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":100,\"resource\":\"google_project_iam_audit_config.exempt_user\",\"status\":\"confirmed\",\"evidence\":\"exempted_members lists users: user:bob@example.com\",\"severity\":\"medium\",\"title\":\"Data Access audit logs not configured\"},{\"check\":\"GCP-NET-03\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":1,\"resource\":\"google_project.demo_proj\",\"status\":\"confirmed\",\"evidence\":\"auto_create_network absent (defaults to true: the default network is created)\",\"severity\":\"medium\",\"title\":\"Default or legacy network used\"},{\"check\":\"GCP-NET-03\",\"file\":\"gcp/net_storage.tf\",\"line\":40,\"resource\":\"google_compute_network.auto_net\",\"status\":\"confirmed\",\"evidence\":\"auto_create_subnetworks absent (defaults to true: auto mode)\",\"severity\":\"medium\",\"title\":\"Default or legacy network used\"},{\"check\":\"GCP-PUB-02\",\"file\":\"gcp/net_storage.tf\",\"line\":83,\"resource\":\"google_cloudfunctions2_function.no_public_invoker_fn\",\"status\":\"confirmed\",\"evidence\":\"service_config { ingress_settings = \\\"ALLOW_ALL\\\" }\",\"severity\":\"medium\",\"severity_note\":\"ingress open to all traffic without a public invoker in the folder: medium (callers still need IAM)\",\"verify\":\"Public website or API that authenticates its users itself? Then status by-design.\",\"title\":\"Serverless endpoint invokable by anyone\"},{\"check\":\"GCP-REDIS-01\",\"file\":\"gcp/net_storage.tf\",\"line\":101,\"resource\":\"google_redis_instance.plain_redis\",\"status\":\"confirmed\",\"evidence\":\"auth_enabled absent (false); transit_encryption_mode absent (DISABLED)\",\"severity\":\"medium\",\"title\":\"Memorystore without AUTH or in-transit encryption\"},{\"check\":\"GCP-SQL-02\",\"file\":\"gcp/net_storage.tf\",\"line\":92,\"resource\":\"google_sql_database_instance.open_sql\",\"status\":\"confirmed\",\"evidence\":\"ipv4_enabled = true; no ssl_mode or require_ssl (TLS not enforced)\",\"verify\":\"A public IP may be needed: say whether private IP is possible.\",\"severity\":\"medium\",\"title\":\"Cloud SQL with a public IP or without TLS enforcement\"},{\"check\":\"K8S-CTRL-01\",\"file\":\"k8s/manifests.yaml\",\"line\":78,\"resource\":\"Deployment/kube-system/tiller-deploy\",\"status\":\"confirmed\",\"evidence\":\"Helm v2 Tiller deployed\",\"severity\":\"medium\",\"title\":\"Legacy cluster components deployed\"},{\"check\":\"K8S-ING-01\",\"file\":\"k8s/manifests.yaml\",\"line\":118,\"resource\":\"Ingress/prod/snippet-ing\",\"status\":\"confirmed\",\"evidence\":\"annotations nginx.ingress.kubernetes.io/configuration-snippet\",\"severity\":\"medium\",\"title\":\"NGINX ingress snippet annotations\"},{\"check\":\"K8S-NET-01\",\"file\":\"k8s/manifests.yaml\",\"line\":96,\"resource\":\"Service/prod/public-lb\",\"status\":\"confirmed\",\"evidence\":\"type: LoadBalancer without loadBalancerSourceRanges or an internal load-balancer annotation\",\"verify\":\"The public entry point (ingress controller, public web front end)? Then say so.\",\"severity\":\"medium\",\"title\":\"Service exposed outside the cluster without source restriction\"},{\"check\":\"K8S-NET-01\",\"file\":\"k8s/tf_k8s.tf\",\"line\":27,\"resource\":\"kubernetes_service_v1.tf_nodeport\",\"status\":\"confirmed\",\"evidence\":\"Service prod/tf-svc: type: NodePort\",\"verify\":\"The public entry point (ingress controller, public web front end)? Then say so.\",\"severity\":\"medium\",\"title\":\"Service exposed outside the cluster without source restriction\"},{\"check\":\"K8S-POD-04\",\"file\":\"k8s/manifests.yaml\",\"line\":46,\"resource\":\"Deployment/isolated/ro-hostpath-deploy\",\"status\":\"confirmed\",\"evidence\":\"hostPath volume tmpdata: /tmp/data (read-only)\",\"severity\":\"medium\",\"severity_note\":\"read-only mounts of non-sensitive paths only\",\"title\":\"Host filesystem mounted\"},{\"check\":\"K8S-POD-06\",\"file\":\"edge_cases/malformed.yaml\",\"line\":8,\"resource\":\"Pod/edge/valid-before-bad\",\"status\":\"confirmed\",\"evidence\":\"container ok: allowPrivilegeEscalation not set to false\",\"severity\":\"medium\",\"title\":\"Privilege escalation not blocked\"},{\"check\":\"K8S-POD-06\",\"file\":\"k8s/manifests.yaml\",\"line\":23,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"container app: allowPrivilegeEscalation not set to false\",\"severity\":\"medium\",\"title\":\"Privilege escalation not blocked\"},{\"check\":\"K8S-POD-06\",\"file\":\"k8s/manifests.yaml\",\"line\":87,\"resource\":\"Deployment/kube-system/tiller-deploy\",\"status\":\"confirmed\",\"evidence\":\"container tiller: allowPrivilegeEscalation not set to false\",\"severity\":\"medium\",\"title\":\"Privilege escalation not blocked\"},{\"check\":\"K8S-POD-06\",\"file\":\"k8s/tf_k8s.tf\",\"line\":12,\"resource\":\"kubernetes_deployment_v1.tf_app\",\"status\":\"confirmed\",\"evidence\":\"Deployment prod/tf-app: container api: allowPrivilegeEscalation not set to false\",\"severity\":\"medium\",\"title\":\"Privilege escalation not blocked\"},{\"check\":\"K8S-POD-07\",\"file\":\"edge_cases/malformed.yaml\",\"line\":8,\"resource\":\"Pod/edge/valid-before-bad\",\"status\":\"confirmed\",\"evidence\":\"container ok: no runAsNonRoot: true or non-zero runAsUser\",\"severity\":\"medium\",\"title\":\"May run as root\"},{\"check\":\"K8S-POD-07\",\"file\":\"k8s/manifests.yaml\",\"line\":23,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"container app: no runAsNonRoot: true or non-zero runAsUser (runAsUser: 0)\",\"severity\":\"medium\",\"title\":\"May run as root\"},{\"check\":\"K8S-POD-07\",\"file\":\"k8s/manifests.yaml\",\"line\":87,\"resource\":\"Deployment/kube-system/tiller-deploy\",\"status\":\"confirmed\",\"evidence\":\"container tiller: no runAsNonRoot: true or non-zero runAsUser\",\"severity\":\"medium\",\"title\":\"May run as root\"},{\"check\":\"K8S-POD-07\",\"file\":\"k8s/tf_k8s.tf\",\"line\":12,\"resource\":\"kubernetes_deployment_v1.tf_app\",\"status\":\"confirmed\",\"evidence\":\"Deployment prod/tf-app: container api: no runAsNonRoot: true or non-zero runAsUser\",\"severity\":\"medium\",\"title\":\"May run as root\"},{\"check\":\"K8S-POD-08\",\"file\":\"k8s/manifests.yaml\",\"line\":21,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"container app: hostPort 8080\",\"severity\":\"medium\",\"title\":\"hostPort used\"},{\"check\":\"AWS-ECR-01\",\"file\":\"aws/compute_ops.tf\",\"line\":64,\"resource\":\"aws_ecr_repository.mutable_repo\",\"status\":\"confirmed\",\"evidence\":\"image_tag_mutability absent (MUTABLE); scan_on_push not true\",\"severity\":\"low\",\"title\":\"Image tags mutable or not scanned\"},{\"check\":\"AWS-IAM-06\",\"file\":\"aws/iam.tf\",\"line\":164,\"resource\":\"aws_iam_access_key.user_key\",\"status\":\"confirmed\",\"evidence\":\"access key created in Terraform (the secret lands in state)\",\"severity\":\"low\",\"title\":\"Long-lived IAM users with direct permissions\"},{\"check\":\"AWS-KMS-01\",\"file\":\"aws/iam.tf\",\"line\":149,\"resource\":\"aws_kms_key.root_default_policy\",\"status\":\"confirmed\",\"evidence\":\"enable_key_rotation = false\",\"severity\":\"low\",\"title\":\"KMS key rotation off\"},{\"check\":\"AWS-LOG-02\",\"file\":\"aws/compute_ops.tf\",\"line\":76,\"resource\":\"aws_lb.no_logs\",\"status\":\"confirmed\",\"evidence\":\"access_logs not enabled\",\"severity\":\"low\",\"title\":\"Service access logs off\"},{\"check\":\"AWS-LOG-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":54,\"resource\":\"aws_db_instance.public_db\",\"status\":\"confirmed\",\"evidence\":\"enabled_cloudwatch_logs_exports absent\",\"severity\":\"low\",\"title\":\"Service access logs off\"},{\"check\":\"AWS-LOG-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":62,\"resource\":\"aws_opensearch_domain.public_search\",\"status\":\"confirmed\",\"evidence\":\"no log_publishing_options\",\"severity\":\"low\",\"title\":\"Service access logs off\"},{\"check\":\"AWS-LOG-02\",\"file\":\"aws/s3_db_enc.tf\",\"line\":134,\"resource\":\"aws_cloudfront_distribution.http_allowed\",\"status\":\"confirmed\",\"evidence\":\"no logging_config\",\"severity\":\"low\",\"title\":\"Service access logs off\"},{\"check\":\"AWS-S3-03\",\"file\":\"aws/s3_db_enc.tf\",\"line\":1,\"resource\":\"aws_s3_bucket.public_and_bare\",\"status\":\"confirmed\",\"evidence\":\"missing: encryption configuration, versioning, access logging\",\"severity\":\"low\",\"title\":\"Bucket encryption, versioning or access logs not configured\"},{\"check\":\"AWS-S3-03\",\"file\":\"edge_cases/malformed.tf\",\"line\":1,\"resource\":\"aws_s3_bucket.broken\",\"status\":\"confirmed\",\"evidence\":\"missing: encryption configuration, versioning, access logging\",\"severity\":\"low\",\"title\":\"Bucket encryption, versioning or access logs not configured\"},{\"check\":\"GCP-GCE-04\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":61,\"resource\":\"google_compute_instance.exposed_vm\",\"status\":\"confirmed\",\"evidence\":\"secure boot off; can_ip_forward = true\",\"severity\":\"low\",\"title\":\"Shielded VM or IP forwarding\"},{\"check\":\"GCP-GCS-02\",\"file\":\"gcp/net_storage.tf\",\"line\":56,\"resource\":\"google_storage_bucket.bare_bucket\",\"status\":\"confirmed\",\"evidence\":\"versioning off; no access logging\",\"severity\":\"low\",\"title\":\"Bucket versioning or access logs off\"},{\"check\":\"GCP-GKE-04\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":81,\"resource\":\"google_container_cluster.open_gke\",\"status\":\"confirmed\",\"evidence\":\"no release_channel; network policy / Dataplane V2 off; enable_shielded_nodes = false; logging_service = none\",\"severity\":\"low\",\"title\":\"Cluster hygiene\"},{\"check\":\"GCP-GKE-04\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":89,\"resource\":\"google_container_node_pool.extra_pool\",\"status\":\"confirmed\",\"evidence\":\"auto_upgrade = false\",\"severity\":\"low\",\"title\":\"Cluster hygiene\"},{\"check\":\"GCP-KMS-01\",\"file\":\"gcp/iam_gke_ops.tf\",\"line\":109,\"resource\":\"google_kms_crypto_key.slow_rotate\",\"status\":\"confirmed\",\"evidence\":\"rotation_period = \\\"8640000s\\\" (over 90 days)\",\"severity\":\"low\",\"title\":\"KMS key rotation or deletion protection\"},{\"check\":\"GCP-NET-04\",\"file\":\"gcp/net_storage.tf\",\"line\":49,\"resource\":\"google_compute_subnetwork.no_flow\",\"status\":\"confirmed\",\"evidence\":\"no log_config (VPC flow logs off)\",\"severity\":\"low\",\"title\":\"Subnet without flow logs\"},{\"check\":\"K8S-NET-02\",\"file\":\"edge_cases/malformed.yaml\",\"line\":1,\"resource\":\"Pod/edge/valid-before-bad\",\"status\":\"confirmed\",\"evidence\":\"no NetworkPolicy for namespace edge in the reviewed files\",\"severity\":\"low\",\"title\":\"No NetworkPolicy\"},{\"check\":\"K8S-NET-02\",\"file\":\"k8s/manifests.yaml\",\"line\":1,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"no NetworkPolicy for namespace prod in the reviewed files\",\"severity\":\"low\",\"title\":\"No NetworkPolicy\"},{\"check\":\"K8S-NET-02\",\"file\":\"k8s/manifests.yaml\",\"line\":78,\"resource\":\"Deployment/kube-system/tiller-deploy\",\"status\":\"confirmed\",\"evidence\":\"no NetworkPolicy for namespace kube-system in the reviewed files\",\"severity\":\"low\",\"title\":\"No NetworkPolicy\"},{\"check\":\"K8S-NET-02\",\"file\":\"k8s/tf_k8s.tf\",\"line\":1,\"resource\":\"kubernetes_deployment_v1.tf_app\",\"status\":\"confirmed\",\"evidence\":\"Deployment prod/tf-app: no NetworkPolicy for namespace prod in the reviewed files\",\"severity\":\"low\",\"title\":\"No NetworkPolicy\"},{\"check\":\"K8S-POD-09\",\"file\":\"edge_cases/malformed.yaml\",\"line\":7,\"resource\":\"Pod/edge/valid-before-bad\",\"status\":\"confirmed\",\"evidence\":\"missing: ok (no securityContext)\",\"severity\":\"low\",\"title\":\"Container hardening missing\"},{\"check\":\"K8S-POD-09\",\"file\":\"k8s/manifests.yaml\",\"line\":16,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"missing: app (readOnlyRootFilesystem, seccompProfile, drop ALL)\",\"severity\":\"low\",\"title\":\"Container hardening missing\"},{\"check\":\"K8S-POD-09\",\"file\":\"k8s/manifests.yaml\",\"line\":86,\"resource\":\"Deployment/kube-system/tiller-deploy\",\"status\":\"confirmed\",\"evidence\":\"missing: tiller (no securityContext)\",\"severity\":\"low\",\"title\":\"Container hardening missing\"},{\"check\":\"K8S-POD-09\",\"file\":\"k8s/tf_k8s.tf\",\"line\":9,\"resource\":\"kubernetes_deployment_v1.tf_app\",\"status\":\"confirmed\",\"evidence\":\"Deployment prod/tf-app: missing: api (readOnlyRootFilesystem, seccompProfile, drop ALL)\",\"severity\":\"low\",\"title\":\"Container hardening missing\"},{\"check\":\"K8S-POD-10\",\"file\":\"edge_cases/malformed.yaml\",\"line\":7,\"resource\":\"Pod/edge/valid-before-bad\",\"status\":\"confirmed\",\"evidence\":\"no requests or limits: ok (memory, cpu)\",\"severity\":\"low\",\"title\":\"No resource requests or limits\"},{\"check\":\"K8S-POD-10\",\"file\":\"k8s/manifests.yaml\",\"line\":16,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"no requests or limits: app (memory, cpu)\",\"severity\":\"low\",\"title\":\"No resource requests or limits\"},{\"check\":\"K8S-POD-10\",\"file\":\"k8s/manifests.yaml\",\"line\":86,\"resource\":\"Deployment/kube-system/tiller-deploy\",\"status\":\"confirmed\",\"evidence\":\"no requests or limits: tiller (memory, cpu)\",\"severity\":\"low\",\"title\":\"No resource requests or limits\"},{\"check\":\"K8S-POD-10\",\"file\":\"k8s/tf_k8s.tf\",\"line\":9,\"resource\":\"kubernetes_deployment_v1.tf_app\",\"status\":\"confirmed\",\"evidence\":\"Deployment prod/tf-app: no requests or limits: api (memory, cpu)\",\"severity\":\"low\",\"title\":\"No resource requests or limits\"},{\"check\":\"K8S-POD-11\",\"file\":\"edge_cases/malformed.yaml\",\"line\":1,\"resource\":\"Pod/edge/valid-before-bad\",\"status\":\"confirmed\",\"evidence\":\"automountServiceAccountToken not false, default service account\",\"verify\":\"Does the pod call the Kubernetes API? If so, the token is needed.\",\"severity\":\"low\",\"title\":\"Service account token mounted by default\"},{\"check\":\"K8S-POD-11\",\"file\":\"k8s/manifests.yaml\",\"line\":1,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"automountServiceAccountToken not false, default service account\",\"verify\":\"Does the pod call the Kubernetes API? If so, the token is needed.\",\"severity\":\"low\",\"title\":\"Service account token mounted by default\"},{\"check\":\"K8S-POD-11\",\"file\":\"k8s/manifests.yaml\",\"line\":78,\"resource\":\"Deployment/kube-system/tiller-deploy\",\"status\":\"confirmed\",\"evidence\":\"automountServiceAccountToken not false, default service account\",\"verify\":\"Does the pod call the Kubernetes API? If so, the token is needed.\",\"severity\":\"low\",\"title\":\"Service account token mounted by default\"},{\"check\":\"K8S-POD-11\",\"file\":\"k8s/tf_k8s.tf\",\"line\":1,\"resource\":\"kubernetes_deployment_v1.tf_app\",\"status\":\"confirmed\",\"evidence\":\"Deployment prod/tf-app: automountServiceAccountToken not false, default service account\",\"verify\":\"Does the pod call the Kubernetes API? If so, the token is needed.\",\"severity\":\"low\",\"title\":\"Service account token mounted by default\"},{\"check\":\"K8S-POD-12\",\"file\":\"k8s/manifests.yaml\",\"line\":18,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"app: nginx:latest\",\"severity\":\"low\",\"title\":\"Image not pinned\"},{\"check\":\"K8S-POD-12\",\"file\":\"k8s/tf_k8s.tf\",\"line\":11,\"resource\":\"kubernetes_deployment_v1.tf_app\",\"status\":\"confirmed\",\"evidence\":\"Deployment prod/tf-app: api: myapp:latest\",\"severity\":\"low\",\"title\":\"Image not pinned\"},{\"check\":\"K8S-POD-13\",\"file\":\"k8s/manifests.yaml\",\"line\":27,\"resource\":\"Pod/prod/bad-pod\",\"status\":\"confirmed\",\"evidence\":\"secrets as environment variables in app\",\"severity\":\"low\",\"title\":\"Secrets passed as environment variables\"}],\"set_aside\":[{\"check\":\"AWS-NET-03\",\"file\":\"aws/net.tf\",\"line\":104,\"resource\":\"aws_network_acl.denied_nacl\",\"reason\":\"a lower-numbered deny rule blocks the same ports\"},{\"check\":\"GCP-NET-01/02\",\"file\":\"gcp/net_storage.tf\",\"line\":32,\"resource\":\"google_compute_firewall.disabled_fw\",\"reason\":\"disabled = true\"},{\"check\":\"AWS-IAM-01..04\",\"file\":\"aws/iam.tf\",\"line\":32,\"resource\":\"aws_iam_policy.privesc_and_data\",\"reason\":\"Sid \\\"NarrowedByCondition\\\": Action [s3:GetObject] on [*]: narrowed by condition StringEquals aws:SourceAccount\"},{\"check\":\"AWS-IAM-03\",\"file\":\"aws/iam.tf\",\"line\":150,\"resource\":\"aws_kms_key.root_default_policy\",\"reason\":\"key policy statement for the account root (standard default key policy)\"},{\"check\":\"AWS-IAM-05\",\"file\":\"aws/iam.tf\",\"line\":83,\"resource\":\"aws_iam_role.narrowed_trust\",\"reason\":\"Principal * narrowed by StringEquals sts:ExternalId\"}],\"unread_policies\":[{\"file\":\"aws/iam.tf\",\"line\":62,\"resource\":\"aws_iam_policy.unread_not_json\",\"instance\":\"aws_iam_policy.unread_not_json\",\"why\":\"the policy is not JSON\"}],\"notes\":[\"1 Terraform folder(s) hold only other providers' resources and don't feed AWS, GCP or Kubernetes ones: listed from a fast scan, not parsed (no parse errors reported for them).\",\"1 Terraform JSON file(s) not parsed.\"]}"
+    }
+  ],
+  "structuredContent": {
+    "scope": ".",
+    "summary": "150 candidate findings (critical 33, high 29, medium 54, low 34; 4 unresolved) on 100 Terraform resource instances and 14 Kubernetes objects",
+    "counts": {
+      "critical": 33,
+      "high": 29,
+      "medium": 54,
+      "low": 34,
+      "unresolved": 4
+    },
+    "how_to_use": "These are candidates from static rules. For each: open the file at the line, apply the check's 'Not a finding when' (the verify field says what to decide), trace exposure, and set the final status (confirmed, unresolved or by-design). Then look for what the tool cannot check (unread_policies, remote modules, Helm, the checks in not_implemented). The coverage table is the report's coverage table.",
+    "implemented_checks": [
+      "AWS-NET-01",
+      "AWS-NET-02",
+      "AWS-NET-03",
+      "AWS-NET-04",
+      "AWS-NET-05",
+      "AWS-NET-06",
+      "AWS-S3-01",
+      "AWS-S3-02",
+      "AWS-S3-03",
+      "AWS-DB-01",
+      "AWS-ENC-01",
+      "AWS-ENC-02",
+      "AWS-IAM-01",
+      "AWS-IAM-02",
+      "AWS-IAM-03",
+      "AWS-IAM-04",
+      "AWS-IAM-05",
+      "AWS-RES-01",
+      "AWS-IAM-06",
+      "AWS-EC2-01",
+      "AWS-EC2-02",
+      "AWS-EKS-01",
+      "AWS-EKS-02",
+      "AWS-LAMBDA-01",
+      "AWS-ECR-01",
+      "AWS-LOG-01",
+      "AWS-LOG-02",
+      "AWS-KMS-01",
+      "GCP-NET-01",
+      "GCP-NET-02",
+      "GCP-NET-03",
+      "GCP-NET-04",
+      "GCP-PUB-01",
+      "GCP-PUB-02",
+      "GCP-GCS-01",
+      "GCP-GCS-02",
+      "GCP-SQL-01",
+      "GCP-SQL-02",
+      "GCP-REDIS-01",
+      "GCP-IAM-01",
+      "GCP-IAM-02",
+      "GCP-IAM-03",
+      "GCP-IAM-04",
+      "GCP-IAM-05",
+      "GCP-GCE-01",
+      "GCP-GCE-02",
+      "GCP-GCE-03",
+      "GCP-GCE-04",
+      "GCP-GKE-01",
+      "GCP-GKE-02",
+      "GCP-GKE-03",
+      "GCP-GKE-04",
+      "GCP-LOG-01",
+      "GCP-KMS-01",
+      "K8S-POD-01",
+      "K8S-POD-02",
+      "K8S-POD-03",
+      "K8S-POD-04",
+      "K8S-POD-05",
+      "K8S-POD-06",
+      "K8S-POD-07",
+      "K8S-POD-08",
+      "K8S-POD-09",
+      "K8S-POD-10",
+      "K8S-POD-11",
+      "K8S-POD-12",
+      "K8S-POD-13",
+      "K8S-NET-01",
+      "K8S-NET-02",
+      "K8S-ING-01",
+      "K8S-RBAC-01",
+      "K8S-RBAC-02",
+      "K8S-RBAC-03",
+      "K8S-CTRL-01"
+    ],
+    "not_implemented": [],
+    "coverage": [
+      {
+        "type": "aws_api_gateway_method",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-LAMBDA-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_cloudfront_distribution",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-ENC-02",
+          "AWS-LOG-02"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "aws_cloudtrail",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-LOG-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_codebuild_project",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-EC2-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_db_instance",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-DB-01",
+          "AWS-ENC-01",
+          "AWS-LOG-02"
+        ],
+        "findings": 3
+      },
+      {
+        "type": "aws_db_snapshot",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-DB-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_default_security_group",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-NET-01",
+          "AWS-NET-02",
+          "AWS-NET-05"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "aws_ebs_volume",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-ENC-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_ecr_repository",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-ECR-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_ecs_service",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-NET-04"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_ecs_task_definition",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-EC2-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_eks_cluster",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-EKS-01",
+          "AWS-EKS-02"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "aws_eks_node_group",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-NET-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_elasticache_replication_group",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-ENC-01",
+          "AWS-ENC-02"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "aws_iam_access_key",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06",
+          "AWS-RES-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_iam_policy",
+        "resources": 5,
+        "instances_checked": 5,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06",
+          "AWS-RES-01"
+        ],
+        "findings": 5
+      },
+      {
+        "type": "aws_iam_role",
+        "resources": 3,
+        "instances_checked": 3,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06",
+          "AWS-RES-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_iam_role_policy_attachment",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06",
+          "AWS-RES-01"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "aws_instance",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-EC2-01",
+          "AWS-ENC-01",
+          "AWS-NET-04"
+        ],
+        "findings": 3
+      },
+      {
+        "type": "aws_kinesis_stream",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-ENC-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_kms_key",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06",
+          "AWS-KMS-01",
+          "AWS-RES-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_lambda_function_url",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-LAMBDA-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_lambda_permission",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06",
+          "AWS-RES-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_lb",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-LOG-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_lb_listener",
+        "resources": 3,
+        "instances_checked": 3,
+        "checks": [
+          "AWS-ENC-02"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "aws_mwaa_environment",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-DB-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_network_acl",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-NET-03"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_network_acl_rule",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-NET-03"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_opensearch_domain",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-DB-01",
+          "AWS-ENC-01",
+          "AWS-ENC-02",
+          "AWS-LOG-02"
+        ],
+        "findings": 4
+      },
+      {
+        "type": "aws_s3_bucket",
+        "resources": 3,
+        "instances_checked": 3,
+        "checks": [
+          "AWS-S3-01",
+          "AWS-S3-02",
+          "AWS-S3-03"
+        ],
+        "findings": 5
+      },
+      {
+        "type": "aws_s3_bucket_acl",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-S3-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_s3_bucket_policy",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06",
+          "AWS-RES-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_s3_bucket_public_access_block",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-S3-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_security_group",
+        "resources": 5,
+        "instances_checked": 6,
+        "checks": [
+          "AWS-NET-01",
+          "AWS-NET-02"
+        ],
+        "findings": 7
+      },
+      {
+        "type": "aws_security_group_rule",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-NET-01",
+          "AWS-NET-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_sns_topic",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-ENC-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_sqs_queue",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-ENC-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_subnet",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-NET-04"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "aws_vpc",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "AWS-NET-05",
+          "AWS-NET-06"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "aws_vpc_security_group_ingress_rule",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-NET-01",
+          "AWS-NET-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "data.aws_iam_policy_document",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "AWS-IAM-01",
+          "AWS-IAM-02",
+          "AWS-IAM-03",
+          "AWS-IAM-04",
+          "AWS-IAM-05",
+          "AWS-IAM-06",
+          "AWS-RES-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "data.google_iam_policy",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-GCE-01",
+          "GCP-IAM-01",
+          "GCP-IAM-02",
+          "GCP-IAM-03",
+          "GCP-PUB-01",
+          "GCP-PUB-02"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "google_cloud_run_v2_service",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-PUB-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_cloud_run_v2_service_iam_member",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-GCE-01",
+          "GCP-IAM-01",
+          "GCP-IAM-02",
+          "GCP-IAM-03",
+          "GCP-PUB-01",
+          "GCP-PUB-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_cloudfunctions2_function",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-PUB-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_compute_firewall",
+        "resources": 4,
+        "instances_checked": 4,
+        "checks": [
+          "GCP-NET-01",
+          "GCP-NET-02"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "google_compute_instance",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-GCE-01",
+          "GCP-GCE-02",
+          "GCP-GCE-03",
+          "GCP-GCE-04"
+        ],
+        "findings": 4
+      },
+      {
+        "type": "google_compute_network",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "GCP-NET-03"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_compute_subnetwork",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-NET-04"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_container_cluster",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-GCE-01",
+          "GCP-GKE-01",
+          "GCP-GKE-02",
+          "GCP-GKE-03",
+          "GCP-GKE-04"
+        ],
+        "findings": 5
+      },
+      {
+        "type": "google_container_node_pool",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-GCE-01",
+          "GCP-GKE-02",
+          "GCP-GKE-03",
+          "GCP-GKE-04"
+        ],
+        "findings": 3
+      },
+      {
+        "type": "google_iam_workload_identity_pool_provider",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "GCP-IAM-04"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_kms_crypto_key",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "GCP-KMS-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_project",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-LOG-01",
+          "GCP-NET-03"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "google_project_iam_audit_config",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-LOG-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_project_iam_member",
+        "resources": 3,
+        "instances_checked": 3,
+        "checks": [
+          "GCP-GCE-01",
+          "GCP-IAM-01",
+          "GCP-IAM-02",
+          "GCP-IAM-03",
+          "GCP-PUB-01",
+          "GCP-PUB-02"
+        ],
+        "findings": 3
+      },
+      {
+        "type": "google_redis_instance",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-REDIS-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_service_account_key",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-IAM-05"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_sql_database_instance",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-SQL-01",
+          "GCP-SQL-02"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "google_storage_bucket",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-GCS-01",
+          "GCP-GCS-02"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "google_storage_bucket_iam_member",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-GCE-01",
+          "GCP-IAM-01",
+          "GCP-IAM-02",
+          "GCP-IAM-03",
+          "GCP-PUB-01",
+          "GCP-PUB-02"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "google_storage_bucket_iam_policy",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "GCP-GCE-01",
+          "GCP-IAM-01",
+          "GCP-IAM-02",
+          "GCP-IAM-03",
+          "GCP-PUB-01",
+          "GCP-PUB-02"
+        ],
+        "findings": 0
+      },
+      {
+        "type": "kubernetes_deployment_v1",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "K8S-CTRL-01",
+          "K8S-NET-02",
+          "K8S-POD-01",
+          "K8S-POD-02",
+          "K8S-POD-03",
+          "K8S-POD-04",
+          "K8S-POD-05",
+          "K8S-POD-06",
+          "K8S-POD-07",
+          "K8S-POD-08",
+          "K8S-POD-09",
+          "K8S-POD-10",
+          "K8S-POD-11",
+          "K8S-POD-12",
+          "K8S-POD-13"
+        ],
+        "findings": 8
+      },
+      {
+        "type": "kubernetes_service_v1",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "K8S-NET-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "ClusterRole",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "K8S-RBAC-01",
+          "K8S-RBAC-03"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "ClusterRoleBinding",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "K8S-RBAC-02",
+          "K8S-RBAC-03"
+        ],
+        "findings": 2
+      },
+      {
+        "type": "Deployment",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "K8S-POD-01",
+          "K8S-POD-02",
+          "K8S-POD-03",
+          "K8S-POD-04",
+          "K8S-POD-05",
+          "K8S-POD-06",
+          "K8S-POD-07",
+          "K8S-POD-08",
+          "K8S-POD-09",
+          "K8S-POD-10",
+          "K8S-POD-11",
+          "K8S-POD-12",
+          "K8S-POD-13",
+          "K8S-NET-02",
+          "K8S-CTRL-01"
+        ],
+        "findings": 8
+      },
+      {
+        "type": "Ingress",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "K8S-ING-01"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "NetworkPolicy",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [],
+        "findings": 0
+      },
+      {
+        "type": "Pod",
+        "resources": 3,
+        "instances_checked": 3,
+        "checks": [
+          "K8S-POD-01",
+          "K8S-POD-02",
+          "K8S-POD-03",
+          "K8S-POD-04",
+          "K8S-POD-05",
+          "K8S-POD-06",
+          "K8S-POD-07",
+          "K8S-POD-08",
+          "K8S-POD-09",
+          "K8S-POD-10",
+          "K8S-POD-11",
+          "K8S-POD-12",
+          "K8S-POD-13",
+          "K8S-NET-02",
+          "K8S-CTRL-01"
+        ],
+        "findings": 20
+      },
+      {
+        "type": "Role",
+        "resources": 1,
+        "instances_checked": 1,
+        "checks": [
+          "K8S-RBAC-01",
+          "K8S-RBAC-03"
+        ],
+        "findings": 1
+      },
+      {
+        "type": "Service",
+        "resources": 2,
+        "instances_checked": 2,
+        "checks": [
+          "K8S-NET-01"
+        ],
+        "findings": 1
+      }
+    ],
+    "findings": [
+      {
+        "check": "AWS-DB-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 58,
+        "resource": "aws_db_instance.public_db",
+        "status": "confirmed",
+        "evidence": "publicly_accessible = true",
+        "verify": "Not a finding if the instance sits in private subnets only and its security group admits no internet source: say which you verified.",
+        "severity": "critical",
+        "title": "Database or data service reachable from the internet"
+      },
+      {
+        "check": "AWS-DB-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 62,
+        "resource": "aws_opensearch_domain.public_search",
+        "status": "confirmed",
+        "evidence": "no vpc_options: the domain has a public endpoint",
+        "verify": "If the access policy limits principals to specific roles or IP ranges, it is high, not critical: say so.",
+        "severity": "critical",
+        "title": "Database or data service reachable from the internet"
+      },
+      {
+        "check": "AWS-DB-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 68,
+        "resource": "aws_mwaa_environment.public_airflow",
+        "status": "confirmed",
+        "evidence": "webserver_access_mode = \"PUBLIC_ONLY\"",
+        "severity": "critical",
+        "title": "Database or data service reachable from the internet"
+      },
+      {
+        "check": "AWS-DB-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 74,
+        "resource": "aws_db_snapshot.public_snap",
+        "status": "confirmed",
+        "evidence": "shared_accounts = [\"all\"]",
+        "severity": "critical",
+        "title": "Database or data service reachable from the internet"
+      },
+      {
+        "check": "AWS-IAM-01",
+        "file": "aws/iam.tf",
+        "line": 3,
+        "resource": "aws_iam_policy.admin_star",
+        "status": "confirmed",
+        "evidence": "Sid \"Admin\": Action [*] on [*]",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "critical",
+        "title": "Administrator-equivalent permissions"
+      },
+      {
+        "check": "AWS-IAM-01",
+        "file": "aws/iam.tf",
+        "line": 116,
+        "resource": "aws_iam_role_policy_attachment.managed_admin",
+        "status": "confirmed",
+        "evidence": "policy_arn = \"arn:aws:iam::aws:policy/AdministratorAccess\": AWS managed AdministratorAccess attached",
+        "severity": "critical",
+        "title": "Administrator-equivalent permissions"
+      },
+      {
+        "check": "AWS-IAM-01",
+        "file": "aws/iam.tf",
+        "line": 172,
+        "resource": "module.remote_admin",
+        "status": "confirmed",
+        "evidence": "policy_arns passes AWS managed AdministratorAccess into remote module \"remote_admin\" (terraform-aws-modules/iam/aws//modules/iam-assumable-role)",
+        "verify": "The module attaches it to the role or user it creates: check who can assume or use that identity (Not a finding when: a break-glass administrator role whose trust is restricted to named principals with MFA).",
+        "severity": "critical",
+        "title": "Administrator-equivalent permissions"
+      },
+      {
+        "check": "AWS-IAM-05",
+        "file": "aws/iam.tf",
+        "line": 66,
+        "resource": "data.aws_iam_policy_document.open_trust",
+        "status": "confirmed",
+        "evidence": "Principal {\"AWS\": \"*\"} without a narrowing condition; used by aws_iam_role.open_role (assume_role_policy)",
+        "severity": "critical",
+        "title": "Role that anyone can assume"
+      },
+      {
+        "check": "AWS-IAM-05",
+        "file": "aws/iam.tf",
+        "line": 102,
+        "resource": "aws_iam_role.oidc_open",
+        "status": "confirmed",
+        "evidence": "Federated token.actions.githubusercontent.com without a condition on sub",
+        "severity": "critical",
+        "title": "Role that anyone can assume"
+      },
+      {
+        "check": "AWS-NET-01",
+        "file": "aws/dynamic_eval.tf",
+        "line": 32,
+        "resource": "aws_security_group.dynamic_sg",
+        "status": "confirmed",
+        "evidence": "ingress 22-22/tcp: cidr_blocks = local.all_cidrs (resolves to [\"192.168.0.0/16\", \"0.0.0.0/0\"]) (port 22 from 0.0.0.0/0)",
+        "severity": "critical",
+        "title": "Administration ports open to the internet"
+      },
+      {
+        "check": "AWS-NET-01",
+        "file": "aws/dynamic_eval.tf",
+        "line": 45,
+        "resource": "aws_security_group.disabled_sg",
+        "status": "unresolved",
+        "evidence": "ingress 22-22/tcp: cidr_blocks = [\"0.0.0.0/0\"] (port 22 from 0.0.0.0/0)",
+        "unresolved": "count = var.disabled_count is 0 with the values found (the resource may not exist)",
+        "severity": "critical",
+        "title": "Administration ports open to the internet",
+        "instances": [
+          "aws_security_group.disabled_sg[0]"
+        ]
+      },
+      {
+        "check": "AWS-NET-01",
+        "file": "aws/dynamic_eval.tf",
+        "line": 56,
+        "resource": "aws_security_group.unresolved_sg",
+        "status": "unresolved",
+        "evidence": "ingress 22-22/tcp: cidr_blocks = [var.unknown_cidr] (port 22 from an unresolved source)",
+        "unresolved": "var.unknown_cidr: var.unknown_cidr has no default and no tfvars file in the folder sets it",
+        "severity": "critical",
+        "title": "Administration ports open to the internet"
+      },
+      {
+        "check": "AWS-NET-01",
+        "file": "aws/modules/sg/main.tf",
+        "line": 11,
+        "resource": "aws_security_group.mod_sg",
+        "status": "confirmed",
+        "evidence": "ingress 22-22/tcp: cidr_blocks = var.cidr_list (resolves to [\"0.0.0.0/0\"]) (port 22 from 0.0.0.0/0)",
+        "module": "module \"local_sg\" (aws/dynamic_eval.tf:60)",
+        "severity": "critical",
+        "title": "Administration ports open to the internet",
+        "instances": [
+          "module.local_sg[\"a\"].aws_security_group.mod_sg",
+          "module.local_sg[\"b\"].aws_security_group.mod_sg"
+        ]
+      },
+      {
+        "check": "AWS-NET-01",
+        "file": "aws/net.tf",
+        "line": 24,
+        "resource": "aws_default_security_group.open_default",
+        "status": "confirmed",
+        "evidence": "ingress 22-22/tcp: cidr_blocks = [\"0.0.0.0/0\"] (port 22 from 0.0.0.0/0)",
+        "severity": "critical",
+        "title": "Administration ports open to the internet"
+      },
+      {
+        "check": "AWS-NET-01",
+        "file": "aws/net.tf",
+        "line": 36,
+        "resource": "aws_security_group.web_and_admin",
+        "status": "confirmed",
+        "evidence": "ingress 22-22/tcp: cidr_blocks = [\"0.0.0.0/0\"] (port 22 from 0.0.0.0/0)",
+        "severity": "critical",
+        "title": "Administration ports open to the internet"
+      },
+      {
+        "check": "AWS-NET-01",
+        "file": "aws/net.tf",
+        "line": 59,
+        "resource": "aws_security_group_rule.rdp_open",
+        "status": "confirmed",
+        "evidence": "ingress 3389-3389/tcp: cidr_blocks = [\"0.0.0.0/0\"] (port 3389 from 0.0.0.0/0)",
+        "severity": "critical",
+        "title": "Administration ports open to the internet"
+      },
+      {
+        "check": "AWS-NET-01",
+        "file": "aws/net.tf",
+        "line": 74,
+        "resource": "aws_eks_node_group.open_ssh",
+        "status": "confirmed",
+        "evidence": "remote_access { ec2_ssh_key = \"my-key\" } without source_security_group_ids: SSH open to the internet",
+        "severity": "critical",
+        "title": "Administration ports open to the internet"
+      },
+      {
+        "check": "AWS-NET-02",
+        "file": "aws/dynamic_eval.tf",
+        "line": 32,
+        "resource": "aws_security_group.dynamic_sg",
+        "status": "confirmed",
+        "evidence": "ingress 6379-6379/tcp: cidr_blocks = local.all_cidrs (resolves to [\"192.168.0.0/16\", \"0.0.0.0/0\"]) (data/control port 6379 from 0.0.0.0/0)",
+        "severity": "critical",
+        "title": "All ports, or data-service ports, open to the internet"
+      },
+      {
+        "check": "AWS-NET-02",
+        "file": "aws/net.tf",
+        "line": 43,
+        "resource": "aws_security_group.web_and_admin",
+        "status": "confirmed",
+        "evidence": "ingress 5432-5432/tcp: cidr_blocks = [\"0.0.0.0/0\"] (data/control port 5432 from 0.0.0.0/0)",
+        "severity": "critical",
+        "title": "All ports, or data-service ports, open to the internet"
+      },
+      {
+        "check": "AWS-NET-02",
+        "file": "aws/net.tf",
+        "line": 66,
+        "resource": "aws_vpc_security_group_ingress_rule.all_ipv6",
+        "status": "confirmed",
+        "evidence": "ingress ?-?/-1: cidr_ipv6 = \"::/0\" (all ports, all protocols from ::/0)",
+        "severity": "critical",
+        "title": "All ports, or data-service ports, open to the internet"
+      },
+      {
+        "check": "AWS-RES-01",
+        "file": "aws/iam.tf",
+        "line": 126,
+        "resource": "aws_s3_bucket_policy.open_bucket_policy",
+        "status": "confirmed",
+        "evidence": "Principal \"*\" Action [s3:GetObject] on [arn:aws:s3:::demo-hardened-bucket/*]",
+        "severity": "critical",
+        "title": "Resource policy open to everyone"
+      },
+      {
+        "check": "AWS-RES-01",
+        "file": "aws/iam.tf",
+        "line": 144,
+        "resource": "aws_lambda_permission.open_service",
+        "status": "confirmed",
+        "evidence": "principal = \"s3.amazonaws.com\" without source_arn",
+        "severity": "critical",
+        "title": "Resource policy open to everyone"
+      },
+      {
+        "check": "AWS-S3-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 3,
+        "resource": "aws_s3_bucket.public_and_bare",
+        "status": "confirmed",
+        "evidence": "acl = \"public-read\"",
+        "verify": "Website or public-asset bucket? If so, record it with status by-design and say why.",
+        "severity": "critical",
+        "title": "Bucket made public by ACL"
+      },
+      {
+        "check": "AWS-S3-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 9,
+        "resource": "aws_s3_bucket_acl.grant_all",
+        "status": "confirmed",
+        "evidence": "grant to http://acs.amazonaws.com/groups/global/AllUsers",
+        "verify": "Website or public-asset bucket? If so, record it with status by-design and say why.",
+        "severity": "critical",
+        "title": "Bucket made public by ACL"
+      },
+      {
+        "check": "GCP-IAM-04",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 40,
+        "resource": "google_iam_workload_identity_pool_provider.github_open",
+        "status": "confirmed",
+        "evidence": "OIDC provider (https://token.actions.githubusercontent.com) without attribute_condition",
+        "severity": "critical",
+        "title": "Workload identity federation without an attribute condition"
+      },
+      {
+        "check": "GCP-NET-01",
+        "file": "gcp/net_storage.tf",
+        "line": 4,
+        "resource": "google_compute_firewall.open_ssh",
+        "status": "confirmed",
+        "evidence": "no source_ranges, source_tags or source_service_accounts (defaults to 0.0.0.0/0); allow { protocol = tcp, ports = [\"22\"] } (port 22 from 0.0.0.0/0)",
+        "severity": "critical",
+        "title": "Administration ports open to the internet"
+      },
+      {
+        "check": "GCP-NET-02",
+        "file": "gcp/net_storage.tf",
+        "line": 14,
+        "resource": "google_compute_firewall.open_all",
+        "status": "confirmed",
+        "evidence": "source_ranges = [\"0.0.0.0/0\"]; allow { protocol = all, no ports (all) } (all ports from 0.0.0.0/0; also covers 22 and 3389)",
+        "severity": "critical",
+        "title": "All ports, or data-service ports, open to the internet"
+      },
+      {
+        "check": "GCP-PUB-01",
+        "file": "gcp/net_storage.tf",
+        "line": 64,
+        "resource": "google_storage_bucket_iam_member.public_bucket",
+        "status": "confirmed",
+        "evidence": "role = roles/storage.objectViewer, member = \"allUsers\" grants roles/storage.objectViewer to allUsers",
+        "verify": "Deliberate public website, asset or public-key (JWKS) bucket? Then status by-design, with the bucket name and why.",
+        "severity": "critical",
+        "title": "Data or keys granted to a public principal"
+      },
+      {
+        "check": "GCP-SQL-01",
+        "file": "gcp/net_storage.tf",
+        "line": 95,
+        "resource": "google_sql_database_instance.open_sql",
+        "status": "confirmed",
+        "evidence": "authorized_networks { value = \"0.0.0.0/0\" }",
+        "severity": "critical",
+        "title": "Cloud SQL open to the internet"
+      },
+      {
+        "check": "K8S-POD-01",
+        "file": "k8s/manifests.yaml",
+        "line": 23,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "container app: securityContext.privileged: true",
+        "verify": "Known node agent (CNI, CSI driver, monitoring agent)? Then keep it, lower the severity as the check says, and name the reason.",
+        "severity": "critical",
+        "title": "Privileged container"
+      },
+      {
+        "check": "K8S-POD-01",
+        "file": "k8s/tf_k8s.tf",
+        "line": 13,
+        "resource": "kubernetes_deployment_v1.tf_app",
+        "status": "confirmed",
+        "evidence": "Deployment prod/tf-app: container api: securityContext.privileged: true",
+        "verify": "Known node agent (CNI, CSI driver, monitoring agent)? Then keep it, lower the severity as the check says, and name the reason.",
+        "severity": "critical",
+        "title": "Privileged container"
+      },
+      {
+        "check": "K8S-POD-02",
+        "file": "k8s/manifests.yaml",
+        "line": 12,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "hostPath volume dockersock: path /var/run/docker.sock",
+        "severity": "critical",
+        "title": "Container runtime socket mounted"
+      },
+      {
+        "check": "K8S-RBAC-02",
+        "file": "k8s/manifests.yaml",
+        "line": 139,
+        "resource": "ClusterRoleBinding/default/wild-binding",
+        "status": "confirmed",
+        "evidence": "binds ClusterRole cluster-admin to ServiceAccount app-sa",
+        "severity": "critical",
+        "title": "Cluster-wide administrator granted broadly"
+      },
+      {
+        "check": "AWS-EC2-01",
+        "file": "aws/compute_ops.tf",
+        "line": 1,
+        "resource": "aws_instance.no_imds",
+        "status": "confirmed",
+        "evidence": "no metadata_options block: IMDSv1 allowed (http_tokens defaults to optional)",
+        "severity": "high",
+        "title": "Instance metadata v1 allowed"
+      },
+      {
+        "check": "AWS-EC2-02",
+        "file": "aws/compute_ops.tf",
+        "line": 20,
+        "resource": "aws_ecs_task_definition.priv_task",
+        "status": "confirmed",
+        "evidence": "container_definitions: container \"app\" has \"privileged\": true",
+        "severity": "high",
+        "title": "Privileged container"
+      },
+      {
+        "check": "AWS-EC2-02",
+        "file": "aws/compute_ops.tf",
+        "line": 32,
+        "resource": "aws_codebuild_project.priv_build",
+        "status": "confirmed",
+        "evidence": "environment { privileged_mode = true }",
+        "verify": "If the project builds Docker images and needs it, lower to medium and say so.",
+        "severity": "high",
+        "title": "Privileged container"
+      },
+      {
+        "check": "AWS-EKS-01",
+        "file": "aws/compute_ops.tf",
+        "line": 41,
+        "resource": "aws_eks_cluster.open_eks",
+        "status": "confirmed",
+        "evidence": "vpc_config: endpoint_public_access = true; public_access_cidrs absent (0.0.0.0/0)",
+        "severity": "high",
+        "title": "EKS API endpoint open to the internet"
+      },
+      {
+        "check": "AWS-IAM-02",
+        "file": "aws/iam.tf",
+        "line": 18,
+        "resource": "aws_iam_policy.wildcard_scoped",
+        "status": "confirmed",
+        "evidence": "Action [*] on [arn:aws:s3:::my-specific-bucket/*]",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "high",
+        "title": "Wildcard action"
+      },
+      {
+        "check": "AWS-IAM-03",
+        "file": "aws/iam.tf",
+        "line": 32,
+        "resource": "aws_iam_policy.privesc_and_data",
+        "status": "confirmed",
+        "evidence": "Action [iam:PassRole, s3:GetObject] on [*]: iam:passrole",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "high",
+        "title": "Privilege escalation or credential access without constraint"
+      },
+      {
+        "check": "AWS-IAM-03",
+        "file": "aws/iam.tf",
+        "line": 57,
+        "resource": "aws_iam_policy.from_file_json",
+        "status": "confirmed",
+        "evidence": "Action [secretsmanager:GetSecretValue] on [*]: secretsmanager:getsecretvalue",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "high",
+        "title": "Privilege escalation or credential access without constraint"
+      },
+      {
+        "check": "AWS-LAMBDA-01",
+        "file": "aws/compute_ops.tf",
+        "line": 47,
+        "resource": "aws_lambda_function_url.open_url",
+        "status": "confirmed",
+        "evidence": "authorization_type = \"NONE\"",
+        "verify": "Public by design (a webhook that verifies a signature, a public read API)? Then record it with status by-design, lowered to medium, and say why.",
+        "severity": "high",
+        "title": "Function or API reachable without authentication"
+      },
+      {
+        "check": "AWS-LAMBDA-01",
+        "file": "aws/compute_ops.tf",
+        "line": 54,
+        "resource": "aws_api_gateway_method.open_get",
+        "status": "confirmed",
+        "evidence": "authorization = \"NONE\" on GET",
+        "verify": "Public by design (a webhook that verifies a signature, a public read API)? Then record it with status by-design, lowered to medium, and say why.",
+        "severity": "high",
+        "title": "Function or API reachable without authentication"
+      },
+      {
+        "check": "GCP-GCE-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 29,
+        "resource": "data.google_iam_policy.bucket_pol",
+        "status": "confirmed",
+        "evidence": "binding { role = roles/storage.admin, members = [\"serviceAccount:123456-compute@developer.gserviceaccount.com\"] }: roles/storage.admin to the default compute service account (serviceAccount:123456-compute@developer.gserviceaccount.com); used by google_storage_bucket_iam_policy.bucket_pol_attach",
+        "severity": "high",
+        "title": "Default compute service account used"
+      },
+      {
+        "check": "GCP-GCE-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 67,
+        "resource": "google_compute_instance.exposed_vm",
+        "status": "confirmed",
+        "evidence": "service_account { email absent (default compute service account), scopes include cloud-platform }",
+        "severity": "high",
+        "title": "Default compute service account used"
+      },
+      {
+        "check": "GCP-GCE-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 81,
+        "resource": "google_container_cluster.open_gke",
+        "status": "confirmed",
+        "evidence": "default node pool node_config: no service_account (GKE nodes use the default compute service account)",
+        "severity": "high",
+        "title": "Default compute service account used"
+      },
+      {
+        "check": "GCP-GCE-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 89,
+        "resource": "google_container_node_pool.extra_pool",
+        "status": "confirmed",
+        "evidence": "node_config: no service_account (GKE nodes use the default compute service account)",
+        "severity": "high",
+        "title": "Default compute service account used"
+      },
+      {
+        "check": "GCP-GKE-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 81,
+        "resource": "google_container_cluster.open_gke",
+        "status": "confirmed",
+        "evidence": "no master_authorized_networks_config and the endpoint is public",
+        "severity": "high",
+        "title": "Control plane reachable from anywhere"
+      },
+      {
+        "check": "GCP-GKE-02",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 81,
+        "resource": "google_container_cluster.open_gke",
+        "status": "confirmed",
+        "evidence": "enable_legacy_abac = true; no workload_identity_config and the default pool's node_config lacks workload_metadata_config GKE_METADATA (pods can read the node's credentials)",
+        "severity": "high",
+        "title": "Legacy authentication or metadata exposure"
+      },
+      {
+        "check": "GCP-GKE-02",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 89,
+        "resource": "google_container_node_pool.extra_pool",
+        "status": "unresolved",
+        "evidence": "node_config without workload_metadata_config { mode = \"GKE_METADATA\" }",
+        "unresolved": "cluster ? is not in the folder: Workload Identity may be on",
+        "severity": "high",
+        "title": "Legacy authentication or metadata exposure"
+      },
+      {
+        "check": "GCP-IAM-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 9,
+        "resource": "google_project_iam_member.basic_owner",
+        "status": "confirmed",
+        "evidence": "role = roles/owner, member = \"user:alice@example.com\": roles/owner to user:alice@example.com",
+        "verify": "roles/owner to a break-glass group only? Then lower to medium and say so.",
+        "severity": "high",
+        "title": "Basic roles granted"
+      },
+      {
+        "check": "GCP-IAM-02",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 15,
+        "resource": "google_project_iam_member.impersonate",
+        "status": "confirmed",
+        "evidence": "role = roles/iam.serviceAccountUser, member = \"group:devs@example.com\": roles/iam.serviceAccountUser at project level",
+        "severity": "high",
+        "title": "Service account impersonation granted broadly"
+      },
+      {
+        "check": "GCP-IAM-03",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 25,
+        "resource": "google_project_iam_member.sa_admin",
+        "status": "confirmed",
+        "evidence": "role = roles/storage.admin, member = google_service_account.app_sa.member: roles/storage.admin to serviceAccount:google_service_account.app_sa.member",
+        "severity": "high",
+        "title": "Service account holds an administrator role"
+      },
+      {
+        "check": "GCP-IAM-03",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 29,
+        "resource": "data.google_iam_policy.bucket_pol",
+        "status": "confirmed",
+        "evidence": "binding { role = roles/storage.admin, members = [\"serviceAccount:123456-compute@developer.gserviceaccount.com\"] }: roles/storage.admin to serviceAccount:123456-compute@developer.gserviceaccount.com; used by google_storage_bucket_iam_policy.bucket_pol_attach",
+        "severity": "high",
+        "title": "Service account holds an administrator role"
+      },
+      {
+        "check": "GCP-PUB-02",
+        "file": "gcp/net_storage.tf",
+        "line": 67,
+        "resource": "google_cloud_run_v2_service.public_run",
+        "status": "confirmed",
+        "evidence": "ingress absent (defaults to INGRESS_TRAFFIC_ALL); a public invoker is granted in the folder",
+        "severity": "high",
+        "verify": "Public website or API that authenticates its users itself? Then status by-design.",
+        "title": "Serverless endpoint invokable by anyone"
+      },
+      {
+        "check": "GCP-PUB-02",
+        "file": "gcp/net_storage.tf",
+        "line": 76,
+        "resource": "google_cloud_run_v2_service_iam_member.public_run_invoker",
+        "status": "confirmed",
+        "evidence": "role = roles/run.invoker, member = \"allUsers\" grants roles/run.invoker to allUsers",
+        "verify": "Public website or API that authenticates its users itself? Then status by-design, and say why.",
+        "severity": "high",
+        "title": "Serverless endpoint invokable by anyone"
+      },
+      {
+        "check": "K8S-POD-03",
+        "file": "k8s/manifests.yaml",
+        "line": 7,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "hostNetwork: true, hostPID: true",
+        "verify": "Known node agent (CNI, CSI driver, monitoring agent)? Then keep it, lower the severity as the check says, and name the reason.",
+        "severity": "high",
+        "title": "Host namespaces shared"
+      },
+      {
+        "check": "K8S-POD-04",
+        "file": "k8s/manifests.yaml",
+        "line": 15,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "hostPath volume hostetc: /etc",
+        "severity": "high",
+        "title": "Host filesystem mounted"
+      },
+      {
+        "check": "K8S-POD-05",
+        "file": "k8s/manifests.yaml",
+        "line": 26,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "container app: capabilities.add SYS_ADMIN",
+        "severity": "high",
+        "title": "Dangerous capabilities added"
+      },
+      {
+        "check": "K8S-RBAC-01",
+        "file": "k8s/manifests.yaml",
+        "line": 127,
+        "resource": "ClusterRole/default/wild-role",
+        "status": "confirmed",
+        "evidence": "rule apiGroups [*] resources [*] verbs [*]",
+        "severity": "high",
+        "title": "Wildcards in a Role or ClusterRole"
+      },
+      {
+        "check": "K8S-RBAC-03",
+        "file": "k8s/manifests.yaml",
+        "line": 127,
+        "resource": "ClusterRole/default/wild-role",
+        "status": "confirmed",
+        "evidence": "* on secrets without resourceNames; create on pods/exec; create on pods/attach; create on nodes/proxy",
+        "severity": "high",
+        "title": "Escalation-prone permissions"
+      },
+      {
+        "check": "K8S-RBAC-03",
+        "file": "k8s/manifests.yaml",
+        "line": 150,
+        "resource": "Role/prod/secret-reader",
+        "status": "confirmed",
+        "evidence": "get,list,create on secrets without resourceNames; create on pods/exec",
+        "severity": "high",
+        "title": "Escalation-prone permissions"
+      },
+      {
+        "check": "K8S-RBAC-03",
+        "file": "k8s/manifests.yaml",
+        "line": 158,
+        "resource": "ClusterRoleBinding/default/builtin-edit",
+        "status": "confirmed",
+        "evidence": "grants built-in ClusterRole edit (reads secrets) to Group devs",
+        "verify": "Built-in role: confirm the subjects need it.",
+        "severity": "high",
+        "title": "Escalation-prone permissions"
+      },
+      {
+        "check": "AWS-EKS-02",
+        "file": "aws/compute_ops.tf",
+        "line": 36,
+        "resource": "aws_eks_cluster.open_eks",
+        "status": "confirmed",
+        "evidence": "no encryption_config for secrets; enabled_cluster_log_types lacks api, audit, authenticator",
+        "severity": "medium",
+        "title": "EKS secrets encryption or control-plane logging off"
+      },
+      {
+        "check": "AWS-ENC-01",
+        "file": "aws/compute_ops.tf",
+        "line": 1,
+        "resource": "aws_instance.no_imds",
+        "status": "confirmed",
+        "evidence": "no root_block_device with encrypted = true (the root volume is unencrypted unless the AMI or the account default encrypts it)",
+        "severity": "medium",
+        "title": "Storage not encrypted at rest"
+      },
+      {
+        "check": "AWS-ENC-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 59,
+        "resource": "aws_db_instance.public_db",
+        "status": "confirmed",
+        "evidence": "storage_encrypted = false",
+        "severity": "medium",
+        "title": "Storage not encrypted at rest"
+      },
+      {
+        "check": "AWS-ENC-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 62,
+        "resource": "aws_opensearch_domain.public_search",
+        "status": "confirmed",
+        "evidence": "encrypt_at_rest absent",
+        "severity": "medium",
+        "title": "Storage not encrypted at rest"
+      },
+      {
+        "check": "AWS-ENC-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 77,
+        "resource": "aws_ebs_volume.unencrypted",
+        "status": "confirmed",
+        "evidence": "encrypted absent (unencrypted by default)",
+        "severity": "medium",
+        "title": "Storage not encrypted at rest"
+      },
+      {
+        "check": "AWS-ENC-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 84,
+        "resource": "aws_sqs_queue.unencrypted",
+        "status": "confirmed",
+        "evidence": "sqs_managed_sse_enabled = false",
+        "severity": "medium",
+        "title": "Storage not encrypted at rest"
+      },
+      {
+        "check": "AWS-ENC-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 87,
+        "resource": "aws_sns_topic.unencrypted",
+        "status": "confirmed",
+        "evidence": "kms_master_key_id absent (topic not encrypted)",
+        "severity": "medium",
+        "title": "Storage not encrypted at rest"
+      },
+      {
+        "check": "AWS-ENC-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 91,
+        "resource": "aws_kinesis_stream.unencrypted",
+        "status": "confirmed",
+        "evidence": "encryption_type absent (unencrypted by default)",
+        "severity": "medium",
+        "title": "Storage not encrypted at rest"
+      },
+      {
+        "check": "AWS-ENC-01",
+        "file": "aws/s3_db_enc.tf",
+        "line": 99,
+        "resource": "aws_elasticache_replication_group.unencrypted",
+        "status": "confirmed",
+        "evidence": "at_rest_encryption_enabled = false",
+        "severity": "medium",
+        "title": "Storage not encrypted at rest"
+      },
+      {
+        "check": "AWS-ENC-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 62,
+        "resource": "aws_opensearch_domain.public_search",
+        "status": "confirmed",
+        "evidence": "domain_endpoint_options.enforce_https not true; node_to_node_encryption not enabled",
+        "severity": "medium",
+        "title": "Traffic not encrypted in transit"
+      },
+      {
+        "check": "AWS-ENC-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 100,
+        "resource": "aws_elasticache_replication_group.unencrypted",
+        "status": "confirmed",
+        "evidence": "transit_encryption_enabled = false",
+        "severity": "medium",
+        "title": "Traffic not encrypted in transit"
+      },
+      {
+        "check": "AWS-ENC-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 106,
+        "resource": "aws_lb_listener.http_plain",
+        "status": "confirmed",
+        "evidence": "protocol = \"HTTP\" without a redirect to HTTPS",
+        "severity": "medium",
+        "title": "Traffic not encrypted in transit"
+      },
+      {
+        "check": "AWS-ENC-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 131,
+        "resource": "aws_lb_listener.old_tls",
+        "status": "confirmed",
+        "evidence": "ssl_policy = \"ELBSecurityPolicy-2016-08\" allows TLS older than 1.2",
+        "severity": "medium",
+        "title": "Traffic not encrypted in transit"
+      },
+      {
+        "check": "AWS-ENC-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 137,
+        "resource": "aws_cloudfront_distribution.http_allowed",
+        "status": "confirmed",
+        "evidence": "viewer_protocol_policy = \"allow-all\"",
+        "severity": "medium",
+        "title": "Traffic not encrypted in transit"
+      },
+      {
+        "check": "AWS-IAM-04",
+        "file": "aws/iam.tf",
+        "line": 32,
+        "resource": "aws_iam_policy.privesc_and_data",
+        "status": "confirmed",
+        "evidence": "Action [iam:PassRole, s3:GetObject] on [*]: s3:getobject",
+        "verify": "Read the whole statement: a Condition the tool doesn't know may still narrow it.",
+        "severity": "medium",
+        "title": "Data or write access on every resource"
+      },
+      {
+        "check": "AWS-IAM-04",
+        "file": "aws/iam.tf",
+        "line": 121,
+        "resource": "aws_iam_role_policy_attachment.managed_power",
+        "status": "unresolved",
+        "evidence": "policy_arn = \"arn:aws:iam::aws:policy/PowerUserAccess\": AWS managed PowerUserAccess (broad data or write access; not administrator-equivalent by its name)",
+        "unresolved": "AWS managed policy: the tool cannot read its document; judge it by what it grants, never by its name",
+        "severity": "medium",
+        "title": "Data or write access on every resource"
+      },
+      {
+        "check": "AWS-LOG-01",
+        "file": "aws/compute_ops.tf",
+        "line": 68,
+        "resource": "aws_cloudtrail.weak_trail",
+        "status": "confirmed",
+        "evidence": "is_multi_region_trail = false; enable_log_file_validation = false; enable_logging = false",
+        "severity": "medium",
+        "title": "CloudTrail incomplete"
+      },
+      {
+        "check": "AWS-NET-03",
+        "file": "aws/net.tf",
+        "line": 82,
+        "resource": "aws_network_acl.open_nacl",
+        "status": "confirmed",
+        "evidence": "ingress rule 100 allow 22-22/tcp from 0.0.0.0/0 (covers 22)",
+        "severity": "medium",
+        "title": "Network ACL allows administration or all ports from the internet"
+      },
+      {
+        "check": "AWS-NET-03",
+        "file": "aws/net.tf",
+        "line": 114,
+        "resource": "aws_network_acl_rule.allow_all",
+        "status": "confirmed",
+        "evidence": "rule 200 allow ?-?/-1 from 0.0.0.0/0 (all ports)",
+        "severity": "medium",
+        "title": "Network ACL allows administration or all ports from the internet"
+      },
+      {
+        "check": "AWS-NET-04",
+        "file": "aws/compute_ops.tf",
+        "line": 4,
+        "resource": "aws_instance.no_imds",
+        "status": "confirmed",
+        "evidence": "associate_public_ip_address = true",
+        "verify": "Is it a deliberate public endpoint (bastion, NAT instance, public subnet for load balancers) whose security group is restricted?",
+        "severity": "medium",
+        "title": "Public IP addresses assigned automatically"
+      },
+      {
+        "check": "AWS-NET-04",
+        "file": "aws/net.tf",
+        "line": 126,
+        "resource": "aws_subnet.public",
+        "status": "confirmed",
+        "evidence": "map_public_ip_on_launch = true",
+        "verify": "Is it a deliberate public endpoint (bastion, NAT instance, public subnet for load balancers) whose security group is restricted?",
+        "severity": "medium",
+        "title": "Public IP addresses assigned automatically"
+      },
+      {
+        "check": "AWS-NET-04",
+        "file": "aws/net.tf",
+        "line": 133,
+        "resource": "aws_ecs_service.public_svc",
+        "status": "confirmed",
+        "evidence": "assign_public_ip = true",
+        "verify": "Is it a deliberate public endpoint (bastion, NAT instance, public subnet for load balancers) whose security group is restricted?",
+        "severity": "medium",
+        "title": "Public IP addresses assigned automatically"
+      },
+      {
+        "check": "AWS-NET-05",
+        "file": "aws/net.tf",
+        "line": 1,
+        "resource": "aws_vpc.main",
+        "status": "confirmed",
+        "evidence": "VPC created here with no aws_default_security_group that empties its default group",
+        "severity": "medium",
+        "title": "Default security group not locked down"
+      },
+      {
+        "check": "AWS-NET-05",
+        "file": "aws/net.tf",
+        "line": 20,
+        "resource": "aws_default_security_group.open_default",
+        "status": "confirmed",
+        "evidence": "aws_default_security_group declares 1 ingress and 0 egress rule(s)",
+        "severity": "medium",
+        "title": "Default security group not locked down"
+      },
+      {
+        "check": "AWS-NET-06",
+        "file": "aws/net.tf",
+        "line": 1,
+        "resource": "aws_vpc.main",
+        "status": "confirmed",
+        "evidence": "no aws_flow_log with vpc_id pointing to this VPC",
+        "severity": "medium",
+        "title": "VPC without flow logs"
+      },
+      {
+        "check": "AWS-S3-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 1,
+        "resource": "aws_s3_bucket.public_and_bare",
+        "status": "confirmed",
+        "evidence": "no aws_s3_bucket_public_access_block for this bucket, and no account-level block in the folder",
+        "severity": "medium",
+        "title": "Bucket without a public access block"
+      },
+      {
+        "check": "AWS-S3-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 31,
+        "resource": "aws_s3_bucket_public_access_block.partial_pab",
+        "status": "confirmed",
+        "evidence": "block_public_policy absent (defaults to false); ignore_public_acls = false; restrict_public_buckets absent (defaults to false)",
+        "severity": "medium",
+        "title": "Bucket without a public access block"
+      },
+      {
+        "check": "AWS-S3-02",
+        "file": "edge_cases/malformed.tf",
+        "line": 1,
+        "resource": "aws_s3_bucket.broken",
+        "status": "confirmed",
+        "evidence": "no aws_s3_bucket_public_access_block for this bucket, and no account-level block in the folder",
+        "severity": "medium",
+        "title": "Bucket without a public access block"
+      },
+      {
+        "check": "GCP-GCE-02",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 73,
+        "resource": "google_compute_instance.exposed_vm",
+        "status": "confirmed",
+        "evidence": "network_interface has an access_config block (external IP)",
+        "verify": "Deliberate public endpoint? Say so.",
+        "severity": "medium",
+        "title": "VM with an external IP"
+      },
+      {
+        "check": "GCP-GCE-03",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 76,
+        "resource": "google_compute_instance.exposed_vm",
+        "status": "confirmed",
+        "evidence": "serial-port-enable = true; block-project-ssh-keys not true (and no OS Login)",
+        "severity": "medium",
+        "title": "Instance access hardening off"
+      },
+      {
+        "check": "GCP-GCS-01",
+        "file": "gcp/net_storage.tf",
+        "line": 56,
+        "resource": "google_storage_bucket.bare_bucket",
+        "status": "confirmed",
+        "evidence": "public_access_prevention absent (inherited); uniform_bucket_level_access absent (false)",
+        "verify": "Meant to be public? Then GCP-PUB-01's by-design note applies.",
+        "severity": "medium",
+        "title": "Bucket without public access prevention or uniform access"
+      },
+      {
+        "check": "GCP-GKE-03",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 81,
+        "resource": "google_container_cluster.open_gke",
+        "status": "confirmed",
+        "evidence": "no private_cluster_config (nodes get public IPs)",
+        "severity": "medium",
+        "title": "Nodes with public IPs"
+      },
+      {
+        "check": "GCP-IAM-05",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 57,
+        "resource": "google_service_account_key.user_key",
+        "status": "confirmed",
+        "evidence": "user-managed service account key created in Terraform (the private key lands in state)",
+        "severity": "medium",
+        "title": "User-managed service account keys"
+      },
+      {
+        "check": "GCP-LOG-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 1,
+        "resource": "google_project.demo_proj",
+        "status": "confirmed",
+        "evidence": "project created here with no audit config for allServices in the folder",
+        "severity": "medium",
+        "title": "Data Access audit logs not configured"
+      },
+      {
+        "check": "GCP-LOG-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 100,
+        "resource": "google_project_iam_audit_config.exempt_user",
+        "status": "confirmed",
+        "evidence": "exempted_members lists users: user:bob@example.com",
+        "severity": "medium",
+        "title": "Data Access audit logs not configured"
+      },
+      {
+        "check": "GCP-NET-03",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 1,
+        "resource": "google_project.demo_proj",
+        "status": "confirmed",
+        "evidence": "auto_create_network absent (defaults to true: the default network is created)",
+        "severity": "medium",
+        "title": "Default or legacy network used"
+      },
+      {
+        "check": "GCP-NET-03",
+        "file": "gcp/net_storage.tf",
+        "line": 40,
+        "resource": "google_compute_network.auto_net",
+        "status": "confirmed",
+        "evidence": "auto_create_subnetworks absent (defaults to true: auto mode)",
+        "severity": "medium",
+        "title": "Default or legacy network used"
+      },
+      {
+        "check": "GCP-PUB-02",
+        "file": "gcp/net_storage.tf",
+        "line": 83,
+        "resource": "google_cloudfunctions2_function.no_public_invoker_fn",
+        "status": "confirmed",
+        "evidence": "service_config { ingress_settings = \"ALLOW_ALL\" }",
+        "severity": "medium",
+        "severity_note": "ingress open to all traffic without a public invoker in the folder: medium (callers still need IAM)",
+        "verify": "Public website or API that authenticates its users itself? Then status by-design.",
+        "title": "Serverless endpoint invokable by anyone"
+      },
+      {
+        "check": "GCP-REDIS-01",
+        "file": "gcp/net_storage.tf",
+        "line": 101,
+        "resource": "google_redis_instance.plain_redis",
+        "status": "confirmed",
+        "evidence": "auth_enabled absent (false); transit_encryption_mode absent (DISABLED)",
+        "severity": "medium",
+        "title": "Memorystore without AUTH or in-transit encryption"
+      },
+      {
+        "check": "GCP-SQL-02",
+        "file": "gcp/net_storage.tf",
+        "line": 92,
+        "resource": "google_sql_database_instance.open_sql",
+        "status": "confirmed",
+        "evidence": "ipv4_enabled = true; no ssl_mode or require_ssl (TLS not enforced)",
+        "verify": "A public IP may be needed: say whether private IP is possible.",
+        "severity": "medium",
+        "title": "Cloud SQL with a public IP or without TLS enforcement"
+      },
+      {
+        "check": "K8S-CTRL-01",
+        "file": "k8s/manifests.yaml",
+        "line": 78,
+        "resource": "Deployment/kube-system/tiller-deploy",
+        "status": "confirmed",
+        "evidence": "Helm v2 Tiller deployed",
+        "severity": "medium",
+        "title": "Legacy cluster components deployed"
+      },
+      {
+        "check": "K8S-ING-01",
+        "file": "k8s/manifests.yaml",
+        "line": 118,
+        "resource": "Ingress/prod/snippet-ing",
+        "status": "confirmed",
+        "evidence": "annotations nginx.ingress.kubernetes.io/configuration-snippet",
+        "severity": "medium",
+        "title": "NGINX ingress snippet annotations"
+      },
+      {
+        "check": "K8S-NET-01",
+        "file": "k8s/manifests.yaml",
+        "line": 96,
+        "resource": "Service/prod/public-lb",
+        "status": "confirmed",
+        "evidence": "type: LoadBalancer without loadBalancerSourceRanges or an internal load-balancer annotation",
+        "verify": "The public entry point (ingress controller, public web front end)? Then say so.",
+        "severity": "medium",
+        "title": "Service exposed outside the cluster without source restriction"
+      },
+      {
+        "check": "K8S-NET-01",
+        "file": "k8s/tf_k8s.tf",
+        "line": 27,
+        "resource": "kubernetes_service_v1.tf_nodeport",
+        "status": "confirmed",
+        "evidence": "Service prod/tf-svc: type: NodePort",
+        "verify": "The public entry point (ingress controller, public web front end)? Then say so.",
+        "severity": "medium",
+        "title": "Service exposed outside the cluster without source restriction"
+      },
+      {
+        "check": "K8S-POD-04",
+        "file": "k8s/manifests.yaml",
+        "line": 46,
+        "resource": "Deployment/isolated/ro-hostpath-deploy",
+        "status": "confirmed",
+        "evidence": "hostPath volume tmpdata: /tmp/data (read-only)",
+        "severity": "medium",
+        "severity_note": "read-only mounts of non-sensitive paths only",
+        "title": "Host filesystem mounted"
+      },
+      {
+        "check": "K8S-POD-06",
+        "file": "edge_cases/malformed.yaml",
+        "line": 8,
+        "resource": "Pod/edge/valid-before-bad",
+        "status": "confirmed",
+        "evidence": "container ok: allowPrivilegeEscalation not set to false",
+        "severity": "medium",
+        "title": "Privilege escalation not blocked"
+      },
+      {
+        "check": "K8S-POD-06",
+        "file": "k8s/manifests.yaml",
+        "line": 23,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "container app: allowPrivilegeEscalation not set to false",
+        "severity": "medium",
+        "title": "Privilege escalation not blocked"
+      },
+      {
+        "check": "K8S-POD-06",
+        "file": "k8s/manifests.yaml",
+        "line": 87,
+        "resource": "Deployment/kube-system/tiller-deploy",
+        "status": "confirmed",
+        "evidence": "container tiller: allowPrivilegeEscalation not set to false",
+        "severity": "medium",
+        "title": "Privilege escalation not blocked"
+      },
+      {
+        "check": "K8S-POD-06",
+        "file": "k8s/tf_k8s.tf",
+        "line": 12,
+        "resource": "kubernetes_deployment_v1.tf_app",
+        "status": "confirmed",
+        "evidence": "Deployment prod/tf-app: container api: allowPrivilegeEscalation not set to false",
+        "severity": "medium",
+        "title": "Privilege escalation not blocked"
+      },
+      {
+        "check": "K8S-POD-07",
+        "file": "edge_cases/malformed.yaml",
+        "line": 8,
+        "resource": "Pod/edge/valid-before-bad",
+        "status": "confirmed",
+        "evidence": "container ok: no runAsNonRoot: true or non-zero runAsUser",
+        "severity": "medium",
+        "title": "May run as root"
+      },
+      {
+        "check": "K8S-POD-07",
+        "file": "k8s/manifests.yaml",
+        "line": 23,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "container app: no runAsNonRoot: true or non-zero runAsUser (runAsUser: 0)",
+        "severity": "medium",
+        "title": "May run as root"
+      },
+      {
+        "check": "K8S-POD-07",
+        "file": "k8s/manifests.yaml",
+        "line": 87,
+        "resource": "Deployment/kube-system/tiller-deploy",
+        "status": "confirmed",
+        "evidence": "container tiller: no runAsNonRoot: true or non-zero runAsUser",
+        "severity": "medium",
+        "title": "May run as root"
+      },
+      {
+        "check": "K8S-POD-07",
+        "file": "k8s/tf_k8s.tf",
+        "line": 12,
+        "resource": "kubernetes_deployment_v1.tf_app",
+        "status": "confirmed",
+        "evidence": "Deployment prod/tf-app: container api: no runAsNonRoot: true or non-zero runAsUser",
+        "severity": "medium",
+        "title": "May run as root"
+      },
+      {
+        "check": "K8S-POD-08",
+        "file": "k8s/manifests.yaml",
+        "line": 21,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "container app: hostPort 8080",
+        "severity": "medium",
+        "title": "hostPort used"
+      },
+      {
+        "check": "AWS-ECR-01",
+        "file": "aws/compute_ops.tf",
+        "line": 64,
+        "resource": "aws_ecr_repository.mutable_repo",
+        "status": "confirmed",
+        "evidence": "image_tag_mutability absent (MUTABLE); scan_on_push not true",
+        "severity": "low",
+        "title": "Image tags mutable or not scanned"
+      },
+      {
+        "check": "AWS-IAM-06",
+        "file": "aws/iam.tf",
+        "line": 164,
+        "resource": "aws_iam_access_key.user_key",
+        "status": "confirmed",
+        "evidence": "access key created in Terraform (the secret lands in state)",
+        "severity": "low",
+        "title": "Long-lived IAM users with direct permissions"
+      },
+      {
+        "check": "AWS-KMS-01",
+        "file": "aws/iam.tf",
+        "line": 149,
+        "resource": "aws_kms_key.root_default_policy",
+        "status": "confirmed",
+        "evidence": "enable_key_rotation = false",
+        "severity": "low",
+        "title": "KMS key rotation off"
+      },
+      {
+        "check": "AWS-LOG-02",
+        "file": "aws/compute_ops.tf",
+        "line": 76,
+        "resource": "aws_lb.no_logs",
+        "status": "confirmed",
+        "evidence": "access_logs not enabled",
+        "severity": "low",
+        "title": "Service access logs off"
+      },
+      {
+        "check": "AWS-LOG-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 54,
+        "resource": "aws_db_instance.public_db",
+        "status": "confirmed",
+        "evidence": "enabled_cloudwatch_logs_exports absent",
+        "severity": "low",
+        "title": "Service access logs off"
+      },
+      {
+        "check": "AWS-LOG-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 62,
+        "resource": "aws_opensearch_domain.public_search",
+        "status": "confirmed",
+        "evidence": "no log_publishing_options",
+        "severity": "low",
+        "title": "Service access logs off"
+      },
+      {
+        "check": "AWS-LOG-02",
+        "file": "aws/s3_db_enc.tf",
+        "line": 134,
+        "resource": "aws_cloudfront_distribution.http_allowed",
+        "status": "confirmed",
+        "evidence": "no logging_config",
+        "severity": "low",
+        "title": "Service access logs off"
+      },
+      {
+        "check": "AWS-S3-03",
+        "file": "aws/s3_db_enc.tf",
+        "line": 1,
+        "resource": "aws_s3_bucket.public_and_bare",
+        "status": "confirmed",
+        "evidence": "missing: encryption configuration, versioning, access logging",
+        "severity": "low",
+        "title": "Bucket encryption, versioning or access logs not configured"
+      },
+      {
+        "check": "AWS-S3-03",
+        "file": "edge_cases/malformed.tf",
+        "line": 1,
+        "resource": "aws_s3_bucket.broken",
+        "status": "confirmed",
+        "evidence": "missing: encryption configuration, versioning, access logging",
+        "severity": "low",
+        "title": "Bucket encryption, versioning or access logs not configured"
+      },
+      {
+        "check": "GCP-GCE-04",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 61,
+        "resource": "google_compute_instance.exposed_vm",
+        "status": "confirmed",
+        "evidence": "secure boot off; can_ip_forward = true",
+        "severity": "low",
+        "title": "Shielded VM or IP forwarding"
+      },
+      {
+        "check": "GCP-GCS-02",
+        "file": "gcp/net_storage.tf",
+        "line": 56,
+        "resource": "google_storage_bucket.bare_bucket",
+        "status": "confirmed",
+        "evidence": "versioning off; no access logging",
+        "severity": "low",
+        "title": "Bucket versioning or access logs off"
+      },
+      {
+        "check": "GCP-GKE-04",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 81,
+        "resource": "google_container_cluster.open_gke",
+        "status": "confirmed",
+        "evidence": "no release_channel; network policy / Dataplane V2 off; enable_shielded_nodes = false; logging_service = none",
+        "severity": "low",
+        "title": "Cluster hygiene"
+      },
+      {
+        "check": "GCP-GKE-04",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 89,
+        "resource": "google_container_node_pool.extra_pool",
+        "status": "confirmed",
+        "evidence": "auto_upgrade = false",
+        "severity": "low",
+        "title": "Cluster hygiene"
+      },
+      {
+        "check": "GCP-KMS-01",
+        "file": "gcp/iam_gke_ops.tf",
+        "line": 109,
+        "resource": "google_kms_crypto_key.slow_rotate",
+        "status": "confirmed",
+        "evidence": "rotation_period = \"8640000s\" (over 90 days)",
+        "severity": "low",
+        "title": "KMS key rotation or deletion protection"
+      },
+      {
+        "check": "GCP-NET-04",
+        "file": "gcp/net_storage.tf",
+        "line": 49,
+        "resource": "google_compute_subnetwork.no_flow",
+        "status": "confirmed",
+        "evidence": "no log_config (VPC flow logs off)",
+        "severity": "low",
+        "title": "Subnet without flow logs"
+      },
+      {
+        "check": "K8S-NET-02",
+        "file": "edge_cases/malformed.yaml",
+        "line": 1,
+        "resource": "Pod/edge/valid-before-bad",
+        "status": "confirmed",
+        "evidence": "no NetworkPolicy for namespace edge in the reviewed files",
+        "severity": "low",
+        "title": "No NetworkPolicy"
+      },
+      {
+        "check": "K8S-NET-02",
+        "file": "k8s/manifests.yaml",
+        "line": 1,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "no NetworkPolicy for namespace prod in the reviewed files",
+        "severity": "low",
+        "title": "No NetworkPolicy"
+      },
+      {
+        "check": "K8S-NET-02",
+        "file": "k8s/manifests.yaml",
+        "line": 78,
+        "resource": "Deployment/kube-system/tiller-deploy",
+        "status": "confirmed",
+        "evidence": "no NetworkPolicy for namespace kube-system in the reviewed files",
+        "severity": "low",
+        "title": "No NetworkPolicy"
+      },
+      {
+        "check": "K8S-NET-02",
+        "file": "k8s/tf_k8s.tf",
+        "line": 1,
+        "resource": "kubernetes_deployment_v1.tf_app",
+        "status": "confirmed",
+        "evidence": "Deployment prod/tf-app: no NetworkPolicy for namespace prod in the reviewed files",
+        "severity": "low",
+        "title": "No NetworkPolicy"
+      },
+      {
+        "check": "K8S-POD-09",
+        "file": "edge_cases/malformed.yaml",
+        "line": 7,
+        "resource": "Pod/edge/valid-before-bad",
+        "status": "confirmed",
+        "evidence": "missing: ok (no securityContext)",
+        "severity": "low",
+        "title": "Container hardening missing"
+      },
+      {
+        "check": "K8S-POD-09",
+        "file": "k8s/manifests.yaml",
+        "line": 16,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "missing: app (readOnlyRootFilesystem, seccompProfile, drop ALL)",
+        "severity": "low",
+        "title": "Container hardening missing"
+      },
+      {
+        "check": "K8S-POD-09",
+        "file": "k8s/manifests.yaml",
+        "line": 86,
+        "resource": "Deployment/kube-system/tiller-deploy",
+        "status": "confirmed",
+        "evidence": "missing: tiller (no securityContext)",
+        "severity": "low",
+        "title": "Container hardening missing"
+      },
+      {
+        "check": "K8S-POD-09",
+        "file": "k8s/tf_k8s.tf",
+        "line": 9,
+        "resource": "kubernetes_deployment_v1.tf_app",
+        "status": "confirmed",
+        "evidence": "Deployment prod/tf-app: missing: api (readOnlyRootFilesystem, seccompProfile, drop ALL)",
+        "severity": "low",
+        "title": "Container hardening missing"
+      },
+      {
+        "check": "K8S-POD-10",
+        "file": "edge_cases/malformed.yaml",
+        "line": 7,
+        "resource": "Pod/edge/valid-before-bad",
+        "status": "confirmed",
+        "evidence": "no requests or limits: ok (memory, cpu)",
+        "severity": "low",
+        "title": "No resource requests or limits"
+      },
+      {
+        "check": "K8S-POD-10",
+        "file": "k8s/manifests.yaml",
+        "line": 16,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "no requests or limits: app (memory, cpu)",
+        "severity": "low",
+        "title": "No resource requests or limits"
+      },
+      {
+        "check": "K8S-POD-10",
+        "file": "k8s/manifests.yaml",
+        "line": 86,
+        "resource": "Deployment/kube-system/tiller-deploy",
+        "status": "confirmed",
+        "evidence": "no requests or limits: tiller (memory, cpu)",
+        "severity": "low",
+        "title": "No resource requests or limits"
+      },
+      {
+        "check": "K8S-POD-10",
+        "file": "k8s/tf_k8s.tf",
+        "line": 9,
+        "resource": "kubernetes_deployment_v1.tf_app",
+        "status": "confirmed",
+        "evidence": "Deployment prod/tf-app: no requests or limits: api (memory, cpu)",
+        "severity": "low",
+        "title": "No resource requests or limits"
+      },
+      {
+        "check": "K8S-POD-11",
+        "file": "edge_cases/malformed.yaml",
+        "line": 1,
+        "resource": "Pod/edge/valid-before-bad",
+        "status": "confirmed",
+        "evidence": "automountServiceAccountToken not false, default service account",
+        "verify": "Does the pod call the Kubernetes API? If so, the token is needed.",
+        "severity": "low",
+        "title": "Service account token mounted by default"
+      },
+      {
+        "check": "K8S-POD-11",
+        "file": "k8s/manifests.yaml",
+        "line": 1,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "automountServiceAccountToken not false, default service account",
+        "verify": "Does the pod call the Kubernetes API? If so, the token is needed.",
+        "severity": "low",
+        "title": "Service account token mounted by default"
+      },
+      {
+        "check": "K8S-POD-11",
+        "file": "k8s/manifests.yaml",
+        "line": 78,
+        "resource": "Deployment/kube-system/tiller-deploy",
+        "status": "confirmed",
+        "evidence": "automountServiceAccountToken not false, default service account",
+        "verify": "Does the pod call the Kubernetes API? If so, the token is needed.",
+        "severity": "low",
+        "title": "Service account token mounted by default"
+      },
+      {
+        "check": "K8S-POD-11",
+        "file": "k8s/tf_k8s.tf",
+        "line": 1,
+        "resource": "kubernetes_deployment_v1.tf_app",
+        "status": "confirmed",
+        "evidence": "Deployment prod/tf-app: automountServiceAccountToken not false, default service account",
+        "verify": "Does the pod call the Kubernetes API? If so, the token is needed.",
+        "severity": "low",
+        "title": "Service account token mounted by default"
+      },
+      {
+        "check": "K8S-POD-12",
+        "file": "k8s/manifests.yaml",
+        "line": 18,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "app: nginx:latest",
+        "severity": "low",
+        "title": "Image not pinned"
+      },
+      {
+        "check": "K8S-POD-12",
+        "file": "k8s/tf_k8s.tf",
+        "line": 11,
+        "resource": "kubernetes_deployment_v1.tf_app",
+        "status": "confirmed",
+        "evidence": "Deployment prod/tf-app: api: myapp:latest",
+        "severity": "low",
+        "title": "Image not pinned"
+      },
+      {
+        "check": "K8S-POD-13",
+        "file": "k8s/manifests.yaml",
+        "line": 27,
+        "resource": "Pod/prod/bad-pod",
+        "status": "confirmed",
+        "evidence": "secrets as environment variables in app",
+        "severity": "low",
+        "title": "Secrets passed as environment variables"
+      }
+    ],
+    "set_aside": [
+      {
+        "check": "AWS-NET-03",
+        "file": "aws/net.tf",
+        "line": 104,
+        "resource": "aws_network_acl.denied_nacl",
+        "reason": "a lower-numbered deny rule blocks the same ports"
+      },
+      {
+        "check": "GCP-NET-01/02",
+        "file": "gcp/net_storage.tf",
+        "line": 32,
+        "resource": "google_compute_firewall.disabled_fw",
+        "reason": "disabled = true"
+      },
+      {
+        "check": "AWS-IAM-01..04",
+        "file": "aws/iam.tf",
+        "line": 32,
+        "resource": "aws_iam_policy.privesc_and_data",
+        "reason": "Sid \"NarrowedByCondition\": Action [s3:GetObject] on [*]: narrowed by condition StringEquals aws:SourceAccount"
+      },
+      {
+        "check": "AWS-IAM-03",
+        "file": "aws/iam.tf",
+        "line": 150,
+        "resource": "aws_kms_key.root_default_policy",
+        "reason": "key policy statement for the account root (standard default key policy)"
+      },
+      {
+        "check": "AWS-IAM-05",
+        "file": "aws/iam.tf",
+        "line": 83,
+        "resource": "aws_iam_role.narrowed_trust",
+        "reason": "Principal * narrowed by StringEquals sts:ExternalId"
+      }
+    ],
+    "unread_policies": [
+      {
+        "file": "aws/iam.tf",
+        "line": 62,
+        "resource": "aws_iam_policy.unread_not_json",
+        "instance": "aws_iam_policy.unread_not_json",
+        "why": "the policy is not JSON"
+      }
+    ],
+    "notes": [
+      "1 Terraform folder(s) hold only other providers' resources and don't feed AWS, GCP or Kubernetes ones: listed from a fast scan, not parsed (no parse errors reported for them).",
+      "1 Terraform JSON file(s) not parsed."
+    ]
+  }
+}

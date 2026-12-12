@@ -1,0 +1,24 @@
+x-hardened-sc: &hardened_sc
+  allowPrivilegeEscalation: false
+  runAsNonRoot: true
+  readOnlyRootFilesystem: true
+  seccompProfile:
+    type: RuntimeDefault
+  capabilities:
+    drop: ["ALL"]
+apiVersion: v1
+kind: Pod
+metadata:
+  name: merged-pod
+  namespace: isolated
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: worker
+      image: alpine@sha256:0123456789abcdef
+      resources:
+        limits:
+          memory: 64Mi
+          cpu: 50m
+      securityContext:
+        <<: *hardened_sc

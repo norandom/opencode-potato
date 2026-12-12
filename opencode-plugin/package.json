@@ -1,0 +1,33 @@
+{
+  "name": "opencode-potato",
+  "version": "0.1.0",
+  "description": "OpenCode V2 plugin packaging native Rust potato-review and iac-hardening MCP servers, security skills, and knowledge references.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "assets",
+    "bin",
+    "scripts",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "stage-binaries": "node scripts/stage-binaries.mjs",
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "verify:opencode": "node scripts/verify-opencode.mjs"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

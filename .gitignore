@@ -1,0 +1,20 @@
+# Local-only upstream reference copy (never push to remote)
+vibe-security/
+
+# Rust build artifacts
+rust/target/
+
+# Node / OpenCode plugin local artifacts
+opencode-plugin/node_modules/
+opencode-plugin/bin/*/*
+!opencode-plugin/bin/README.md
+
+# Dagger / Python local artifacts
+.dagger/.venv/
+.dagger/**/__pycache__/
+dist/
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+*.swp
