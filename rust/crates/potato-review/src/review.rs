@@ -3,7 +3,7 @@
 //! Registers: `start_review`, `review_status`, `reset_file`, `start_scan`,
 //! `select_files`, `dispatch`, `batch_instructions`, `scan_record`.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::path::Path;
 
@@ -425,30 +425,95 @@ fn scope_confirmation(strategy: &str, count: usize, filtered: bool, explicit_lim
         && ((!filtered && count > 250) || (!explicit_limit && count > DEFAULT_MAX_FILES))
 }
 
-fn scope_message(
+/// Describe the limits before consent. No selection has been made at this point.
+fn scope_preview(
     state: &RunState,
-    strategy: &str,
-    max_files: usize,
-    parallel: usize,
-    ask: bool,
-) -> String {
+    args: &Value,
+    paths: &[String],
+    tracked_total: usize,
+) -> ToolOutput {
     let count = state.files.len();
-    let head = &state.head;
-    let mut text = format!(
-        "Started repository scan ({strategy}).\nrun: {}\nhead: {head}\neligible files: {count}",
-        state.dir
-    );
-    if strategy == "depth" && count > 0 {
-        let _ = write!(
-            text,
-            "\nDepth estimate: up to {} of {count} tracked files, at most {parallel} concurrent reviewers.",
-            count.min(max_files)
-        );
-        if ask {
-            text.push_str("\nASK FIRST: Confirm the scope, depth file limit and concurrency with the user before continuing.");
+    let strategy = state.strategy.as_deref().unwrap_or("depth");
+    let max_files = state.max_files.unwrap_or(DEFAULT_MAX_FILES);
+    let parallel = state.parallel.unwrap_or(DEFAULT_PARALLEL);
+    let mut folders = BTreeMap::<&str, usize>::new();
+    for file in &state.files {
+        let top = file.path.split_once('/').map_or(".", |(top, _)| top);
+        *folders.entry(top).or_default() += 1;
+    }
+
+    let mut adjustments = Vec::new();
+    if strategy == "depth" {
+        for (key, actual) in [("max_files", max_files), ("parallel", parallel)] {
+            let Some(requested) = args.get(key) else {
+                continue;
+            };
+            if requested.as_u64() != u64::try_from(actual).ok() {
+                adjustments.push(format!("{key} requested {requested}, effective {actual}"));
+            }
         }
     }
-    text
+    let ask = !adjustments.is_empty()
+        || scope_confirmation(
+            strategy,
+            count,
+            !paths.is_empty(),
+            args.get("max_files").and_then(Value::as_u64).is_some(),
+        );
+    let mut text = format!(
+        "Started repository scan ({strategy}).\nrun: {}\nhead: {}\nGit-tracked files in scope: {count} of {tracked_total}.",
+        state.dir, state.head
+    );
+    if !paths.is_empty() {
+        let _ = write!(text, "\nRequested paths: {}", json!(paths));
+    }
+    if !folders.is_empty() {
+        let _ = write!(text, "\nFiles by top-level folder: {}", json!(folders));
+    }
+    let mut estimate = format!("{count} files");
+    if strategy == "depth" {
+        let ceiling = count.min(max_files);
+        estimate =
+            format!("up to {ceiling} of {count} in scope. Reviewer concurrency limit: {parallel}.");
+        if ceiling < count {
+            let _ = write!(
+                estimate,
+                " Files in scope outside the depth pass: at least {}.",
+                count - ceiling
+            );
+        }
+        let _ = write!(text, "\nDepth estimate: {estimate}");
+    }
+    for adjustment in &adjustments {
+        let _ = write!(text, "\nLimit adjusted: {adjustment}.");
+    }
+    if ask {
+        text.push_str("\nASK FIRST: Confirm the scope, depth file limit and concurrency with the user before continuing.");
+    }
+    let structured = json!({
+        "text": text,
+        "run": state.dir,
+        "scope": "repository",
+        "mode": "repository",
+        "strategy": strategy,
+        "strategy_version": "depth v3",
+        "head": state.head,
+        "files": count,
+        "eligible": count,
+        "tracked_total": tracked_total,
+        "outside_scope": tracked_total - count,
+        "paths": paths,
+        "skipped": 0,
+        "max_files": max_files,
+        "depth_limit": max_files,
+        "parallel": parallel,
+        "estimate": estimate,
+        "adjustments": adjustments,
+        "ask": ask,
+        "folders": folders.keys().collect::<Vec<_>>(),
+        "folder_counts": folders,
+    });
+    ToolOutput::new(text, structured)
 }
 
 fn handle_start_scan(args: &Value) -> Result<ToolOutput, McpError> {
@@ -470,27 +535,20 @@ fn handle_start_scan(args: &Value) -> Result<ToolOutput, McpError> {
         .map_or(DEFAULT_PARALLEL, |v| v.clamp(1, 16));
 
     let head = git::head_commit(&repo_path);
-    let tracked: Vec<String> = git::ls_files(&repo_path)
-        .map_err(|e| McpError::execution(format!("git ls-files failed: {e}")))?
-        .into_iter()
-        .filter(|p| matches_path_filters(p, &path_filters))
-        .collect();
+    let mut tracked = git::ls_files(&repo_path)
+        .map_err(|e| McpError::execution(format!("git ls-files failed: {e}")))?;
+    let tracked_total = tracked.len();
+    tracked.retain(|p| matches_path_filters(p, &path_filters));
 
     let now = utc_now_iso8601();
     let run_id = RunId::generate("scan");
     let run_dir = repo_path.join(RUNS_DIR_NAME).join(run_id.as_str());
 
-    let mut folders = BTreeSet::new();
-    let mut files = Vec::new();
-    for p in &tracked {
-        if let Some((top, _)) = p.split_once('/') {
-            folders.insert(top.to_owned());
-        } else {
-            folders.insert(".".to_owned());
-        }
+    let mut files = Vec::with_capacity(tracked.len());
+    for p in tracked {
         files.push(FileEntry {
-            unit: unit_slug(p),
-            path: p.clone(),
+            unit: unit_slug(&p),
+            path: p,
             status: FileStatus::Pending,
             change: None,
             batch: None,
@@ -506,7 +564,7 @@ fn handle_start_scan(args: &Value) -> Result<ToolOutput, McpError> {
         mode: RunMode::Repository,
         base: None,
         base_label: "repository".to_owned(),
-        head: head.clone(),
+        head,
         created_at: now,
         files,
         skipped: Vec::new(),
@@ -523,34 +581,7 @@ fn handle_start_scan(args: &Value) -> Result<ToolOutput, McpError> {
     };
     save_run(&state).map_err(|e| McpError::execution(e.to_string()))?;
 
-    let folder_list: Vec<String> = folders.into_iter().collect();
-    let count = tracked.len();
-    let ask = scope_confirmation(
-        strategy,
-        count,
-        !path_filters.is_empty(),
-        args.get("max_files").and_then(Value::as_u64).is_some(),
-    );
-    let text = scope_message(&state, strategy, max_files, parallel, ask);
-    let structured = json!({
-        "text": text,
-        "run": state.dir,
-        "scope": "repository",
-        "mode": "repository",
-        "strategy": strategy,
-        "strategy_version": "depth v3",
-        "head": head,
-        "files": count,
-        "eligible": count,
-        "skipped": 0,
-        "max_files": max_files,
-        "depth_limit": max_files,
-        "parallel": parallel,
-        "estimate": format!("{count} files"),
-        "ask": ask,
-        "folders": folder_list,
-    });
-    Ok(ToolOutput::new(text, structured))
+    Ok(scope_preview(&state, args, &path_filters, tracked_total))
 }
 
 fn collect_selected_files(

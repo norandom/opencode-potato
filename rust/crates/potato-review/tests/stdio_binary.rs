@@ -118,6 +118,7 @@ fn potato_review_stdio_end_to_end() {
 
     verify_findings_and_report(&mut rpc, &run_dir);
     verify_surface_map(&mut rpc, &repo_str);
+    verify_scope_dialogue(&mut rpc, repo.path());
 
     drop(stdin);
     let status = child.wait().expect("wait");
@@ -213,4 +214,56 @@ fn verify_surface_map(rpc: &mut impl FnMut(&str, Value) -> Value, repo_str: &str
         .as_str()
         .expect("index path");
     assert!(std::fs::metadata(idx_path).expect("index exists").len() > 1000);
+}
+
+fn verify_scope_dialogue(rpc: &mut impl FnMut(&str, Value) -> Value, repo: &std::path::Path) {
+    // The existing fixture contains one tracked file under src.
+    let folder = repo.join("notes");
+    std::fs::create_dir(&folder).expect("create notes");
+    for i in 0..41 {
+        std::fs::write(folder.join(format!("{i}.txt")), "").expect("empty note");
+    }
+    assert!(
+        Command::new("git")
+            .args(["add", "notes"])
+            .current_dir(repo)
+            .status()
+            .expect("stage notes")
+            .success()
+    );
+    std::fs::write(folder.join("untracked.txt"), "").expect("untracked note");
+
+    let response = rpc(
+        "tools/call",
+        json!({
+            "name": "start_scan", "arguments": {"repo": repo, "paths": ["notes"]}
+        }),
+    );
+    let preview = &response["result"]["structuredContent"];
+    assert_eq!(preview["tracked_total"], 42);
+    assert_eq!(preview["outside_scope"], 1);
+    assert_eq!(preview["eligible"], 41);
+    assert_eq!(preview["folder_counts"], json!({"notes": 41}));
+    assert_eq!(preview["folders"], json!(["notes"]));
+    assert_eq!(preview["ask"], true);
+    let text = response["result"]["content"][0]["text"]
+        .as_str()
+        .expect("prompt");
+    assert!(text.contains(preview["estimate"].as_str().expect("estimate")));
+    assert!(text.contains("up to 40 of 41"));
+    assert!(text.contains("ASK FIRST"));
+
+    let adjusted = rpc(
+        "tools/call",
+        json!({
+            "name": "start_scan", "arguments": {"repo": repo, "paths": ["src"], "parallel": 0}
+        }),
+    );
+    let preview = &adjusted["result"]["structuredContent"];
+    assert_eq!(preview["parallel"], 1);
+    assert_eq!(preview["ask"], true);
+    assert_eq!(
+        preview["adjustments"],
+        json!(["parallel requested 0, effective 1"])
+    );
 }
